@@ -40,7 +40,7 @@
   - Client Axios instance with JWT interceptors and auto-logout on 401 (`client/src/services/api.js`).
   - Client `AuthContext` with persistent session & role verification.
   - Route guards: `ProtectedRoute`, `RoleRoute` (student, faculty, admin).
-  - Auth UI: Landing page, Login, Student Register (with USN, Branch, Semester), Forgot Password, Reset Password.
+  - Auth UI: Unified Login & Registration portal (`AuthPortal` / `ssp-portal.html`), Forgot Password, Reset Password.
   - Verified register, login, `/auth/me`, and production build (`npm run build` 0 errors).
 
 - [x] **5. Shared UI Components & Layouts**

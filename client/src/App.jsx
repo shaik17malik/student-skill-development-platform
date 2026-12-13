@@ -6,7 +6,6 @@ import { ProtectedRoute, RoleRoute } from './components/ProtectedRoute';
 import DashboardLayout from './layouts/DashboardLayout';
 
 // Auth Pages
-import Landing from './pages/auth/Landing';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import AdminSignup from './pages/auth/AdminSignup';
@@ -66,7 +65,7 @@ export default function App() {
 
         <Routes>
           {/* Public Auth Routes */}
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/admin-signup" element={<AdminSignup />} />
