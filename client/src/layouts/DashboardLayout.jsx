@@ -5,13 +5,13 @@ import {
   BookOpen,
   Award,
   Compass,
-  Mic,
   BarChart2,
   Trophy,
   Users,
   FolderKanban,
   FileText,
   UserCheck,
+  User,
   Activity,
   Sliders,
   Keyboard,
@@ -38,12 +38,12 @@ const topbar =
 const navActive =
   'bg-indigo-600 text-white shadow-md shadow-indigo-600/20';
 const navInactive =
-  'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800';
+  'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
 const cardBg =
   'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/60';
 const textHeading = 'text-slate-900 dark:text-slate-100';
-const textMuted   = 'text-slate-500 dark:text-slate-400';
-const textDim     = 'text-slate-400 dark:text-slate-600';
+const textMuted   = 'text-slate-700 dark:text-slate-300';
+const textDim     = 'text-slate-600 dark:text-slate-400';
 const inputBg     = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700';
 const dropdownBg  = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700';
 
@@ -141,9 +141,9 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
         S: { path: '/admin/settings',     name: 'Platform Settings' },
       } : user?.role === 'student' ? {
         D: { path: '/student',                    name: 'Student Dashboard' },
+        P: { path: '/student/profile',            name: 'Student Profile' },
         M: { path: '/student/modules',            name: 'Soft-Skill Modules' },
         A: { path: '/student/assessments',        name: 'Skill Assessments' },
-        I: { path: '/student/interviews',         name: 'Mock Interview Lab' },
         L: { path: '/student/learning-path',      name: 'Personalized Path' },
         R: { path: '/student/progress',           name: 'Progress & PDF Reports' },
         H: { path: '/student/achievements',       name: 'Achievements & Ranks' },
@@ -177,9 +177,9 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
     ];
     return [
       { label: 'Student Dashboard',    path: '/student',               icon: LayoutDashboard, shortcut: 'D' },
+      { label: 'Student Profile',      path: '/student/profile',       icon: User,            shortcut: 'P' },
       { label: 'Soft-Skill Modules',   path: '/student/modules',       icon: BookOpen,        shortcut: 'M' },
       { label: 'Skill Assessments',    path: '/student/assessments',   icon: Award,           shortcut: 'A' },
-      { label: 'Mock Interview Lab',   path: '/student/interviews',    icon: Mic,             shortcut: 'I' },
       { label: 'Personalized Path',    path: '/student/learning-path', icon: Compass,         shortcut: 'L' },
       { label: 'Progress & PDF Reports',path:'/student/progress',      icon: BarChart2,       shortcut: 'R' },
       { label: 'Achievements & Ranks', path: '/student/achievements',  icon: Trophy,          shortcut: 'H' },
@@ -196,9 +196,9 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
       {/* ── Desktop Sidebar ─────────────────────────────────────── */}
       <aside className={`hidden md:flex flex-col border-r ${sidebar} transition-all duration-300 z-30 sticky top-0 h-screen ${sidebarCollapsed ? 'w-20' : 'w-64'}`}>
 
-        {/* Brand */}
+        {/* Brand (non-redirecting so clicking keeps user on the active portal) */}
         <div className="h-16 border-b border-slate-200 dark:border-slate-700/60 flex items-center justify-between px-4">
-          <Link to="/" className="flex items-center gap-3 overflow-hidden">
+          <div className="flex items-center gap-3 overflow-hidden select-none">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-black text-white text-sm shadow-lg shadow-indigo-600/30 shrink-0">
               SSDP
             </div>
@@ -210,7 +210,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
                 </span>
               </div>
             )}
-          </Link>
+          </div>
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
             className={`p-1 rounded-lg ${textMuted} hover:bg-slate-100 dark:hover:bg-slate-800 transition-all`}
@@ -231,10 +231,10 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${isActive ? navActive : navInactive}`}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all group ${isActive ? navActive : navInactive}`}
                 title={sidebarCollapsed ? (item.shortcut ? `${item.label} [${item.shortcut}]` : item.label) : undefined}
               >
-                <item.icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-indigo-500'}`} />
+                <item.icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'}`} />
                 {!sidebarCollapsed && (
                   <>
                     <span className="truncate flex-1">{item.label}</span>
@@ -258,17 +258,17 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
         {!sidebarCollapsed ? (
           <div className="p-3 border-t border-slate-200 dark:border-slate-700/60 bg-slate-50 dark:bg-slate-800/50">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 font-bold text-xs flex items-center justify-center border border-indigo-200 dark:border-indigo-700/50">
+              <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center border border-indigo-200 dark:border-indigo-700/50">
                 {user?.full_name?.charAt(0) || 'U'}
               </div>
               <div className="truncate flex-1">
-                <p className={`text-xs font-semibold truncate ${textHeading}`}>{user?.full_name}</p>
-                <p className={`text-[10px] truncate ${textDim}`}>{user?.email}</p>
+                <p className={`text-xs font-bold truncate ${textHeading}`}>{user?.full_name}</p>
+                <p className={`text-[10px] font-semibold truncate ${textDim}`}>{user?.email}</p>
               </div>
             </div>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-1.5 rounded-lg bg-white dark:bg-slate-700 hover:bg-red-50 dark:hover:bg-red-900/20 text-xs text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-all border border-slate-200 dark:border-slate-600"
+              className="w-full flex items-center justify-center gap-2 py-1.5 rounded-lg bg-white dark:bg-slate-700 hover:bg-red-50 dark:hover:bg-red-900/20 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-red-700 dark:hover:text-red-400 transition-all border border-slate-300 dark:border-slate-600"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -314,7 +314,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
                     key={item.path}
                     to={item.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive ? navActive : navInactive}`}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all ${isActive ? navActive : navInactive}`}
                   >
                     <item.icon className="w-4 h-4" />
                     <span className="flex-1">{item.label}</span>
@@ -357,33 +357,6 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
               <Menu className="w-5 h-5" />
             </button>
             <h1 className={`text-base sm:text-lg font-bold truncate ${textHeading}`}>{title}</h1>
-          </div>
-
-          {/* Quick Portal Jump */}
-          <div className="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-            <span className={`text-[11px] font-semibold mr-1 ${textDim}`}>Jump:</span>
-            {[
-              { label: 'Student', path: '/student', active: 'bg-indigo-600 text-white' },
-              { label: 'Admin', path: '/admin', active: 'bg-slate-700 dark:bg-slate-500 text-white' },
-            ].map(({ label, path, active }) => (
-              <Link
-                key={path}
-                to={path}
-                className={`px-2.5 py-1 rounded-lg transition-all font-medium ${
-                  location.pathname.startsWith(path)
-                    ? active
-                    : `${textMuted} hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700`
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-            <Link
-              to="/"
-              className={`px-2 py-1 rounded-lg ${textDim} hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all`}
-            >
-              Website
-            </Link>
           </div>
 
           {/* Right actions */}
@@ -497,6 +470,14 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
                       </p>
                     )}
                   </div>
+                  <Link
+                    to={user?.role === 'admin' ? '/admin' : '/student/profile'}
+                    onClick={() => setProfileMenuOpen(false)}
+                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium ${textMuted} hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-all text-left mb-1`}
+                  >
+                    <User className="w-4 h-4" />
+                    <span>{user?.role === 'admin' ? 'Admin Dashboard' : 'Student Profile'}</span>
+                  </Link>
                   <button
                     onClick={handleLogout}
                     className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-all text-left"
@@ -560,9 +541,9 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
                 { key: 'S', name: 'Platform Settings',   path: '/admin/settings',    desc: 'Scoring weights & controls' },
               ] : [
                 { key: 'D', name: 'Student Dashboard',    path: '/student',               desc: 'Home workspace & KPIs' },
+                { key: 'P', name: 'Student Profile',      path: '/student/profile',       desc: 'Personal & academic details' },
                 { key: 'M', name: 'Soft-Skill Modules',   path: '/student/modules',       desc: '12 tracks, 24+ courses' },
                 { key: 'A', name: 'Skill Assessments',    path: '/student/assessments',   desc: 'Diagnostic & evaluations' },
-                { key: 'I', name: 'Mock Interview Lab',   path: '/student/interviews',    desc: 'STAR behavioral simulations' },
                 { key: 'L', name: 'Personalized Path',    path: '/student/learning-path', desc: 'Diagnostic skill roadmap' },
                 { key: 'R', name: 'Progress & PDF Reports',path:'/student/progress',      desc: 'Analytics & certificate download' },
                 { key: 'H', name: 'Achievements & Ranks', path: '/student/achievements',  desc: 'Badges & leaderboards' },

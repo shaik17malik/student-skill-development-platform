@@ -1,12 +1,19 @@
 """Pydantic schemas for Skill Assessments."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class QuestionAnswerItem(BaseModel):
     """Student answer for a single question."""
     question_index: int = Field(..., ge=0)
-    selected_option: int = Field(..., ge=0)
+    selected_option: int = Field(default=-1, ge=-1)
+    selected_option_index: int | None = Field(default=None, ge=-1)
+
+    @model_validator(mode="after")
+    def sync_option_fields(self):
+        if self.selected_option == -1 and self.selected_option_index is not None:
+            self.selected_option = self.selected_option_index
+        return self
 
 
 class AssessmentSubmissionRequest(BaseModel):

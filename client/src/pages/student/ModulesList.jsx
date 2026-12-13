@@ -6,9 +6,7 @@ import {
   Clock,
   Award,
   CheckCircle2,
-  Filter,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import api from '../../services/api';
 import Card from '../../components/Card';
@@ -21,7 +19,6 @@ export default function ModulesList() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export default function ModulesList() {
 
   useEffect(() => {
     fetchModules();
-  }, [selectedCategory, selectedDifficulty, searchQuery]);
+  }, [selectedCategory, searchQuery]);
 
   const fetchCategories = async () => {
     try {
@@ -48,7 +45,6 @@ export default function ModulesList() {
     try {
       const params = {};
       if (selectedCategory !== 'all') params.category_id = selectedCategory;
-      if (selectedDifficulty !== 'all') params.difficulty = selectedDifficulty;
       if (searchQuery.trim()) params.search = searchQuery.trim();
 
       const res = await api.get('/modules', { params });
@@ -62,12 +58,6 @@ export default function ModulesList() {
     }
   };
 
-  const getDifficultyVariant = (diff) => {
-    if (diff === 'Advanced') return 'danger';
-    if (diff === 'Intermediate') return 'warning';
-    return 'success';
-  };
-
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Page Header */}
@@ -75,7 +65,7 @@ export default function ModulesList() {
         <div>
           <h1 className="text-2xl font-bold text-text-heading">Soft-Skills Modules</h1>
           <p className="text-sm text-text-muted mt-1">
-            Structured curriculum across 12 human-centric behavioral disciplines.
+            Structured modules and topics across Quantitative Aptitude, Logical Reasoning, and Verbal Ability.
           </p>
         </div>
 
@@ -96,13 +86,13 @@ export default function ModulesList() {
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
           onClick={() => setSelectedCategory('all')}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
             selectedCategory === 'all'
               ? 'bg-primary border-primary text-white shadow-md shadow-primary/20'
               : 'bg-surface border-border text-text-muted hover:text-text hover:bg-surface-light'
           }`}
         >
-          All Disciplines
+          All Modules
         </button>
         {categories.map((cat) => (
           <button
@@ -115,26 +105,6 @@ export default function ModulesList() {
             }`}
           >
             {cat.name} ({cat.module_count || 0})
-          </button>
-        ))}
-      </div>
-
-      {/* Difficulty Filter */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs text-text-dim flex items-center gap-1">
-          <Filter className="w-3.5 h-3.5" /> Difficulty:
-        </span>
-        {['all', 'Beginner', 'Intermediate', 'Advanced'].map((diff) => (
-          <button
-            key={diff}
-            onClick={() => setSelectedDifficulty(diff)}
-            className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
-              selectedDifficulty === diff
-                ? 'bg-surface-lighter text-primary-light font-semibold border border-primary/30'
-                : 'text-text-muted hover:text-text'
-            }`}
-          >
-            {diff === 'all' ? 'Any' : diff}
           </button>
         ))}
       </div>
@@ -152,7 +122,6 @@ export default function ModulesList() {
           actionLabel="Reset Filters"
           onAction={() => {
             setSelectedCategory('all');
-            setSelectedDifficulty('all');
             setSearchQuery('');
           }}
         />
@@ -166,13 +135,10 @@ export default function ModulesList() {
             return (
               <Card key={mod.id} hover className="flex flex-col justify-between group">
                 <div>
-                  {/* Top badges */}
+                  {/* Category badge */}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Badge variant="purple" size="sm">
                       {mod.category_name}
-                    </Badge>
-                    <Badge variant={getDifficultyVariant(mod.difficulty)} size="sm">
-                      {mod.difficulty}
                     </Badge>
                   </div>
 
@@ -180,21 +146,38 @@ export default function ModulesList() {
                   <h3 className="text-base font-bold text-text-heading group-hover:text-primary-light transition-colors line-clamp-1 mb-2">
                     {mod.title}
                   </h3>
-                  <p className="text-xs text-text-muted line-clamp-2 leading-relaxed mb-4">
+                  <p className="text-xs font-semibold text-text-muted line-clamp-2 leading-relaxed mb-4">
                     {mod.description}
                   </p>
 
+                  {/* Topics preview */}
+                  {mod.lessons && mod.lessons.length > 0 && (
+                    <div className="mb-4 space-y-1">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-text-dim">
+                        Topics Covered
+                      </p>
+                      <ul className="space-y-1">
+                        {mod.lessons.map((lesson, idx) => (
+                          <li key={lesson.id || idx} className="text-xs font-semibold text-text-muted truncate flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                            <span className="truncate">{lesson.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {/* Meta items */}
-                  <div className="flex items-center gap-4 text-xs text-text-dim mb-4">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-text-dim mb-4">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
                       {mod.estimated_minutes} mins
                     </span>
                     <span className="flex items-center gap-1">
                       <BookOpen className="w-3.5 h-3.5" />
-                      {mod.lessons?.length || 0} lessons
+                      {mod.lessons?.length || 0} topics
                     </span>
-                    <span className="flex items-center gap-1 text-accent-amber">
+                    <span className="flex items-center gap-1 font-bold text-amber-700 dark:text-amber-400">
                       <Award className="w-3.5 h-3.5" />
                       +{mod.points_reward} pts
                     </span>
@@ -202,7 +185,7 @@ export default function ModulesList() {
 
                   {/* Progress Bar */}
                   <div className="mb-4">
-                    <div className="flex items-center justify-between text-[11px] mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold mb-1">
                       <span className="text-text-dim">
                         {isCompleted
                           ? 'Completed'
@@ -211,7 +194,7 @@ export default function ModulesList() {
                           : 'Not started'}
                       </span>
                       {isCompleted && (
-                        <span className="text-accent-emerald flex items-center gap-1 font-semibold">
+                        <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-bold">
                           <CheckCircle2 className="w-3 h-3" /> Done
                         </span>
                       )}
@@ -234,7 +217,7 @@ export default function ModulesList() {
                 {/* Card Action */}
                 <Link
                   to={`/student/modules/${mod.id}`}
-                  className="w-full py-2.5 px-4 rounded-xl bg-surface-light hover:bg-primary text-text hover:text-white text-xs font-semibold transition-all border border-border hover:border-primary flex items-center justify-center gap-2 mt-2 shadow-sm"
+                  className="w-full py-2.5 px-4 rounded-xl bg-surface-light hover:bg-primary text-text hover:text-white text-xs font-bold transition-all border border-border hover:border-primary flex items-center justify-center gap-2 mt-2 shadow-sm"
                 >
                   <span>{isCompleted ? 'Review Module' : inProgress ? 'Continue Learning' : 'Start Module'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -6,30 +6,87 @@
    BASE — applied to all elements
    ========================================================== */
 @layer base {
+  :root {
+    --ssp-bg: 241 245 249;
+    --ssp-surface: 255 255 255;
+    --ssp-surface-card: 248 250 252;
+    --ssp-surface-light: 241 245 249;
+    --ssp-surface-lighter: 226 232 240;
+    --ssp-border: 203 213 225;
+    --ssp-text: 15 23 42;
+    --ssp-text-heading: 15 23 42;
+    --ssp-text-muted: 51 65 85;
+    --ssp-text-dim: 71 85 105;
+    --ssp-primary: 79 70 229;
+    --ssp-primary-hover: 67 56 202;
+    --ssp-primary-light: 67 56 202;
+  }
+
+  .dark {
+    --ssp-bg: 2 6 23;
+    --ssp-surface: 15 23 42;
+    --ssp-surface-card: 30 41 59;
+    --ssp-surface-light: 30 41 59;
+    --ssp-surface-lighter: 51 65 85;
+    --ssp-border: 51 65 85;
+    --ssp-text: 226 232 240;
+    --ssp-text-heading: 248 250 252;
+    --ssp-text-muted: 203 213 225;
+    --ssp-text-dim: 148 163 184;
+    --ssp-primary: 79 70 229;
+    --ssp-primary-hover: 99 102 241;
+    --ssp-primary-light: 129 140 248;
+  }
+
   html {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 600;
   }
   body {
     @apply bg-slate-950 text-slate-200;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 600;
     transition: background-color 0.3s ease, color 0.2s ease;
   }
   /* Light mode body */
   html:not(.dark) body {
-    @apply bg-slate-100 text-slate-800;
+    @apply bg-slate-100 text-slate-900;
   }
 
-  /* Keep all visible form slots consistent with the dark-blue UI. */
-  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']),
-  select,
-  textarea {
-    background-color: #12345b !important;
-    border-color: #2d4f78 !important;
-    color: #ffffff !important;
+  h1, h2, h3, h4, h5, h6,
+  button,
+  [role='button'],
+  nav a,
+  aside a {
+    font-weight: 700;
   }
 
-  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file'])::placeholder,
-  textarea::placeholder {
-    color: #cbd5e1 !important;
+  /* Light mode form controls: crisp contrast */
+  html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']),
+  html:not(.dark) select,
+  html:not(.dark) textarea {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file'])::placeholder,
+  html:not(.dark) textarea::placeholder {
+    color: #64748b;
+  }
+
+  /* Dark mode form controls: consistent dark-blue UI */
+  html.dark input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']),
+  html.dark select,
+  html.dark textarea {
+    background-color: #12345b;
+    border-color: #2d4f78;
+    color: #ffffff;
+  }
+
+  html.dark input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file'])::placeholder,
+  html.dark textarea::placeholder {
+    color: #cbd5e1;
   }
 
   /* Login fields match the dark-green treatment used by the login controls. */

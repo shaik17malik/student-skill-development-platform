@@ -119,7 +119,7 @@ export default function ProgressPage() {
             Download Official PDF Portfolio
           </Button>
           {downloadStatus && (
-            <p className="text-xs text-accent-emerald" role="status" aria-live="polite">
+            <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400" role="status" aria-live="polite">
               {downloadStatus}
             </p>
           )}
@@ -169,13 +169,14 @@ export default function ProgressPage() {
           {hasWeeklyPoints ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#164E37" />
-                <XAxis dataKey="day" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.35} />
+                <XAxis dataKey="day" stroke="#64748B" fontSize={11} />
+                <YAxis stroke="#64748B" fontSize={11} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#081E15',
-                    borderColor: '#164E37',
+                    backgroundColor: '#0F172A',
+                    borderColor: '#334155',
+                    color: '#F8FAFC',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}

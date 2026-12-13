@@ -89,7 +89,7 @@ export default function AssessmentTake() {
       // Build answers payload matching AssessmentSubmissionRequest
       const answersPayload = questions.map((_, idx) => ({
         question_index: idx,
-        selected_option_index: selectedAnswers[idx] !== undefined ? selectedAnswers[idx] : -1,
+        selected_option: selectedAnswers[idx] !== undefined ? selectedAnswers[idx] : -1,
       }));
 
       // Unique idempotency key to prevent double-charging or duplicate submissions
@@ -137,7 +137,7 @@ export default function AssessmentTake() {
         </div>
 
         <div className="fixed top-20 right-4 sm:right-6 z-30 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light border border-border font-mono text-sm text-text-heading shadow-lg shadow-black/10">
-          <Clock className={`w-4 h-4 ${timeLeft < 300 ? 'text-accent-rose animate-pulse' : 'text-primary-light'}`} />
+          <Clock className={`w-4 h-4 ${timeLeft < 300 ? 'text-rose-700 dark:text-rose-400 animate-pulse' : 'text-primary-light'}`} />
           <span>
             {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
           </span>
@@ -244,7 +244,7 @@ export default function AssessmentTake() {
                   isCurrent
                     ? 'ring-2 ring-primary border-primary bg-primary text-white'
                     : isAnswered
-                    ? 'bg-accent-emerald/20 border-accent-emerald/40 text-accent-emerald'
+                    ? 'bg-accent-emerald/20 border-accent-emerald/40 text-emerald-700 dark:text-emerald-400'
                     : 'bg-surface-light border-border text-text-dim hover:bg-surface-lighter'
                 }`}
               >

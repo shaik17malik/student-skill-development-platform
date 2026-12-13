@@ -21,12 +21,25 @@ async def list_assessments(
     current_user: dict | None = Depends(get_optional_current_user),
     db: AsyncIOMotorDatabase = Depends(get_db),
 ):
-    """List published assessments with student completion status."""
-    assessments = await db.assessments.find({"status": "published"}).to_list(50)
+    """List published (and pending-review topic) assessments with student completion status."""
+    query: dict = {"status": {"$in": ["published", "pending_review"]}}
+    if current_user and current_user.get("role") == "student":
+        query["$or"] = [
+            {"is_personalized": {"$ne": True}},
+            {"personalized_for_user_id": current_user["_id"]},
+        ]
+    else:
+        query["is_personalized"] = {"$ne": True}
 
-    # Attach student's latest attempt if authenticated
+    assessments = await db.assessments.find(query).to_list(100)
+
+    completed_topic_ids: set[str] = set()
     if current_user and current_user.get("role") == "student":
         student_id = current_user["_id"]
+        progress_docs = await db.learning_progress.find({"student_id": student_id}).to_list(50)
+        for p in progress_docs:
+            completed_topic_ids.update(p.get("completed_lesson_ids", []))
+
         for asm in assessments:
             latest_attempt = await db.assessment_attempts.find_one(
                 {"student_id": student_id, "assessment_id": asm["_id"]},
@@ -40,6 +53,7 @@ async def list_assessments(
                 }
             else:
                 asm["latest_attempt"] = None
+            asm["topic_completed"] = bool(asm.get("topic_id") and asm.get("topic_id") in completed_topic_ids)
 
     # Strip correct answers from list view
     clean_list = []
@@ -51,6 +65,83 @@ async def list_assessments(
         clean_list.append(doc)
 
     return format_response(clean_list)
+
+
+@router.post("/personalized", status_code=status.HTTP_201_CREATED)
+async def create_personalized_assessment(
+    current_user: dict = Depends(require_roles("student")),
+    db: AsyncIOMotorDatabase = Depends(get_db),
+):
+    """Generate (or reuse) a personalized assessment from topics the student has completed."""
+    student_id = current_user["_id"]
+    progress_docs = await db.learning_progress.find({"student_id": student_id}).to_list(50)
+    completed_topic_ids = sorted({
+        tid
+        for doc in progress_docs
+        for tid in doc.get("completed_lesson_ids", [])
+    })
+
+    if not completed_topic_ids:
+        raise AppException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="NO_COMPLETED_TOPICS",
+            message="Complete at least one module topic first to generate a personalized assessment.",
+        )
+
+    personalized_key = f"{student_id}:" + ",".join(completed_topic_ids)
+    existing = await db.assessments.find_one({"personalized_key": personalized_key})
+    if existing:
+        doc = clean_mongo_doc(existing)
+        doc["questions_count"] = len(doc.get("questions", []))
+        doc.pop("questions", None)
+        return format_response(doc)
+
+    topic_assessments = await db.assessments.find({
+        "topic_id": {"$in": completed_topic_ids},
+        "review_status": {"$ne": "pending_review"},
+        "status": "published",
+    }).to_list(50)
+
+    if not topic_assessments:
+        raise AppException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="NO_VERIFIED_ASSESSMENTS",
+            message="No verified topic assessments are available for your completed topics yet.",
+        )
+
+    combined_questions = []
+    topic_titles = []
+    for t_asm in topic_assessments:
+        if t_asm.get("topic_title"):
+            topic_titles.append(t_asm["topic_title"])
+        combined_questions.extend(t_asm.get("questions", []))
+
+    now = datetime.now(timezone.utc)
+    doc = {
+        "title": f"Personalized Assessment ({len(topic_titles)} Completed Topics)",
+        "slug": f"personalized-{str(student_id)}-{len(completed_topic_ids)}-{int(now.timestamp())}",
+        "description": "Custom MCQ assessment generated from your completed video topics: " + ", ".join(topic_titles) + ".",
+        "category_slug": "personalized",
+        "type": "personalized",
+        "is_personalized": True,
+        "personalized_for_user_id": student_id,
+        "personalized_key": personalized_key,
+        "topic_ids": completed_topic_ids,
+        "review_status": "verified",
+        "estimated_minutes": max(10, len(combined_questions)),
+        "is_initial": False,
+        "passing_score": 60,
+        "questions": combined_questions,
+        "status": "published",
+        "created_at": now,
+        "updated_at": now,
+    }
+    res = await db.assessments.insert_one(doc)
+    doc["_id"] = res.inserted_id
+    clean = clean_mongo_doc(doc)
+    clean["questions_count"] = len(combined_questions)
+    clean.pop("questions", None)
+    return format_response(clean)
 
 
 @router.get("/attempts/history")
@@ -80,6 +171,12 @@ async def get_assessment_detail(
     asm = await db.assessments.find_one({"_id": obj_id})
     if not asm:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    if asm.get("review_status") == "pending_review" or asm.get("status") == "pending_review":
+        raise AppException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="ASSESSMENT_PENDING_REVIEW",
+            message="This topic assessment is pending review because its video content could not be verified.",
+        )
 
     doc = clean_mongo_doc(asm)
 

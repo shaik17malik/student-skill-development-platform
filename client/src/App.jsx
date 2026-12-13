@@ -15,12 +15,12 @@ import ResetPassword from './pages/auth/ResetPassword';
 
 // Student Pages
 import StudentDashboard from './pages/student/StudentDashboard';
+import StudentProfile from './pages/student/StudentProfile';
 import ModulesList from './pages/student/ModulesList';
 import ModuleDetail from './pages/student/ModuleDetail';
 import AssessmentsList from './pages/student/AssessmentsList';
 import AssessmentTake from './pages/student/AssessmentTake';
 import AssessmentResults from './pages/student/AssessmentResults';
-import MockInterview from './pages/student/MockInterview';
 import LearningPath from './pages/student/LearningPath';
 import ProgressPage from './pages/student/ProgressPage';
 import Achievements from './pages/student/Achievements';
@@ -83,12 +83,12 @@ export default function App() {
             }
           >
             <Route index element={<StudentDashboard />} />
+            <Route path="profile" element={<StudentProfile />} />
             <Route path="modules" element={<ModulesList />} />
             <Route path="modules/:id" element={<ModuleDetail />} />
             <Route path="assessments" element={<AssessmentsList />} />
             <Route path="assessments/:id/take" element={<AssessmentTake />} />
             <Route path="assessments/:id/results" element={<AssessmentResults />} />
-            <Route path="interviews" element={<MockInterview />} />
             <Route path="learning-path" element={<LearningPath />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="achievements" element={<Achievements />} />

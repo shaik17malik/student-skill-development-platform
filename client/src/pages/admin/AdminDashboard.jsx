@@ -118,7 +118,7 @@ export default function AdminDashboard() {
         </Card>
 
         <Card hover className="p-6 space-y-3 group">
-          <div className="w-10 h-10 rounded-xl bg-accent-purple/20 text-accent-purple flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-accent-purple/20 text-purple-700 dark:text-purple-400 flex items-center justify-center font-bold">
             <UserCheck className="w-5 h-5" />
           </div>
           <h3 className="text-base font-bold text-text-heading">Faculty Mentee Assignments</h3>
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
         </Card>
 
         <Card hover className="p-6 space-y-3 group">
-          <div className="w-10 h-10 rounded-xl bg-accent-emerald/20 text-accent-emerald flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-accent-emerald/20 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
             <Activity className="w-5 h-5" />
           </div>
           <h3 className="text-base font-bold text-text-heading">Platform Analytics</h3>
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
         </Card>
 
         <Card hover className="p-6 space-y-3 group">
-          <div className="w-10 h-10 rounded-xl bg-accent-amber/20 text-accent-amber flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-accent-amber/20 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold">
             <FileText className="w-5 h-5" />
           </div>
           <h3 className="text-base font-bold text-text-heading">Security Audit Logs</h3>
@@ -169,7 +169,7 @@ export default function AdminDashboard() {
         </Card>
 
         <Card hover className="p-6 space-y-3 group">
-          <div className="w-10 h-10 rounded-xl bg-accent-blue/20 text-accent-blue flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-accent-blue/20 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold">
             <FolderKanban className="w-5 h-5" />
           </div>
           <h3 className="text-base font-bold text-text-heading">Curriculum Authoring</h3>

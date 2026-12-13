@@ -1,15 +1,29 @@
+# Dependencies
 node_modules/
+**/node_modules/
+
+# Build & bundle outputs
 dist/
 build/
 .vite/
 .next/
 coverage/
 
+# Environment variables, API keys, passwords & sensitive files
 .env
+**/.env
 .env.*
+**/.env.*
 !.env.example
 !**/.env.example
 .secrets/
+**/secrets/
+*.secret
+*.secrets
+secrets.json
+secrets.yaml
+secrets.yml
+*api_key*
 .npmrc
 .pypirc
 .netrc
@@ -20,21 +34,41 @@ coverage/
 *.p12
 *.pfx
 *.keystore
+*.jks
+*.crt
+id_rsa*
+*.token
 
+# Python virtual environments
 .venv/
 venv/
 env/
 ENV/
+**/.venv/
+**/venv/
+.virtualenv/
+virtualenv/
+
+# Caches & compiled files
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+**/.pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+*.egg-info/
+.eggs/
 .coverage
 .coverage.*
 htmlcov/
 
+# Logs, temporary & backup files
 *.log
 *.tmp
 *.temp
@@ -44,10 +78,15 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
+# Runtime uploads & local database files
 **/uploads/*
 !**/uploads/.gitkeep
 server/data/local_mock_db.json
 server/data/local_mock_db.tmp
+*.sqlite
+*.sqlite3
+*.db
 
+# OS files
 .DS_Store
 Thumbs.db

@@ -291,7 +291,7 @@ export default function ModuleManage() {
                     {mod.status !== 'archived' && (
                       <button
                         onClick={() => setArchiveTarget(mod)}
-                        className="p-1.5 rounded-lg text-text-muted hover:text-accent-rose hover:bg-surface-lighter transition-all"
+                        className="p-1.5 rounded-lg text-text-muted hover:text-rose-700 dark:hover:text-rose-400 hover:bg-surface-lighter transition-all"
                         title="Archive Module"
                       >
                         <Archive className="w-4 h-4" />

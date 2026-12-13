@@ -1,4 +1,5 @@
 """Pydantic v2 schemas for Authentication."""
+import re
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -19,10 +20,36 @@ class RegisterRequest(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=100)
     email: EmailStr
     student_id: str = Field(..., min_length=3, max_length=30, description="USN or College Student ID")
-    branch: BranchType
-    semester: int = Field(..., ge=1, le=8)
+    branch: BranchType = "Other"
+    semester: int = Field(default=1, ge=1, le=8)
     password: str = Field(..., min_length=8, max_length=72)
     confirm_password: str = Field(..., min_length=8, max_length=72)
+
+    # Extended student registration profile fields
+    dob: str | None = Field(default=None, max_length=30)
+    gender: str | None = Field(default=None, max_length=40)
+    mobile: str | None = Field(default=None, max_length=20)
+    college: str | None = Field(default=None, max_length=200)
+    course: str | None = Field(default=None, max_length=50)
+    academic_year: str | None = Field(default=None, max_length=30)
+    passing_year: str | None = Field(default=None, max_length=10)
+
+    @field_validator("semester", mode="before")
+    @classmethod
+    def parse_semester(cls, v) -> int:
+        if isinstance(v, int):
+            return v
+        if isinstance(v, str):
+            s = v.strip()
+            if s.isdigit():
+                return int(s)
+            m = re.search(r"(\d+)", s)
+            if m:
+                num = int(m.group(1))
+                if "year" in s.lower():
+                    return min(max(num * 2 - 1, 1), 8)
+                return num
+        raise ValueError("Invalid class or semester value.")
 
     @field_validator("email")
     @classmethod

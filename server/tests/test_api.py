@@ -93,12 +93,13 @@ async def test_faculty_login_is_rejected(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_list_soft_skill_categories(client: AsyncClient):
-    """Verify the 12 soft-skills categories are seeded and returned."""
+    """Verify Quantitative Aptitude, Logical Reasoning, and Verbal Ability categories are seeded."""
     response = await client.get("/modules/categories")
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert len(data["data"]) >= 12
+    names = {cat["name"] for cat in data["data"]}
+    assert names == {"Quantitative Aptitude", "Logical Reasoning", "Verbal Ability"}
 
 
 @pytest.mark.asyncio
@@ -142,3 +143,44 @@ async def test_interview_questions_retrieval(client: AsyncClient):
     data = response.json()
     assert data["success"] is True
     assert len(data["data"]) > 0
+
+
+@pytest.mark.asyncio
+async def test_student_register_and_login_flow(client: AsyncClient):
+    """Verify student registration without OTP and subsequent login with Student ID and password."""
+    unique_id = f"STU{secrets.token_hex(3).upper()}"
+    email = f"{unique_id.lower()}@example.com"
+
+    reg_res = await client.post(
+        "/auth/register",
+        json={
+            "full_name": "Portal Test Student",
+            "email": email,
+            "student_id": unique_id,
+            "semester": "3rd Semester",
+            "college": "Test Engineering College",
+            "course": "B.Tech",
+            "academic_year": "2026-2027",
+            "passing_year": "2028",
+            "password": _TEST_STUDENT_PASSWORD,
+            "confirm_password": _TEST_STUDENT_PASSWORD,
+        },
+    )
+    assert reg_res.status_code == 201
+    reg_data = reg_res.json()["data"]
+    assert reg_data["user"]["student_id"] == unique_id
+    assert reg_data["user"]["profile"]["semester"] == 3
+
+    login_res = await client.post(
+        "/auth/login",
+        json={
+            "username": unique_id,
+            "email": unique_id,
+            "password": _TEST_STUDENT_PASSWORD,
+        },
+    )
+    assert login_res.status_code == 200
+    login_data = login_res.json()["data"]
+    assert "access_token" in login_data
+    assert login_data["user"]["student_id"] == unique_id
+    assert login_data["user"]["profile"]["college"] == "Test Engineering College"

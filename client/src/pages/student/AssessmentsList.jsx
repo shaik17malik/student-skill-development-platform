@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Award,
   CheckCircle2,
@@ -11,15 +11,19 @@ import {
   RotateCcw,
   TrendingUp,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Badge from '../../components/Badge';
+import Button from '../../components/Button';
 import Spinner from '../../components/Spinner';
 import EmptyState from '../../components/EmptyState';
 
 export default function AssessmentsList() {
+  const navigate = useNavigate();
   const [assessments, setAssessments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [generatingPersonalized, setGeneratingPersonalized] = useState(false);
 
   useEffect(() => {
     fetchAssessments();
@@ -39,14 +43,44 @@ export default function AssessmentsList() {
     }
   };
 
+  const handleGeneratePersonalized = async () => {
+    setGeneratingPersonalized(true);
+    try {
+      const res = await api.post('/assessments/personalized');
+      if (res.data?.success && res.data?.data?.id) {
+        toast.success('Personalized assessment ready!');
+        navigate(`/student/assessments/${res.data.data.id}/take`);
+      }
+    } catch (err) {
+      toast.error(
+        err.response?.data?.error?.message ||
+          'Complete at least one module topic first to generate a personalized assessment.'
+      );
+    } finally {
+      setGeneratingPersonalized(false);
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-text-heading">Skill Assessments & Diagnostics</h1>
-        <p className="text-sm text-text-muted mt-1">
-          Objective behavioral situational tests designed to evaluate soft-skill competencies.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-text-heading">Skill Assessments & Diagnostics</h1>
+          <p className="text-sm text-text-muted mt-1">
+            Objective topic evaluations based on your video lessons, plus personalized assessments from completed topics.
+          </p>
+        </div>
+
+        <Button
+          variant="primary"
+          size="sm"
+          loading={generatingPersonalized}
+          onClick={handleGeneratePersonalized}
+          icon={Sparkles}
+        >
+          Generate Personalized Assessment
+        </Button>
       </div>
 
       {loading ? (
@@ -64,7 +98,8 @@ export default function AssessmentsList() {
           {assessments.map((asm) => {
             const hasAttempt = Boolean(asm.latest_attempt);
             const score = asm.latest_attempt?.score;
-            const isDiagnostic = asm.type === 'diagnostic';
+            const isDiagnostic = asm.type === 'diagnostic' || asm.is_initial;
+            const isPendingReview = asm.review_status === 'pending_review' || asm.status === 'pending_review';
 
             return (
               <Card
@@ -75,15 +110,27 @@ export default function AssessmentsList() {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <Badge variant={isDiagnostic ? 'primary' : 'purple'} size="sm">
-                      {isDiagnostic ? 'Baseline Diagnostic' : 'Skill Assessment'}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <Badge variant={isDiagnostic ? 'primary' : asm.is_personalized ? 'blue' : 'purple'} size="sm">
+                      {isDiagnostic ? 'Baseline Diagnostic' : asm.is_personalized ? 'Personalized' : 'Topic Assessment'}
                     </Badge>
-                    {hasAttempt && (
-                      <Badge variant="emerald" size="sm">
-                        Scored {score}%
-                      </Badge>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {isPendingReview && (
+                        <Badge variant="amber" size="sm">
+                          Pending Review
+                        </Badge>
+                      )}
+                      {asm.topic_completed && !isPendingReview && (
+                        <Badge variant="emerald" size="sm">
+                          Topic Completed
+                        </Badge>
+                      )}
+                      {hasAttempt && (
+                        <Badge variant="emerald" size="sm">
+                          Scored {score}%
+                        </Badge>
+                      )}
+                    </div>
                   </div>
 
                   <h3 className="text-base font-bold text-text-heading group-hover:text-primary-light transition-colors mb-2">
@@ -102,7 +149,7 @@ export default function AssessmentsList() {
                       <HelpCircle className="w-3.5 h-3.5" />
                       {asm.questions_count || 20} questions
                     </span>
-                    <span className="flex items-center gap-1 text-accent-amber font-medium">
+                    <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-bold">
                       <Award className="w-3.5 h-3.5" />
                       +75 pts
                     </span>
@@ -118,7 +165,7 @@ export default function AssessmentsList() {
                       </div>
                       <div className="flex items-center justify-between text-text-muted">
                         <span>Top Strengths:</span>
-                        <span className="text-accent-emerald font-semibold">
+                        <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                           {asm.latest_attempt.strengths_count || 2} identified
                         </span>
                       </div>
@@ -127,7 +174,11 @@ export default function AssessmentsList() {
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
-                  {hasAttempt ? (
+                  {isPendingReview ? (
+                    <span className="w-full py-2.5 px-4 rounded-xl bg-surface-light text-text-muted text-xs font-bold text-center border border-border">
+                      Pending Video Verification
+                    </span>
+                  ) : hasAttempt ? (
                     <>
                       <Link
                         to={`/student/assessments/${asm.id}/results`}

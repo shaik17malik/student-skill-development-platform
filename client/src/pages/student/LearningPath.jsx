@@ -71,7 +71,7 @@ export default function LearningPath() {
       {!hasTakenAssessment && (
         <div className="p-4 rounded-2xl bg-accent-amber/10 border border-accent-amber/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <AlertCircle className="w-6 h-6 text-accent-amber shrink-0" />
+            <AlertCircle className="w-6 h-6 text-amber-700 dark:text-amber-400 shrink-0" />
             <div>
               <h4 className="text-sm font-bold text-text-heading">Take Baseline Diagnostic for Hyper-Personalization</h4>
               <p className="text-xs text-text-muted">
@@ -140,7 +140,7 @@ export default function LearningPath() {
                         <BookOpen className="w-3.5 h-3.5" />
                         {mod.lessons?.length ?? 0} lessons
                       </span>
-                      <span className="flex items-center gap-1 text-accent-amber font-semibold">
+                      <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-bold">
                         <Award className="w-3.5 h-3.5" />
                         +{mod.points_reward} pts
                       </span>
@@ -166,7 +166,7 @@ export default function LearningPath() {
         {/* Weekly Goals & Habit Formation */}
         <Card className="space-y-4">
           <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-accent-blue" />
+            <Calendar className="w-5 h-5 text-indigo-700 dark:text-indigo-400" />
             <div>
               <h3 className="text-base font-bold text-text-heading">Weekly Action Plan</h3>
               <p className="text-xs text-text-muted">Recommended sprint milestones for continuous progression</p>

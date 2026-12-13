@@ -4,11 +4,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Circle,
-  Clock,
-  Award,
-  BookOpen,
-  Sparkles,
-  HelpCircle,
   ChevronRight,
   ChevronLeft,
   Check,
@@ -21,6 +16,19 @@ import Button from '../../components/Button';
 import Spinner from '../../components/Spinner';
 import toast from 'react-hot-toast';
 
+function getVideoEmbedConfig(lesson) {
+  const url = lesson?.video_url;
+  if (!url) return null;
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (ytMatch) {
+    const params = new URLSearchParams({ rel: '0', modestbranding: '1' });
+    if (lesson.video_start_seconds != null) params.set('start', String(lesson.video_start_seconds));
+    if (lesson.video_end_seconds != null) params.set('end', String(lesson.video_end_seconds));
+    return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}?${params.toString()}` };
+  }
+  return { type: 'video', src: url };
+}
+
 export default function ModuleDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -30,9 +38,6 @@ export default function ModuleDetail() {
   const [activeLessonIndex, setActiveLessonIndex] = useState(0);
   const [completedLessonIds, setCompletedLessonIds] = useState([]);
   const [completing, setCompleting] = useState(false);
-
-  // Quiz state for current lesson: { [quizIndex]: selectedOptionIndex }
-  const [quizAnswers, setQuizAnswers] = useState({});
 
   useEffect(() => {
     fetchModuleDetail();
@@ -85,7 +90,6 @@ export default function ModuleDetail() {
         // Auto advance to next lesson if available
         if (activeLessonIndex < (module.lessons?.length || 1) - 1) {
           setActiveLessonIndex(activeLessonIndex + 1);
-          setQuizAnswers({});
         }
       }
     } catch (err) {
@@ -107,6 +111,7 @@ export default function ModuleDetail() {
 
   const lessons = module.lessons || [];
   const currentLesson = lessons[activeLessonIndex] || {};
+  const videoEmbed = getVideoEmbedConfig(currentLesson);
   const isCurrentLessonComplete = completedLessonIds.includes(currentLesson.id);
   const totalLessons = lessons.length;
   const progressPct = Math.round((completedLessonIds.length / Math.max(1, totalLessons)) * 100);
@@ -127,9 +132,6 @@ export default function ModuleDetail() {
               <Badge variant="purple" size="sm">
                 {module.category_name}
               </Badge>
-              <Badge variant="default" size="sm">
-                {module.difficulty}
-              </Badge>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-text-heading">
               {module.title}
@@ -142,7 +144,7 @@ export default function ModuleDetail() {
           <div className="text-right">
             <p className="text-[10px] text-text-dim uppercase font-semibold">Progress</p>
             <p className="text-sm font-bold text-text-heading">
-              {completedLessonIds.length}/{totalLessons} Lessons ({progressPct}%)
+              {completedLessonIds.length}/{totalLessons} Topics ({progressPct}%)
             </p>
           </div>
           <div className="w-10 h-10 rounded-full border-2 border-border flex items-center justify-center relative">
@@ -156,8 +158,8 @@ export default function ModuleDetail() {
         {/* Left Column: Lesson Syllabus Navigator */}
         <div className="lg:col-span-4 space-y-4">
           <Card className="p-4">
-            <h3 className="text-xs font-semibold text-text-dim uppercase tracking-wider mb-3 px-2">
-              Module Lessons
+            <h3 className="text-xs font-bold text-text-dim uppercase tracking-wider mb-3 px-2">
+              Module Topics
             </h3>
             <div className="space-y-1.5">
               {lessons.map((lesson, idx) => {
@@ -169,7 +171,6 @@ export default function ModuleDetail() {
                     key={lesson.id}
                     onClick={() => {
                       setActiveLessonIndex(idx);
-                      setQuizAnswers({});
                     }}
                     className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left text-xs transition-all border ${
                       isActive
@@ -179,7 +180,7 @@ export default function ModuleDetail() {
                   >
                     <div className="shrink-0">
                       {isComplete ? (
-                        <CheckCircle2 className="w-4 h-4 text-accent-emerald" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Circle className="w-4 h-4 text-text-dim" />
                       )}
@@ -187,7 +188,7 @@ export default function ModuleDetail() {
                     <div className="flex-1 truncate">
                       <p className="truncate">{lesson.title}</p>
                       <span className="text-[10px] text-text-dim">
-                        Lesson {idx + 1} • {lesson.estimated_minutes || 15} mins
+                        Topic {idx + 1} • {lesson.estimated_minutes || 15} mins
                       </span>
                     </div>
                     {isActive && <ChevronRight className="w-3.5 h-3.5 text-primary-light shrink-0" />}
@@ -199,8 +200,8 @@ export default function ModuleDetail() {
 
           {/* Learning Objectives Card */}
           <Card className="p-5">
-            <h4 className="text-xs font-semibold text-text-heading flex items-center gap-1.5 mb-3">
-              <Lightbulb className="w-4 h-4 text-accent-amber" />
+            <h4 className="text-xs font-bold text-text-heading flex items-center gap-1.5 mb-3">
+              <Lightbulb className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               Learning Objectives
             </h4>
             <ul className="space-y-2">
@@ -220,8 +221,8 @@ export default function ModuleDetail() {
             {/* Lesson Title & Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 mb-6">
               <div>
-                <span className="text-xs text-primary-light font-semibold uppercase tracking-wider block mb-1">
-                  Lesson {activeLessonIndex + 1} of {totalLessons}
+                <span className="text-xs text-primary-light font-bold uppercase tracking-wider block mb-1">
+                  Topic {activeLessonIndex + 1} of {totalLessons}
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-text-heading">
                   {currentLesson.title}
@@ -245,105 +246,26 @@ export default function ModuleDetail() {
               </div>
             </div>
 
-            {/* Lesson Body Content */}
-            <div className="prose prose-invert max-w-none text-text-muted text-sm leading-relaxed space-y-4 whitespace-pre-line mb-8">
-              {currentLesson.content}
-            </div>
-
-            {/* Real-World Examples Box */}
-            {currentLesson.examples && currentLesson.examples.length > 0 && (
-              <div className="bg-surface-card border border-border rounded-xl p-5 mb-6">
-                <h4 className="text-xs font-bold text-primary-light uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" /> Real-World Workplace Application
-                </h4>
-                <div className="space-y-2">
-                  {currentLesson.examples.map((ex, i) => (
-                    <div key={i} className="text-xs text-text bg-surface-lighter p-3 rounded-lg border border-border/60 leading-relaxed">
-                      {ex}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Practical Exercises Box */}
-            {currentLesson.practical_exercises && currentLesson.practical_exercises.length > 0 && (
-              <div className="bg-primary/5 border border-primary/20 rounded-xl p-5 mb-8">
-                <h4 className="text-xs font-bold text-accent-cyan uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5" /> Actionable Exercise For Today
-                </h4>
-                <ul className="space-y-1.5">
-                  {currentLesson.practical_exercises.map((pe, i) => (
-                    <li key={i} className="text-xs text-text flex items-start gap-2 leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan mt-1.5 shrink-0" />
-                      <span>{pe}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Interactive Knowledge Checks */}
-            {currentLesson.knowledge_checks && currentLesson.knowledge_checks.length > 0 && (
-              <div className="border-t border-border pt-6 mb-8">
-                <h4 className="text-sm font-bold text-text-heading flex items-center gap-2 mb-4">
-                  <HelpCircle className="w-4 h-4 text-primary" />
-                  Knowledge Check
-                </h4>
-                <div className="space-y-6">
-                  {currentLesson.knowledge_checks.map((kc, qIdx) => {
-                    const selected = quizAnswers[qIdx];
-                    const hasAnswered = selected !== undefined;
-                    const isCorrect = selected === kc.correct_index;
-
-                    return (
-                      <div key={qIdx} className="bg-surface-card border border-border p-5 rounded-xl">
-                        <p className="text-xs font-semibold text-text-heading mb-3">
-                          {qIdx + 1}. {kc.question}
-                        </p>
-                        <div className="space-y-2">
-                          {kc.options.map((opt, optIdx) => {
-                            let optionClass = 'bg-surface-light border-border text-text hover:bg-surface-lighter';
-                            if (hasAnswered) {
-                              if (optIdx === kc.correct_index) {
-                                optionClass = 'bg-accent-emerald/20 border-accent-emerald text-emerald-300 font-semibold';
-                              } else if (optIdx === selected) {
-                                optionClass = 'bg-accent-rose/20 border-accent-rose text-rose-300 font-semibold';
-                              }
-                            }
-
-                            return (
-                              <button
-                                key={optIdx}
-                                onClick={() =>
-                                  !hasAnswered && setQuizAnswers({ ...quizAnswers, [qIdx]: optIdx })
-                                }
-                                disabled={hasAnswered}
-                                className={`w-full text-left p-3 rounded-lg border text-xs transition-all ${optionClass}`}
-                              >
-                                {opt}
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {/* Explanation on answer */}
-                        {hasAnswered && (
-                          <div className={`mt-3 p-3 rounded-lg text-xs leading-relaxed border ${
-                            isCorrect
-                              ? 'bg-accent-emerald/10 border-accent-emerald/30 text-emerald-300'
-                              : 'bg-surface-lighter border-border text-text-muted'
-                          }`}>
-                            <strong className="block mb-0.5">
-                              {isCorrect ? '✓ Correct!' : '✗ Feedback:'}
-                            </strong>
-                            {kc.explanation}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+            {/* Embedded Topic Video Player */}
+            {videoEmbed && (
+              <div className="mb-6 rounded-xl overflow-hidden border border-border bg-black aspect-video">
+                {videoEmbed.type === 'youtube' ? (
+                  <iframe
+                    key={currentLesson.id}
+                    src={videoEmbed.src}
+                    title={currentLesson.title}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    key={currentLesson.id}
+                    src={videoEmbed.src}
+                    controls
+                    className="w-full h-full"
+                  />
+                )}
               </div>
             )}
 
@@ -355,7 +277,6 @@ export default function ModuleDetail() {
                 disabled={activeLessonIndex === 0}
                 onClick={() => {
                   setActiveLessonIndex(activeLessonIndex - 1);
-                  setQuizAnswers({});
                 }}
                 icon={ChevronLeft}
               >
@@ -380,7 +301,6 @@ export default function ModuleDetail() {
                     size="sm"
                     onClick={() => {
                       setActiveLessonIndex(activeLessonIndex + 1);
-                      setQuizAnswers({});
                     }}
                     icon={ChevronRight}
                     iconPosition="right"

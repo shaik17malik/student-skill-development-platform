@@ -16,30 +16,30 @@ export default function StatCard({
     },
     blue: {
       bg: 'bg-accent-blue/10',
-      text: 'text-blue-400',
-      border: 'border-accent-blue/20',
+      text: 'text-blue-700 dark:text-blue-400',
+      border: 'border-accent-blue/25',
     },
     emerald: {
       bg: 'bg-accent-emerald/10',
-      text: 'text-emerald-400',
-      border: 'border-accent-emerald/20',
+      text: 'text-emerald-700 dark:text-emerald-400',
+      border: 'border-accent-emerald/25',
     },
     amber: {
       bg: 'bg-accent-amber/10',
-      text: 'text-amber-400',
-      border: 'border-accent-amber/20',
+      text: 'text-amber-700 dark:text-amber-400',
+      border: 'border-accent-amber/25',
     },
     rose: {
       bg: 'bg-accent-rose/10',
-      text: 'text-rose-400',
-      border: 'border-accent-rose/20',
+      text: 'text-rose-700 dark:text-rose-400',
+      border: 'border-accent-rose/25',
     },
   };
 
   const scheme = colorMap[color] || colorMap.purple;
 
   return (
-    <div className={`bg-surface border border-border rounded-2xl p-5 shadow-lg relative overflow-hidden ${className}`}>
+    <div className={`bg-surface border border-border rounded-2xl p-5 shadow-sm dark:shadow-lg relative overflow-hidden ${className}`}>
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-medium text-text-muted mb-1">{title}</p>

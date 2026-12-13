@@ -162,7 +162,7 @@ export default function FacultyAssignments() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-text-heading flex items-center gap-2">
-                <Users className="w-5 h-5 text-accent-emerald" />
+                <Users className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 2. Select Student Mentees ({selectedStudents.length} selected)
               </h3>
             </div>

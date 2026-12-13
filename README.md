@@ -1,7 +1,6 @@
-
 # Student Skill Development Platform (SSP)
 
-A collegiate web application designed to help college students cultivate and benchmark **human-centric soft skills** (interpersonal communication, active listening, negotiation, workplace empathy, leadership, professional etiquette, time management) through structured modular curriculum, situational assessments, practical challenges evaluated by faculty, mock interview labs, personalized learning paths, and verifiable PDF transcripts.
+A full-stack collegiate web application designed to help college students build, benchmark, and showcase placement readiness and core aptitude competencies (**Quantitative Aptitude**, **Logical Reasoning**, and **Verbal Ability**) through video-guided modular lessons, timed diagnostic assessments, practical challenges, personalized learning paths, gamified progress tracking, and verifiable PDF skill portfolios.
 
 ---
 
@@ -19,46 +18,64 @@ After starting the frontend and backend, open:
 
 ## Development Demo Accounts
 
-The primary backend can seed development-only demo users. Configure unique values for `DEMO_ADMIN_PASSWORD`, `DEMO_FACULTY_PASSWORD`, and `DEMO_STUDENT_PASSWORD` in `server/.env` before starting the development server. The values are intentionally not included in this repository or printed by the seeder. Demo accounts are disabled outside development mode.
+The primary backend can seed development-only demo users. Configure unique values for `DEMO_ADMIN_PASSWORD`, `DEMO_FACULTY_PASSWORD`, and `DEMO_STUDENT_PASSWORD` in `server/.env` before starting the development server. Real credentials and `.env` files are intentionally excluded from version control. Demo accounts are disabled outside development mode.
 
 The alternate `backend/` implementation uses `DEMO_PASSWORD` from `backend/.env` when running its standalone seed script.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend (`client/`)
 - **Framework:** React 18 with Vite
-- **Styling:** Tailwind CSS **v3.4** (Dark navy/indigo collegiate theme)
+- **Styling:** Tailwind CSS **v3.4** with emerald/collegiate light & dark theme tokens
 - **Routing:** React Router DOM v6 with role-guarded routes (`ProtectedRoute`, `RoleRoute`)
 - **HTTP Client:** Axios instance with request/response interceptors (auto-attaches JWT, handles 401 logout)
 - **Visualizations:** Recharts (Radar charts for competencies, Bar charts for weekly learning velocities)
-- **Icons:** Lucide React
-- **Notifications:** react-hot-toast
+- **Forms & UI:** `react-hook-form`, `lucide-react`, `react-hot-toast`
 
 ### Backend (`server/`)
 - **Framework:** FastAPI (Python 3.12, fully asynchronous) with Uvicorn
-- **Database Driver:** Motor (async MongoDB driver) with Pydantic v2 document models
-- **Database Resilience:** Connects to local MongoDB (`mongodb://localhost:27017`) or MongoDB Atlas. In development without a live local port 27017, seamlessly falls back to `mongomock-motor` with automatic auto-seeding.
-- **Security & Cryptography:** `bcrypt` (direct threadpooled execution) and `PyJWT`
+- **Database Driver:** Motor (async MongoDB driver) with Pydantic v2 schemas and idempotent collection indexes
+- **Database Resilience:** Connects to local MongoDB (`mongodb://localhost:27017`) or MongoDB Atlas. In development without a live MongoDB instance on port 27017, seamlessly falls back to `mongomock-motor` with automatic seeding and local JSON snapshot persistence
+- **Security & Cryptography:** `bcrypt` and `PyJWT` with HTTP security headers middleware
 - **Rate Limiting:** SlowAPI limiter
-- **Reporting:** ReportLab (official PDF skill portfolio and certificates)
-- **Testing:** pytest, pytest-asyncio, httpx
+- **Reporting:** ReportLab (official PDF skill portfolio and transcripts)
+- **Testing:** `pytest`, `pytest-asyncio`, `httpx`
 
-The primary application is the `client/` and `server/` pair. The archive also contains a separate `frontend/` and `backend/` implementation.
+The primary application is the `client/` and `server/` pair. The repository also preserves an alternate standalone `frontend/` and `backend/` implementation.
 
 ---
 
-## 📐 Platform Core Architecture
+## Platform Core Architecture
 
-```
+```text
 student-skill-development-platform/
 |-- .env.example
+|-- .gitignore
 |-- API_DOCS.md
 |-- PROGRESS.md
+|-- README.md
+|-- START.bat
+|-- start-platform.bat
+|-- start-platform.ps1
+|-- .vscode/
 |-- client/
+|   |-- public/
 |   |-- src/
+|   |   |-- components/
+|   |   |-- context/
+|   |   |-- layouts/
+|   |   |-- pages/
+|   |   |   |-- admin/
+|   |   |   |-- auth/
+|   |   |   |-- faculty/
+|   |   |   |-- student/
+|   |   |-- services/
+|   |-- .env.example
 |   |-- package.json
+|   |-- tailwind.config.js
+|   |-- vite.config.js
 |-- server/
 |   |-- app/
 |   |   |-- core/
@@ -67,27 +84,30 @@ student-skill-development-platform/
 |   |   |-- services/
 |   |   |-- utils/
 |   |-- scripts/
+|   |   |-- curriculum_data.py
+|   |   |-- seed.py
 |   |-- tests/
+|   |-- uploads/
+|   |-- pytest.ini
 |   |-- requirements.txt
+|   |-- run_server.py
 |-- backend/                (alternate standalone FastAPI implementation)
 |-- frontend/               (alternate standalone React implementation)
-|-- .gitignore
-|-- START.bat
 ```
 
 ---
 
-## 💡 Key Educational Features
+## Key Features
 
-1. **Collegiate Soft-Skills Curriculum:** 12 human-centric behavioral disciplines (no coding or programming courses) with 24+ structured modules and bite-sized lessons.
-2. **Objective Skill Assessments:** 20-question situational diagnostic test with server-side answer sanitization (answers are never leaked to client JSON).
-3. **Transparent Scoring Formula:** Documented equation:
+1. **Structured Aptitude & Placement Curriculum:** Three core categories (**Quantitative Aptitude**, **Logical Reasoning**, and **Verbal Ability**) comprising 15 video-guided topics, worked examples, and progress tracking.
+2. **Objective Skill Assessments:** Timed diagnostic assessments with server-side answer sanitization (correct answers are never exposed in client question payloads) and automated strength/weakness breakdowns.
+3. **Transparent Readiness Formula:**
    $$\text{Overall Readiness} = (\text{Assessment Score} \times 0.40) + (\text{Activities Average} \times 0.40) + (\text{Module Progress} \times 0.20)$$
-4. **Practical Roleplay Challenges:** Students submit situational responses (text + attachments) graded by faculty using criterion-by-criterion rubrics.
-5. **STAR Method Mock Interview Lab:** Guided preparation for collegiate placement behavioral interviews with model answer accordions and self-evaluations.
-6. **Smart Recommendations:** Automatically identifies the student's lowest scoring competencies and prioritizes targeted coursework.
-7. **Official PDF Skill Portfolio:** Generates ReportLab PDF transcripts ready for employer placement verification.
-8. **Gamification & Hall of Fame:** Points ledger with unique compound indexing to prevent double-awarding, badges, and a privacy-preserving leaderboard.
+4. **Practical Challenges & Evaluation:** Students submit activity responses and attachments evaluated with criterion-based rubrics.
+5. **Smart Recommendations & Learning Path:** Identifies lower-scoring competency areas and prioritizes targeted modules and practice.
+6. **Student Profile & Official PDF Skill Portfolio:** Dedicated student profile workspace and ReportLab-generated PDF transcripts for placement verification.
+7. **Gamification & Hall of Fame:** Idempotent points ledger (unique compound index preventing duplicate awards), achievement badges, streaks, and a leaderboard.
+8. **Role-Based Dashboards & Administration:** Dedicated interfaces for Students (`/student/*`) and Admins (`/admin/*`), including user management, faculty assignments, module management, platform analytics, audit logs, and platform settings.
 
 ---
 
@@ -97,13 +117,13 @@ student-skill-development-platform/
 
 - Python 3.12 or newer
 - Node.js 18 or newer and npm
-- MongoDB locally, or a MongoDB Atlas connection string
+- MongoDB locally (`mongodb://localhost:27017`), or a MongoDB Atlas connection string (optional in development due to `mongomock-motor` fallback)
 
-### Primary application: `server/` and `client/`
+### Primary Application: `server/` and `client/`
 
-#### Backend
+#### 1. Backend Setup
 
-From the repository root, create a Python environment, install dependencies, and configure local settings:
+From the repository root, create a Python virtual environment, install dependencies, and configure local environment variables:
 
 ```powershell
 cd server
@@ -113,17 +133,17 @@ python -m pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item ..\.env.example .env }
 ```
 
-Edit `server/.env`. Set a strong, unique `JWT_SECRET`, the correct `MONGODB_URI`, and the three demo passwords if you want development demo accounts. Keep this file local; it is ignored by Git.
+Edit `server/.env` and configure a strong `JWT_SECRET`, `MONGODB_URI`, and any local demo account passwords (`DEMO_ADMIN_PASSWORD`, `DEMO_FACULTY_PASSWORD`, `DEMO_STUDENT_PASSWORD`). Never commit `.env` files.
 
-Start the API from the `server/` directory:
+Start the backend API from `server/`:
 
 ```powershell
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-#### Frontend
+#### 2. Frontend Setup
 
-In another terminal:
+In a second terminal from the repository root:
 
 ```powershell
 cd client
@@ -132,9 +152,19 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-The Vite API URL is configured with `VITE_API_URL` in `client/.env`.
+`VITE_API_URL` in `client/.env` points the Vite client to the backend API.
 
-#### Tests and production build
+#### 3. One-Command Windows Launch
+
+Once `server/.env`, `server/.venv`, `client/.env`, and `client/node_modules` are configured, you can start both services together from the repository root using:
+
+```powershell
+.\START.bat
+```
+
+(or `.\start-platform.ps1` / `.\start-platform.bat`).
+
+#### 4. Tests and Production Build
 
 ```powershell
 cd server
@@ -143,23 +173,28 @@ cd ..\client
 npm run build
 ```
 
-### Environment variables
+---
+
+### Environment Variables
 
 | Variable | Used by | Purpose |
 | :--- | :--- | :--- |
 | `MONGODB_URI` | `server/`, `backend/` | MongoDB connection string |
-| `MONGODB_DB_NAME` | `server/` | Main application database |
-| `DATABASE_NAME` | `backend/` | Alternate backend database |
-| `JWT_SECRET` | Both backends | Local signing secret; use a strong private value |
+| `MONGODB_DB_NAME` | `server/` | Main application database name |
+| `DATABASE_NAME` | `backend/` | Alternate backend database name |
+| `JWT_SECRET` | Both backends | Secret key for signing JWT tokens (keep private) |
+| `ADMIN_SIGNUP_KEY` | `server/` | Optional private key for admin registration |
 | `DEMO_ADMIN_PASSWORD` | `server/` | Local development admin seed password |
 | `DEMO_FACULTY_PASSWORD` | `server/` | Local development faculty seed password |
 | `DEMO_STUDENT_PASSWORD` | `server/` | Local development student seed password |
 | `DEMO_PASSWORD` | `backend/` | Alternate backend seed password |
-| `VITE_API_URL` | `client/`, `frontend/` | API URL used by the Vite client |
+| `VITE_API_URL` | `client/`, `frontend/` | Backend API base URL for Vite |
 
-Use the committed `.env.example` files as templates. Put real values only in ignored `.env` files; do not commit them.
+Use the committed `.env.example` templates as references. Store real secrets only in local `.env` files excluded by `.gitignore`.
 
-### Alternate implementation: `backend/` and `frontend/`
+---
+
+### Alternate Implementation: `backend/` and `frontend/`
 
 These directories contain a separate FastAPI/PyMongo backend and React/Vite frontend.
 
@@ -173,7 +208,7 @@ python -m pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set the local database, signing secret, and `DEMO_PASSWORD` in `backend/.env`. Seed the development database and start the API:
+Configure `backend/.env`, seed the database, and start the API:
 
 ```powershell
 python seed.py
@@ -182,8 +217,6 @@ python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
 #### Frontend
 
-In another terminal:
-
 ```powershell
 cd frontend
 npm ci
@@ -191,19 +224,9 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Set `VITE_API_URL` in `frontend/.env` to the alternate backend URL if needed.
+---
 
-## Screenshots
+## API & Project Documentation
 
-Screenshots are not included yet. Add application captures under `docs/screenshots/` and link them here when available.
-
-## Future Improvements
-
-- Add CI workflows for backend tests and frontend production builds.
-- Add deployment-specific configuration and operational health checks.
-- Expand accessibility and end-to-end browser coverage.
-- Add reviewed screenshots and deployment documentation.
-
-## API Documentation
-
-See [API_DOCS.md](API_DOCS.md) for endpoint details and [PROGRESS.md](PROGRESS.md) for the implementation checklist.
+- [API_DOCS.md](API_DOCS.md) — Endpoint reference and request/response envelope formats
+- [PROGRESS.md](PROGRESS.md) — Implementation checklist and milestones

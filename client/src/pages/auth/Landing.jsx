@@ -206,9 +206,6 @@ export default function Landing() {
             <a href="#disciplines" className="hover:text-white transition-colors">
               12 Disciplines
             </a>
-            <a href="#star-lab" className="hover:text-white transition-colors">
-              STAR Lab
-            </a>
             <a href="#portals" className="hover:text-white transition-colors">
               Merged Directory
             </a>
@@ -268,8 +265,7 @@ export default function Landing() {
             {/* Subtitle */}
             <p className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
               All platform features merged into a single interactive website: 12 behavioral disciplines,
-              20-question situational diagnostics, STAR mock
-              interview simulations, and verifiable PDF transcripts.
+              20-question situational diagnostics, and verifiable PDF transcripts.
             </p>
 
             {/* Quick 1-Click Launch Bar for All 3 Portals */}
@@ -293,7 +289,7 @@ export default function Landing() {
                     </div>
                     <div className="text-left">
                       <span className="block font-bold text-white leading-tight">Student Portal</span>
-                      <span className="text-[10px] text-slate-400">24 Modules • STAR Lab</span>
+                      <span className="text-[10px] text-slate-400">24 Modules • Diagnostics</span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-teal-400 group-hover:translate-x-1 transition-transform" />
@@ -338,7 +334,6 @@ export default function Landing() {
             {[
               { id: 'curriculum', label: '📚 12 Soft-Skill Tracks', route: '/student/modules', role: 'student' },
               { id: 'diagnostic', label: '📝 Situational Diagnostic', route: '/student/assessments', role: 'student' },
-              { id: 'star', label: '🎙️ STAR Mock Interview', route: '/student/interviews', role: 'student' },
               { id: 'transcripts', label: '📊 PDF Transcripts', route: '/student/progress', role: 'student' },
             ].map((tab) => (
               <button
@@ -468,66 +463,6 @@ export default function Landing() {
             </div>
           )}
 
-          {/* Tab 3: STAR Mock Interview Lab */}
-          {activeTab === 'star' && (
-            <div className="rounded-3xl bg-[#081E15] border border-blue-900/40 p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="text-xl font-bold text-white">STAR Behavioral Mock Interview Lab</h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Rehearse placement interview responses with structured Situation, Task, Action, Result quadrants.
-                  </p>
-                </div>
-                <button
-                  onClick={() => handleLaunchFeature('/student/interviews', 'student')}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
-                >
-                  <span>Open Mock Interview Lab</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* STAR Quadrants Interactive Demo */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                {[
-                  { key: 'situation', title: 'S • Situation', hint: 'Set the context & team challenge' },
-                  { key: 'task', title: 'T • Task', hint: 'Define your specific accountability' },
-                  { key: 'action', title: 'A • Action', hint: 'Concrete empathetic steps taken' },
-                  { key: 'result', title: 'R • Result', hint: 'Quantifiable positive outcome' },
-                ].map((item) => (
-                  <div
-                    key={item.key}
-                    onClick={() => setActiveStarTab(item.key)}
-                    className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
-                      activeStarTab === item.key
-                        ? 'bg-emerald-600/20 border-blue-500 text-white shadow-md'
-                        : 'bg-[#06140E] border-emerald-900/30 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <span className="font-bold text-teal-400 block mb-1">{item.title}</span>
-                    <span className="text-[11px] text-slate-400">{item.hint}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#06140E] border border-blue-900/40 text-xs">
-                <span className="font-bold text-slate-300 block mb-1">
-                  Active STAR Rehearsal Guide ({activeStarTab.toUpperCase()}):
-                </span>
-                <p className="text-slate-400 leading-relaxed">
-                  {activeStarTab === 'situation' &&
-                    'Start with 1-2 sentences identifying the project, setting, and interpersonal challenge.'}
-                  {activeStarTab === 'task' &&
-                    'State what needed resolution, clearly establishing what was expected of you as an individual.'}
-                  {activeStarTab === 'action' &&
-                    'Highlight specific leadership, active listening, or mediation techniques you deployed.'}
-                  {activeStarTab === 'result' &&
-                    'Conclude with the measurable result, teammate feedback, and key behavioral learnings.'}
-                </p>
-              </div>
-            </div>
-          )}
-
           {/* Tab 4: PDF Transcripts */}
           {activeTab === 'transcripts' && (
             <div className="rounded-3xl bg-[#081E15] border border-blue-900/40 p-6 sm:p-8 space-y-6">
@@ -643,7 +578,6 @@ export default function Landing() {
                   {[
                     { label: 'Soft-Skill Modules & Lessons', path: '/student/modules', badge: '24 Modules' },
                     { label: 'Situational Diagnostic Test', path: '/student/assessments', badge: '20 Qs' },
-                    { label: 'STAR Mock Interview Lab', path: '/student/interviews', badge: 'Placement' },
                     { label: 'Personalized Learning Roadmap', path: '/student/learning-path', badge: 'Smart AI' },
                     { label: 'Progress Analytics & PDF Transcripts', path: '/student/progress', badge: 'ReportLab' },
                     { label: 'Achievements & Leaderboard', path: '/student/achievements', badge: 'Gamified' },
@@ -742,9 +676,6 @@ export default function Landing() {
               </button>
               <button onClick={() => handleLaunchFeature('/student/assessments', 'student')} className="hover:text-white">
                 Diagnostic
-              </button>
-              <button onClick={() => handleLaunchFeature('/student/interviews', 'student')} className="hover:text-white">
-                STAR Lab
               </button>
               <button onClick={() => handleLaunchFeature('/admin', 'admin')} className="hover:text-white">
                 Admin Tower

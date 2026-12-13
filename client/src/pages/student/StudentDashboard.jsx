@@ -13,7 +13,6 @@ import {
   AlertCircle,
   Play,
   Flame,
-  Mic,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -149,7 +148,7 @@ export default function StudentDashboard() {
           </div>
           <Link
             to={`/student/assessments/${diagnosticStatus.id}/take`}
-            className="px-4 py-2 rounded-xl bg-accent-amber hover:bg-accent-amber/90 text-background font-bold text-xs shrink-0 flex items-center gap-1.5 justify-center shadow"
+            className="px-4 py-2 rounded-xl bg-accent-amber hover:bg-accent-amber/90 text-slate-950 font-bold text-xs shrink-0 flex items-center gap-1.5 justify-center shadow"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>Start Diagnostic</span>
@@ -206,9 +205,9 @@ export default function StudentDashboard() {
             {competencyData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart cx="50%" cy="50%" outerRadius="75%" data={competencyData}>
-                  <PolarGrid stroke="#164E37" />
-                  <PolarAngleAxis dataKey="subject" stroke="#94A3B8" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                  <PolarRadiusAxis stroke="#164E37" angle={30} domain={[0, 100]} />
+                  <PolarGrid stroke="#64748B" strokeOpacity={0.35} />
+                  <PolarAngleAxis dataKey="subject" stroke="#475569" tick={{ fill: 'currentColor', fontSize: 11, fontWeight: 600 }} />
+                  <PolarRadiusAxis stroke="#64748B" strokeOpacity={0.35} angle={30} domain={[0, 100]} />
                   <Radar
                     name="Proficiency"
                     dataKey="score"
@@ -251,7 +250,7 @@ export default function StudentDashboard() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="text-xs font-semibold text-text-heading line-clamp-1">{item.title}</h4>
-                    <span className="text-[10px] text-accent-amber font-mono font-bold shrink-0">
+                    <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono font-bold shrink-0">
                       +{item.points_reward} pts
                     </span>
                   </div>
@@ -286,44 +285,20 @@ export default function StudentDashboard() {
         </Card>
       </div>
 
-      {/* Quick Launchpad & Earned Badges */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Mock Interview Lab Card */}
-        <Card hover className="group">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-accent-blue/15 text-accent-blue flex items-center justify-center font-bold">
-              STAR
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-text-heading">Mock Interview Practice</h3>
-              <p className="text-xs text-text-muted">STAR Method Behavioral Simulation</p>
-            </div>
-          </div>
-          <p className="text-xs text-text-muted mb-4 leading-relaxed">
-            Practice answering high-frequency campus placement interview questions with structured STAR guidelines and instant model answers.
-          </p>
-          <Link
-            to="/student/interviews"
-            className="w-full py-2 px-3 rounded-xl bg-surface-light group-hover:bg-primary group-hover:text-white text-xs font-semibold text-text transition-all border border-border group-hover:border-primary flex items-center justify-center gap-1.5"
-          >
-            <span>Enter Interview Lab</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </Card>
-
-        {/* Earned Badges Showcase */}
+      {/* Earned Badges Showcase */}
+      <div>
         <Card>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-accent-amber" />
+              <Trophy className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <h3 className="text-sm font-bold text-text-heading">Recent Badges</h3>
             </div>
-            <Link to="/student/achievements" className="text-xs text-primary-light hover:underline">
+            <Link to="/student/achievements" className="text-xs font-bold text-primary-light hover:underline">
               View all
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mt-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
             {recentBadges.length > 0 ? (
               recentBadges.map((b) => (
                 <div
@@ -331,12 +306,12 @@ export default function StudentDashboard() {
                   className="p-2.5 rounded-xl bg-surface-light border border-border text-center flex flex-col items-center"
                 >
                   <span className="text-2xl mb-1">{b.icon || '🏅'}</span>
-                  <span className="text-xs font-semibold text-text-heading line-clamp-1">{b.title}</span>
-                  <span className="text-[10px] text-accent-amber font-mono mt-0.5">+{b.points} pts</span>
+                  <span className="text-xs font-bold text-text-heading line-clamp-1">{b.title}</span>
+                  <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono font-bold mt-0.5">+{b.points} pts</span>
                 </div>
               ))
             ) : (
-              <div className="col-span-2 py-6 text-center text-xs text-text-muted">
+              <div className="col-span-2 sm:col-span-4 py-6 text-center text-xs text-text-muted">
                 Complete modules and assessments to earn your first badges!
               </div>
             )}

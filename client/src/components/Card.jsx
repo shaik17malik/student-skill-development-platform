@@ -3,7 +3,7 @@ import React from 'react';
 export function Card({ children, className = '', hover = false, ...props }) {
   return (
     <div
-      className={`bg-surface border border-border rounded-2xl p-6 shadow-xl ${
+      className={`bg-surface border border-border rounded-2xl p-6 shadow-sm dark:shadow-xl ${
         hover ? 'hover:border-primary/40 hover:shadow-primary/5 transition-all' : ''
       } ${className}`}
       {...props}

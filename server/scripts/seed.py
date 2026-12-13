@@ -22,83 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from motor.motor_asyncio import AsyncIOMotorClient
 from app.core.config import get_settings
 from app.core.security import hash_password
+from scripts.curriculum_data import CATEGORIES, MODULE_SPECS, TOPIC_ASSESSMENTS
 
 settings = get_settings()
-
-CATEGORIES = [
-    {
-        "name": "Communication Skills",
-        "slug": "communication-skills",
-        "description": "Verbal clarity, active listening, articulation, and concise expression for professional dialogues.",
-        "icon": "MessageSquare",
-    },
-    {
-        "name": "Leadership Skills",
-        "slug": "leadership-skills",
-        "description": "Decision-making, guiding teams, empathy, motivation, and leading through influence.",
-        "icon": "Shield",
-    },
-    {
-        "name": "Teamwork and Collaboration",
-        "slug": "teamwork-and-collaboration",
-        "description": "Cooperation, constructive conflict resolution, peer accountability, and cross-functional harmony.",
-        "icon": "Users",
-    },
-    {
-        "name": "Time Management",
-        "slug": "time-management",
-        "description": "Prioritization, Eisenhower matrix, deep-work focus, combating procrastination, and meeting deadlines.",
-        "icon": "Clock",
-    },
-    {
-        "name": "Problem-Solving and Decision-Making",
-        "slug": "problem-solving-and-decision-making",
-        "description": "Root cause analysis, creative brainstorming, logical trade-off evaluation, and structured problem framing.",
-        "icon": "Lightbulb",
-    },
-    {
-        "name": "Emotional Intelligence",
-        "slug": "emotional-intelligence",
-        "description": "Self-awareness, emotional regulation, empathy in interpersonal dynamics, and managing stress gracefully.",
-        "icon": "Heart",
-    },
-    {
-        "name": "Public Speaking",
-        "slug": "public-speaking",
-        "description": "Overcoming stage anxiety, vocal modulation, audience engagement, and storytelling architecture.",
-        "icon": "Mic",
-    },
-    {
-        "name": "Body Language and Confidence",
-        "slug": "body-language-and-confidence",
-        "description": "Posture, eye contact, non-verbal presence, handshake etiquette, and cultivating self-assurance.",
-        "icon": "UserCheck",
-    },
-    {
-        "name": "Interview Skills",
-        "slug": "interview-skills",
-        "description": "Mastering the STAR method, elevator pitches, handling curveball questions, and post-interview follow-up.",
-        "icon": "Briefcase",
-    },
-    {
-        "name": "Presentation Skills",
-        "slug": "presentation-skills",
-        "description": "Slide visual design principles, structuring technical narratives for non-technical stakeholders, and Q&A handling.",
-        "icon": "Presentation",
-    },
-    {
-        "name": "Critical Thinking",
-        "slug": "critical-thinking",
-        "description": "Questioning assumptions, identifying logical fallacies, cognitive biases, and objective evidence synthesis.",
-        "icon": "Brain",
-    },
-    {
-        "name": "Professional Etiquette",
-        "slug": "professional-etiquette",
-        "description": "Workplace email communication, meeting decorum, professional boundaries, digital presence, and networking.",
-        "icon": "CheckSquare",
-    },
-]
 
 PRACTICAL_ACTIVITIES = [
     {
@@ -386,205 +312,23 @@ ACHIEVEMENT_BADGES = [
 
 
 def build_modules_for_category(category_id, cat_slug, cat_name):
-    """Generate 2 comprehensive modules with 3 lessons each for a category."""
+    """Return curated modules and video topics for Quantitative Aptitude, Logical Reasoning, and Verbal Ability."""
     modules = []
-
-    # Module 1
-    mod1_title = f"Foundations of {cat_name}"
-    mod1 = {
-        "title": mod1_title,
-        "slug": f"foundations-of-{cat_slug}",
-        "category_id": category_id,
-        "category_name": cat_name,
-        "description": f"Core principles, behavioral patterns, and practical introductory techniques in {cat_name}.",
-        "difficulty": "Beginner",
-        "estimated_minutes": 45,
-        "learning_objectives": [
-            f"Understand the fundamental significance of {cat_name} in professional settings.",
-            "Identify common interpersonal pitfalls and instinctive cognitive barriers.",
-            "Implement three actionable daily behavioral frameworks.",
-        ],
-        "status": "published",
-        "points_reward": 60,
-        "lessons": [
-            {
-                "id": f"{cat_slug}-l1",
-                "title": f"The Psychology and Core Pillars of {cat_name}",
-                "estimated_minutes": 15,
-                "content": f"### Understanding the Foundations\n\nIn collegiate and workplace environments, technical prowess opens the door, but **{cat_name}** determines your trajectory.\n\nResearch demonstrates that over 85% of long-term career success stems from well-developed human capabilities. By mastering the core pillars of this discipline, you transition from reactive habit to intentional poise.",
-                "examples": [
-                    "A project manager framing feedback around mutual goals rather than subjective fault.",
-                    "A student researcher establishing clear expectations before team delegation.",
-                ],
-                "practical_exercises": [
-                    "Conduct a 5-minute self-audit of your communication patterns during yesterday's meetings.",
-                    "Write down two triggers that challenge your composure.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": f"What is the primary indicator of maturity in {cat_name}?",
-                        "options": [
-                            "Immediate emotional reaction",
-                            "Intentional response grounded in empathy and clarity",
-                            "Domination of the dialogue",
-                            "Avoiding difficult conversations entirely",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "Professional maturity is defined by replacing instinctive emotional reactions with intentional, clear, and empathetic communication.",
-                    }
-                ],
-            },
-            {
-                "id": f"{cat_slug}-l2",
-                "title": f"Common Pitfalls and How to Overcome Them",
-                "estimated_minutes": 15,
-                "content": "### Deconstructing Interpersonal Blind Spots\n\nMost breakdowns in collaboration occur not from malice, but from misaligned assumptions, defensive postures, and ambiguous framing.\n\nKey strategies for prevention:\n- **Explicit Alignment**: Re-confirming conclusions in writing.\n- **Separating Person from Problem**: Focusing criticism on objective processes.",
-                "examples": [
-                    "Translating 'You never submit on time' into 'When deliverables miss the Tuesday cutoff, our team timeline slips by 48 hours.'",
-                ],
-                "practical_exercises": [
-                    "Reframe an abrasive feedback statement into constructive objective feedback.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": "Which framing is most constructive when addressing team delays?",
-                        "options": [
-                            "Accusing the individual of being lazy",
-                            "Describing the objective impact of the timeline slip without personal attacks",
-                            "Ignoring the delay to avoid awkwardness",
-                            "Complaining to senior faculty immediately",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "Describing the objective impact focuses on accountability and problem-solving without provoking defensiveness.",
-                    }
-                ],
-            },
-            {
-                "id": f"{cat_slug}-l3",
-                "title": f"Daily Behavioral Frameworks for Long-term Mastery",
-                "estimated_minutes": 15,
-                "content": "### Translating Theory into Lifelong Muscle Memory\n\nSoft skills are not acquired through passive reading; they require deliberative practice in everyday interactions.\n\nFollow the **Observe-Pause-Frame-Engage (OPFE)** model in every conversation.",
-                "examples": [
-                    "Pausing for 3 seconds before responding to an unexpected question in an interview.",
-                ],
-                "practical_exercises": [
-                    "Commit to the 3-second pause during your next three conversations today.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": "Why is the deliberate pause effective in stressful dialogues?",
-                        "options": [
-                            "It makes you look indifferent",
-                            "It interrupts the amygdala hijack, allowing rational cognitive framing",
-                            "It confuses the counterparty",
-                            "It delays the meeting unnecessarily",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "The pause allows the prefrontal cortex to process information and form a strategic response rather than an emotional reflex.",
-                    }
-                ],
-            },
-        ],
-    }
-    modules.append(mod1)
-
-    # Module 2
-    mod2_title = f"Advanced Workplace Application of {cat_name}"
-    mod2 = {
-        "title": mod2_title,
-        "slug": f"advanced-{cat_slug}",
-        "category_id": category_id,
-        "category_name": cat_name,
-        "description": f"High-stakes workplace scenarios, strategic stakeholder engagement, and executive presence in {cat_name}.",
-        "difficulty": "Advanced",
-        "estimated_minutes": 55,
-        "learning_objectives": [
-            "Navigate complex organizational politics with high integrity.",
-            "De-escalate high-stakes friction with cross-functional leadership.",
-            "Influence without formal authority.",
-        ],
-        "status": "published",
-        "points_reward": 80,
-        "lessons": [
-            {
-                "id": f"{cat_slug}-adv-l1",
-                "title": "Stakeholder Analysis and Perspective Mapping",
-                "estimated_minutes": 15,
-                "content": "### Mapping Hidden Priorities\n\nIn advanced organizational leadership, stakeholders rarely share identical incentives. Identifying their unstated fears, metrics, and goals enables mutually beneficial alignment.",
-                "examples": [
-                    "Understanding that finance fears unbudgeted variance, while engineering fears technical debt.",
-                ],
-                "practical_exercises": [
-                    "Map 3 distinct stakeholders in your college department and identify their primary competing goals.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": "When presenting an initiative to diverse stakeholders, what should be addressed first?",
-                        "options": [
-                            "Your personal career ambition",
-                            "How the proposal mitigates their primary risk or supports their strategic goals",
-                            "How long you spent preparing the slides",
-                            "Only technical jargon",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "Stakeholders engage when their core concerns and strategic risks are addressed upfront.",
-                    }
-                ],
-            },
-            {
-                "id": f"{cat_slug}-adv-l2",
-                "title": "Managing High-Stakes Friction and Negotiations",
-                "estimated_minutes": 20,
-                "content": "### Principled Negotiation Under Pressure\n\nApplying the Harvard Negotiation Project principles:\n1. Separate the people from the problem.\n2. Focus on interests, not positions.\n3. Invent options for mutual gain.\n4. Insist on using objective criteria.",
-                "examples": [
-                    "Negotiating milestone deadlines between academic project leads and external mentors.",
-                ],
-                "practical_exercises": [
-                    "Take a current point of disagreement and identify the underlying interests behind both positions.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": "In principled negotiation, what is the distinction between 'positions' and 'interests'?",
-                        "options": [
-                            "Positions are feelings, interests are facts",
-                            "Positions are what parties say they want; interests are why they want it",
-                            "There is no distinction",
-                            "Positions belong to leaders, interests belong to juniors",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "Positions are concrete demands; interests are the underlying motivations, needs, or fears driving those demands.",
-                    }
-                ],
-            },
-            {
-                "id": f"{cat_slug}-adv-l3",
-                "title": "Executive Poise, Gravitas, and Influencing Without Authority",
-                "estimated_minutes": 20,
-                "content": "### The Anatomy of Executive Presence\n\nPresence is not loudness. It is clarity of thought, calm physiological composure, and speaking with structured economy.\n\nPractice the **Headline-First Communication Model**.",
-                "examples": [
-                    "Summarizing a 30-page departmental review in 3 concise, actionable bullet points.",
-                ],
-                "practical_exercises": [
-                    "Record yourself giving a 90-second executive summary of your current term project.",
-                ],
-                "knowledge_checks": [
-                    {
-                        "question": "What is the hallmark of the Headline-First communication style?",
-                        "options": [
-                            "Sharing background history for 10 minutes before stating the point",
-                            "Delivering the critical conclusion and recommendation immediately in the opening sentence",
-                            "Avoiding any recommendations to stay neutral",
-                            "Using emotional appeals only",
-                        ],
-                        "correct_index": 1,
-                        "explanation": "Executive audiences require the bottom-line conclusion and recommendation upfront to frame subsequent details effectively.",
-                    }
-                ],
-            },
-        ],
-    }
-    modules.append(mod2)
-
+    for spec in MODULE_SPECS:
+        if spec.get("category_slug") == cat_slug:
+            modules.append({
+                "title": spec["title"],
+                "slug": spec["slug"],
+                "category_id": category_id,
+                "category_name": cat_name,
+                "description": spec["description"],
+                "difficulty": spec.get("difficulty", "Intermediate"),
+                "estimated_minutes": spec["estimated_minutes"],
+                "learning_objectives": spec["learning_objectives"],
+                "status": "published",
+                "points_reward": spec["points_reward"],
+                "lessons": spec["lessons"],
+            })
     return modules
 
 
@@ -841,7 +585,9 @@ async def seed_database_direct(db, with_demo_users: bool = False, print_logs: bo
     """Direct database seeder function callable from script or application lifespan."""
     now = datetime.now(timezone.utc)
 
-    # 1. Seed Categories
+    # 1. Replace Categories with Quantitative Aptitude, Logical Reasoning, Verbal Ability
+    valid_cat_slugs = [cat["slug"] for cat in CATEGORIES]
+    await db.skill_categories.delete_many({"slug": {"$nin": valid_cat_slugs}})
     category_map = {}
     for cat in CATEGORIES:
         existing = await db.skill_categories.find_one_and_update(
@@ -856,18 +602,22 @@ async def seed_database_direct(db, with_demo_users: bool = False, print_logs: bo
         if print_logs:
             print(f"  + Category: {cat['name']}")
 
-    # 2. Seed Modules (2+ per category = 24+ modules)
-    total_modules_seeded = 0
+    # 2. Replace Modules with new Quantitative Aptitude, Logical Reasoning, Verbal Ability modules
+    new_modules = []
     for cat in CATEGORIES:
         cat_id = category_map[cat["slug"]]
-        modules = build_modules_for_category(cat_id, cat["slug"], cat["name"])
-        for mod in modules:
-            await db.learning_modules.update_one(
-                {"slug": mod["slug"]},
-                {"$set": {**mod, "updated_at": now}, "$setOnInsert": {"created_at": now}},
-                upsert=True,
-            )
-            total_modules_seeded += 1
+        new_modules.extend(build_modules_for_category(cat_id, cat["slug"], cat["name"]))
+
+    valid_mod_slugs = [mod["slug"] for mod in new_modules]
+    await db.learning_modules.delete_many({"slug": {"$nin": valid_mod_slugs}})
+    total_modules_seeded = 0
+    for mod in new_modules:
+        await db.learning_modules.update_one(
+            {"slug": mod["slug"]},
+            {"$set": {**mod, "updated_at": now}, "$setOnInsert": {"created_at": now}},
+            upsert=True,
+        )
+        total_modules_seeded += 1
     if print_logs:
         print(f"  + Total modules seeded: {total_modules_seeded}")
 
@@ -884,16 +634,57 @@ async def seed_database_direct(db, with_demo_users: bool = False, print_logs: bo
         if print_logs:
             print(f"  + Activity: {act['title']}")
 
-    # 4. Seed Baseline Diagnostic Assessment
+    # 4. Seed Topic Assessments (10 MCQs per topic) + Baseline Diagnostic Assessment
+    diagnostic_questions = []
+    valid_asm_slugs = ["baseline-soft-skills-assessment"]
+    for t_asm in TOPIC_ASSESSMENTS:
+        valid_asm_slugs.append(t_asm["slug"])
+        verified = bool(t_asm.get("video_verified", False))
+        review_status = t_asm.get("review_status") or ("verified" if verified else "pending_review")
+        asm_status = "published" if verified else "pending_review"
+        doc = {
+            "title": t_asm["title"],
+            "slug": t_asm["slug"],
+            "description": t_asm["description"],
+            "category_slug": t_asm["category_slug"],
+            "topic_id": t_asm["topic_id"],
+            "topic_title": t_asm["topic_title"],
+            "video_url": t_asm["video_url"],
+            "video_verified": verified,
+            "review_status": review_status,
+            "type": "topic",
+            "estimated_minutes": 15,
+            "is_initial": False,
+            "passing_score": 60,
+            "questions": t_asm["questions"],
+            "status": asm_status,
+            "updated_at": now,
+        }
+        await db.assessments.update_one(
+            {"slug": doc["slug"]},
+            {"$set": doc, "$setOnInsert": {"created_at": now}},
+            upsert=True,
+        )
+        if verified and t_asm["questions"]:
+            diagnostic_questions.append(t_asm["questions"][0])
+
+    # Remove stale non-personalized assessments from older curricula
+    await db.assessments.delete_many({
+        "is_personalized": {"$ne": True},
+        "slug": {"$nin": valid_asm_slugs},
+    })
+
     assessment_doc = {
-        "title": "Comprehensive Soft-Skills Diagnostic Assessment",
+        "title": "Comprehensive Aptitude & Verbal Diagnostic",
         "slug": "baseline-soft-skills-assessment",
-        "description": "20-question diagnostic evaluation covering all 12 core soft-skills disciplines.",
+        "description": "15-question diagnostic covering all Quantitative Aptitude, Logical Reasoning, and Verbal Ability video topics.",
         "category_slug": "all",
-        "estimated_minutes": 25,
+        "type": "diagnostic",
+        "review_status": "verified",
+        "estimated_minutes": 20,
         "is_initial": True,
         "passing_score": 60,
-        "questions": INITIAL_ASSESSMENT_QUESTIONS,
+        "questions": diagnostic_questions,
         "status": "published",
         "updated_at": now,
     }

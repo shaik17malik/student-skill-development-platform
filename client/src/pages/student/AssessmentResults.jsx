@@ -118,7 +118,7 @@ export default function AssessmentResults() {
         {/* Identified Strengths */}
         <Card className="border border-accent-emerald/30 bg-accent-emerald/5">
           <div className="flex items-center gap-2 mb-4">
-            <CheckCircle2 className="w-5 h-5 text-accent-emerald" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             <h3 className="text-base font-bold text-text-heading">Identified Strengths</h3>
           </div>
           <div className="space-y-2">
@@ -140,7 +140,7 @@ export default function AssessmentResults() {
         {/* Growth & Improvement Areas */}
         <Card className="border border-accent-amber/30 bg-accent-amber/5">
           <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle className="w-5 h-5 text-accent-amber" />
+            <AlertTriangle className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             <h3 className="text-base font-bold text-text-heading">Growth & Focus Areas</h3>
           </div>
           <div className="space-y-2">
@@ -184,9 +184,9 @@ export default function AssessmentResults() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2">
                     {item.is_correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-accent-emerald shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
-                      <XCircle className="w-4 h-4 text-accent-rose shrink-0" />
+                      <XCircle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
                     )}
                     <span className="font-bold text-text-heading">Question {idx + 1}</span>
                   </div>
@@ -195,7 +195,7 @@ export default function AssessmentResults() {
                   </span>
                 </div>
 
-                <p className="text-text-muted font-medium pl-6">{item.question}</p>
+                <p className="text-text-muted font-medium pl-6">{item.question || item.question_text}</p>
 
                 {item.explanation && (
                   <div className="mt-2 pl-6 pt-2 border-t border-border/50 text-[11px] text-text-dim">

@@ -15,11 +15,15 @@ class KnowledgeCheck(BaseModel):
 
 
 class LessonSchema(BaseModel):
-    """Individual lesson within a module."""
+    """Individual lesson/topic within a module."""
     id: str
     title: str
     content: str
     estimated_minutes: int = 15
+    video_url: str | None = None
+    video_start_seconds: int | None = None
+    video_end_seconds: int | None = None
+    video_verified: bool = True
     examples: list[str] = []
     practical_exercises: list[str] = []
     knowledge_checks: list[KnowledgeCheck] = []

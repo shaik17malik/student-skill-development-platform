@@ -21,9 +21,13 @@ function Test-Endpoint {
 }
 
 if (-not (Test-Endpoint $BackendUrl)) {
-    $Python = Join-Path $ServerDirectory "venv\Scripts\python.exe"
-    if (-not (Test-Path -LiteralPath $Python)) {
-        throw "Backend Python environment not found at $Python"
+    $PythonCandidates = @(
+        (Join-Path $ServerDirectory ".venv\Scripts\python.exe"),
+        (Join-Path $ServerDirectory "venv\Scripts\python.exe")
+    )
+    $Python = $PythonCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if (-not $Python) {
+        throw "Backend Python environment not found. Create server\.venv from server\requirements.txt."
     }
 
     Start-Process -FilePath $Python `
@@ -62,4 +66,4 @@ if (-not $BackendReady -or -not $FrontendReady) {
 
 Write-Host "Backend:  $BackendUrl"
 Write-Host "Frontend: $FrontendUrl"
-Start-Process $FrontendUrl
+Write-Host "Open the frontend URL above in your browser."

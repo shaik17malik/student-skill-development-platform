@@ -112,7 +112,7 @@ export default function Achievements() {
                 className={`p-5 text-center flex flex-col justify-between items-center transition-all ${
                   isEarned
                     ? 'border-primary/50 bg-gradient-to-b from-surface-card to-surface shadow-md'
-                    : 'border-border/60 opacity-60 bg-surface'
+                    : 'border-border bg-surface-card'
                 }`}
               >
                 <div className="flex flex-col items-center">
@@ -135,15 +135,15 @@ export default function Achievements() {
                 </div>
 
                 <div className="w-full pt-3 border-t border-border flex items-center justify-between text-xs">
-                  <span className="text-accent-amber font-mono font-bold">
+                  <span className="text-amber-700 dark:text-amber-400 font-mono font-bold">
                     +{b.points || 50} pts
                   </span>
                   {isEarned ? (
-                    <span className="text-accent-emerald flex items-center gap-1 font-semibold text-[11px]">
+                    <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-bold text-[11px]">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Unlocked
                     </span>
                   ) : (
-                    <span className="text-text-dim flex items-center gap-1 text-[11px]">
+                    <span className="text-text-dim flex items-center gap-1 font-semibold text-[11px]">
                       <Lock className="w-3.5 h-3.5" /> Locked
                     </span>
                   )}
@@ -189,7 +189,7 @@ export default function Achievements() {
                       <span>{user.display_name}</span>
                     </td>
                     <td className="py-3 text-text-muted">{user.branch}</td>
-                    <td className="py-3 font-black text-accent-amber text-right font-mono">
+                    <td className="py-3 font-black text-amber-700 dark:text-amber-400 text-right font-mono">
                       {user.total_points}
                     </td>
                   </tr>
@@ -221,7 +221,7 @@ export default function Achievements() {
                     {tx.created_at ? new Date(tx.created_at).toLocaleDateString() : 'Recent'}
                   </span>
                 </div>
-                <span className="text-accent-emerald font-black font-mono shrink-0 pl-2">
+                <span className="text-emerald-700 dark:text-emerald-400 font-black font-mono shrink-0 pl-2">
                   +{tx.points}
                 </span>
               </div>

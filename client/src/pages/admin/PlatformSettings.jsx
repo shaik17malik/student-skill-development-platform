@@ -104,7 +104,7 @@ export default function PlatformSettings() {
       {/* Scoring Weights Form */}
       <Card className="p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <Sliders className="w-5 h-5 text-accent-emerald" />
+          <Sliders className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           <div>
             <h3 className="text-base font-bold text-text-heading">Transparent Readiness Formula Weights</h3>
             <p className="text-xs text-text-muted">Formula: (Assessment × W1) + (Activities × W2) + (Modules × W3) = 100%</p>
