@@ -171,6 +171,11 @@ async def get_assessment_detail(
     asm = await db.assessments.find_one({"_id": obj_id})
     if not asm:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    user_role = current_user.get("role") if current_user else "student"
+    if user_role not in ["faculty", "admin"] and asm.get("status") != "published":
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    if user_role == "student" and asm.get("is_personalized") and asm.get("personalized_for_user_id") != current_user["_id"]:
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
     if asm.get("review_status") == "pending_review" or asm.get("status") == "pending_review":
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -181,7 +186,6 @@ async def get_assessment_detail(
     doc = clean_mongo_doc(asm)
 
     # Sanitize questions for test-taker: remove answers/explanations
-    user_role = current_user.get("role") if current_user else "student"
     if user_role not in ["faculty", "admin"]:
         sanitized_questions = []
         for q in doc.get("questions", []):
