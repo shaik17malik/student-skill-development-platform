@@ -106,7 +106,7 @@ async def create_personalized_assessment(
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
             code="NO_VERIFIED_ASSESSMENTS",
-            message="No verified topic assessments are available for your completed topics yet.",
+            message="No published topic assessments are available for your completed topics yet.",
         )
 
     combined_questions = []
@@ -120,7 +120,7 @@ async def create_personalized_assessment(
     doc = {
         "title": f"Personalized Assessment ({len(topic_titles)} Completed Topics)",
         "slug": f"personalized-{str(student_id)}-{len(completed_topic_ids)}-{int(now.timestamp())}",
-        "description": "Custom MCQ assessment generated from your completed video topics: " + ", ".join(topic_titles) + ".",
+        "description": "Custom practice assessment generated from your completed topics: " + ", ".join(topic_titles) + ".",
         "category_slug": "personalized",
         "type": "personalized",
         "is_personalized": True,
@@ -180,7 +180,7 @@ async def get_assessment_detail(
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
             code="ASSESSMENT_PENDING_REVIEW",
-            message="This topic assessment is pending review because its video content could not be verified.",
+            message="This topic assessment is pending review because it is awaiting administrator review.",
         )
 
     doc = clean_mongo_doc(asm)
