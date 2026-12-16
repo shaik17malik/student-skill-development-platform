@@ -55,16 +55,11 @@ export default function PlatformAnalytics() {
   }
 
   const roleDistribution = [
-    { name: 'Students', value: data?.total_students || 10, color: '#4F46E5' },
-    { name: 'Faculty', value: data?.total_faculty || 3, color: '#8B5CF6' },
+    { name: 'Students', value: data?.total_students ?? 0, color: '#4F46E5' },
+    { name: 'Faculty', value: data?.total_faculty ?? 0, color: '#8B5CF6' },
   ];
 
-  const engagementTrend = [
-    { week: 'Wk 1', completions: 12, submissions: 8 },
-    { week: 'Wk 2', completions: 24, submissions: 18 },
-    { week: 'Wk 3', completions: 38, submissions: 30 },
-    { week: 'Wk 4', completions: 52, submissions: 45 },
-  ];
+  const engagementTrend = data?.weekly_engagement || [];
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
@@ -72,7 +67,7 @@ export default function PlatformAnalytics() {
       <div>
         <h1 className="text-2xl font-bold text-text-heading">Platform Telemetry & Analytics</h1>
         <p className="text-sm text-text-muted mt-1">
-          High-altitude visibility into collegiate adoption, completion velocities, and competency distribution.
+          Live platform usage, learner participation, assessment activity, and progress trends from saved records.
         </p>
       </div>
 
@@ -114,8 +109,8 @@ export default function PlatformAnalytics() {
         <Card className="lg:col-span-2 p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-base font-bold text-text-heading">Monthly Learning Growth Velocity</h3>
-              <p className="text-xs text-text-muted">Module completions vs practical submissions</p>
+              <h3 className="text-base font-bold text-text-heading">Weekly Learning Activity</h3>
+              <p className="text-xs text-text-muted">Completed modules vs student submissions (last 4 weeks)</p>
             </div>
             <div className="flex items-center gap-4 text-xs">
               <span className="flex items-center gap-1.5 text-text-muted">

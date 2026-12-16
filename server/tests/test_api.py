@@ -81,14 +81,16 @@ async def test_auth_password_length_validation(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_faculty_login_is_rejected(client: AsyncClient):
-    """Faculty accounts should not be recognized or allowed to log in."""
+async def test_faculty_login_success(client: AsyncClient):
+    """Faculty accounts can sign in to their own workspace."""
     response = await client.post(
         "/auth/login",
         json={"email": "faculty1@example.com", "password": _TEST_FACULTY_PASSWORD},
     )
-    assert response.status_code == 401
-    assert response.json()["error"]["code"] == "INVALID_CREDENTIALS"
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["user"]["role"] == "faculty"
+    assert "access_token" in data
 
 
 @pytest.mark.asyncio

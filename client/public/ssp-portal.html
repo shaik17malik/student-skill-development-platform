@@ -45,7 +45,7 @@ label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing
 <main>
 <section class="panel" id="loginPanel">
   <form id="loginForm">
-    <div class="field" style="margin-bottom:20px"><label for="loginId">STUDENT ID <span class="req">*</span></label><div class="input-group"><span class="input-icon">👤</span><input class="control" id="loginId" placeholder="Enter Student ID" autocomplete="username" required></div></div>
+    <div class="field" style="margin-bottom:20px"><label for="loginId">STUDENT ID / FACULTY EMAIL <span class="req">*</span></label><div class="input-group"><span class="input-icon">👤</span><input class="control" id="loginId" placeholder="Enter Student ID or faculty email" autocomplete="username" required></div></div>
     <div class="field" style="margin-bottom:20px"><label for="loginPassword">PASSWORD <span class="req">*</span></label><div class="input-group"><span class="input-icon">🔒</span><input class="control" id="loginPassword" type="password" placeholder="Enter Password" autocomplete="current-password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
     <div class="field"><label for="loginCaptchaInput">CAPTCHA VERIFICATION <span class="req">*</span></label><div class="captcha-row"><div class="input-group"><span class="input-icon">⬡</span><input class="control" id="loginCaptchaInput" placeholder="Enter code" required></div><div class="captcha" id="loginCaptcha">K7P4X</div><button class="refresh" type="button" data-refresh="loginCaptcha" aria-label="Refresh captcha">⟳</button></div></div>
     <div class="actions"><button class="primary" type="submit">⇥ &nbsp; Log In</button><button class="secondary" type="reset">Cancel</button></div>
@@ -116,8 +116,10 @@ $('loginForm').onsubmit=async e=>{
   const data=await apiPost('/auth/login',{username:id,email:id,password:pw});
   localStorage.setItem('ssp_token',data.access_token);
   localStorage.setItem('ssp_user',JSON.stringify(data.user));
-  showNotice('Login successful! Opening student profile...',true);
-  goTo(data.user?.role==='admin'?'/admin':'/student/profile');
+  const destination = data.user?.role === 'admin' ? '/admin'
+   : data.user?.role === 'faculty' ? '/faculty' : '/student';
+  showNotice('Login successful! Opening your workspace...',true);
+  goTo(destination);
  }catch(err){
   showNotice(err.message||'Invalid Student ID or password.',false);
   $('loginCaptcha').textContent=code();$('loginCaptchaInput').value='';

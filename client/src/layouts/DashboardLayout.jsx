@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import api from '../services/api';
+import FacultyWorkspaceLayout from './FacultyWorkspaceLayout';
 
 // ─── Shared class helpers ────────────────────────────────────────────────────
 const sidebar =
@@ -185,6 +186,17 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
         setNotificationOpen={setNotificationOpen}
         markAllNotificationsRead={markAllNotificationsRead}
         markSingleNotificationRead={markSingleNotificationRead}
+      />
+    );
+  }
+
+  if (user?.role === 'faculty') {
+    return (
+      <FacultyWorkspaceLayout
+        user={user}
+        theme={theme}
+        toggleTheme={toggleTheme}
+        handleLogout={handleLogout}
       />
     );
   }

@@ -174,7 +174,7 @@ export default function ModuleDetail() {
                     <div className="flex-1 truncate">
                       <p className="truncate">{lesson.title}</p>
                       <span className="text-[10px] text-text-dim">
-                        Topic {idx + 1} • {lesson.estimated_minutes || 15} mins
+                        Topic {idx + 1}
                       </span>
                     </div>
                     {isActive && <ChevronRight className="w-3.5 h-3.5 text-primary-light shrink-0" />}
@@ -240,6 +240,22 @@ export default function ModuleDetail() {
               </div>
             )}
 
+            {toYoutubeEmbedUrl(currentLesson.video_url) && (
+              <section className="mb-6 overflow-hidden rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-800/60 dark:bg-violet-950/20">
+                <div className="mb-3"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Lesson video</p><h3 className="mt-1 text-base font-extrabold text-slate-900 dark:text-white">Watch this lecture</h3></div>
+                <div className="aspect-video overflow-hidden rounded-xl bg-slate-950">
+                  <iframe
+                    src={toYoutubeEmbedUrl(currentLesson.video_url)}
+                    title={`${currentLesson.title || 'Lesson'} lecture`}
+                    className="h-full w-full"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              </section>
+            )}
             {currentLesson.description || currentLesson.content ? (
               <div className="mb-6 rounded-2xl border border-border bg-surface-light p-5 sm:p-6">
                 <h3 className="mb-3 text-sm font-extrabold text-text-heading">Topic Explanation</h3>
@@ -417,4 +433,24 @@ function KnowledgeCheckCard({ check, index }) {
       )}
     </article>
   );
+}
+
+
+function toYoutubeEmbedUrl(rawUrl) {
+  if (!rawUrl) return null;
+  try {
+    const url = new URL(rawUrl);
+    if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtube-nocookie.com'].includes(url.hostname)) return null;
+    let videoId = '';
+    if (url.hostname === 'youtu.be') videoId = url.pathname.split('/').filter(Boolean)[0] || '';
+    else if (url.pathname === '/watch') videoId = url.searchParams.get('v') || '';
+    else {
+      const match = url.pathname.match(/^\/(?:embed|shorts)\/([A-Za-z0-9_-]{6,})/);
+      videoId = match?.[1] || '';
+    }
+    if (!/^[A-Za-z0-9_-]{6,}$/.test(videoId)) return null;
+    return `https://www.youtube-nocookie.com/embed/${videoId}`;
+  } catch {
+    return null;
+  }
 }

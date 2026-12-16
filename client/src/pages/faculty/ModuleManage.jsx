@@ -50,6 +50,7 @@ export default function ModuleManage() {
       title: 'Introduction & Foundations',
       content: 'Core principles of this soft skill...',
       estimated_minutes: 15,
+      video_url: '',
       examples: ['Workplace example here...'],
       practical_exercises: ['Daily reflection practice...'],
       knowledge_checks: [],
@@ -110,6 +111,7 @@ export default function ModuleManage() {
         title: 'Core Fundamentals & Mindset',
         content: 'Overview of foundational techniques...',
         estimated_minutes: 15,
+        video_url: '',
         examples: ['Example dialogue...'],
         practical_exercises: ['5-minute daily exercise...'],
         knowledge_checks: [],
@@ -130,6 +132,12 @@ export default function ModuleManage() {
     setFormObjectives(mod.learning_objectives || ['']);
     setFormLessons(mod.lessons || []);
     setModalOpen(true);
+  };
+
+  const updateLessonField = (lessonIndex, field, value) => {
+    setFormLessons((prev) => prev.map((lesson, index) =>
+      index === lessonIndex ? { ...lesson, [field]: value } : lesson
+    ));
   };
 
   const handleSaveModule = async (e) => {
@@ -393,6 +401,7 @@ export default function ModuleManage() {
                       title: `Lesson ${formLessons.length + 1}`,
                       content: 'Write lesson educational guide...',
                       estimated_minutes: 15,
+                      video_url: '',
                       examples: [],
                       practical_exercises: [],
                       knowledge_checks: [],
@@ -404,11 +413,30 @@ export default function ModuleManage() {
                 + Add Lesson
               </button>
             </div>
-            <div className="space-y-2 max-h-48 overflow-y-auto">
-              {formLessons.map((l, i) => (
-                <div key={l.id} className="p-2.5 bg-surface-card border border-border rounded-xl flex items-center justify-between">
-                  <span className="truncate flex-1 font-medium text-text">{l.title}</span>
-                  <span className="text-text-dim text-[11px] ml-2">{l.estimated_minutes}m</span>
+            <div className="space-y-3 max-h-[440px] overflow-y-auto pr-1">
+              {formLessons.map((lesson, index) => (
+                <div key={lesson.id} className="rounded-xl border border-border bg-surface-card p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-text-heading">Topic {index + 1}</span>
+                    <span className="text-[10px] text-text-dim">Lesson content and lecture link</span>
+                  </div>
+                  <label className="block text-[11px] font-semibold text-text-muted">Topic title
+                    <input value={lesson.title || ''} onChange={(e) => updateLessonField(index, 'title', e.target.value)} required className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-text-heading" placeholder="e.g. Percentages" />
+                  </label>
+                  <label className="block text-[11px] font-semibold text-text-muted">Lesson explanation
+                    <textarea value={lesson.content || ''} onChange={(e) => updateLessonField(index, 'content', e.target.value)} required rows={3} className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-text-heading" placeholder="Write the topic explanation for students..." />
+                  </label>
+                  <label className="block text-[11px] font-semibold text-text-muted">Lecture video URL (YouTube)
+                    <input type="url" value={lesson.video_url || ''} onChange={(e) => updateLessonField(index, 'video_url', e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-text-heading" placeholder="https://www.youtube.com/watch?v=..." />
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <label className="block text-[11px] font-semibold text-text-muted">Estimated learning time (minutes)
+                      <input type="number" min={1} max={600} value={lesson.estimated_minutes || 15} onChange={(e) => updateLessonField(index, 'estimated_minutes', Number(e.target.value))} className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-text-heading" />
+                    </label>
+                    <div className="flex items-end justify-end">
+                      <button type="button" disabled={formLessons.length === 1} onClick={() => setFormLessons((prev) => prev.filter((_, i) => i !== index))} className="rounded-lg border border-rose-200 px-3 py-2 text-[11px] font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-rose-900 dark:hover:bg-rose-950/30">Remove topic</button>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
