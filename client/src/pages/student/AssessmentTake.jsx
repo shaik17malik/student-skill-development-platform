@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Clock,
@@ -25,10 +25,31 @@ export default function AssessmentTake() {
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(20 * 60);
+  const [tabSwitchCount, setTabSwitchCount] = useState(0);
+  const tabSwitchCountRef = useRef(0);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     fetchAssessment();
   }, [id]);
+
+  // Three tab switches trigger automatic submission and an integrity flag.
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden' || submittingRef.current) return;
+      const nextCount = tabSwitchCountRef.current + 1;
+      tabSwitchCountRef.current = nextCount;
+      setTabSwitchCount(nextCount);
+      if (nextCount >= 3) {
+        toast.error('Assessment ended: you switched tabs three times.');
+        handleSubmitAnswers(true, nextCount);
+      } else {
+        toast((3 - nextCount) + ' tab switch warning(s) remaining.', { icon: '⚠️' });
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [assessment, selectedAnswers, submitting]);
 
   // Timer countdown
   useEffect(() => {
@@ -71,19 +92,20 @@ export default function AssessmentTake() {
     }));
   };
 
-  const handleSubmitAnswers = async () => {
-    if (submitting) return;
+  const handleSubmitAnswers = async (forceSubmit = false, integrityCount = tabSwitchCountRef.current) => {
+    if (submittingRef.current || submitting) return;
 
     const questions = assessment?.questions || [];
     const answeredCount = Object.keys(selectedAnswers).length;
 
-    if (answeredCount < questions.length) {
+    if (!forceSubmit && answeredCount < questions.length) {
       const confirmIncomplete = window.confirm(
         `You have answered ${answeredCount} of ${questions.length} questions. Are you sure you want to submit?`
       );
       if (!confirmIncomplete) return;
     }
 
+    submittingRef.current = true;
     setSubmitting(true);
     try {
       // Build answers payload matching AssessmentSubmissionRequest
@@ -98,6 +120,7 @@ export default function AssessmentTake() {
       const res = await api.post(`/assessments/${id}/attempts`, {
         answers: answersPayload,
         idempotency_key: idempotencyKey,
+        tab_switch_count: integrityCount,
       });
 
       if (res.data?.success) {
@@ -107,6 +130,7 @@ export default function AssessmentTake() {
     } catch (err) {
       toast.error(err.response?.data?.error?.message || 'Failed to submit assessment');
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -134,6 +158,7 @@ export default function AssessmentTake() {
           <span className="text-sm font-bold text-text-heading">
             Question {currentIndex + 1} of {questions.length}
           </span>
+          <span className="block text-[11px] text-amber-700 dark:text-amber-400">Tab switches: {tabSwitchCount}/3</span>
         </div>
 
         <div className="fixed top-20 right-4 sm:right-6 z-30 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light border border-border font-mono text-sm text-text-heading shadow-lg shadow-black/10">
