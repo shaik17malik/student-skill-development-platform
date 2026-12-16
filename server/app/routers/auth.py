@@ -17,7 +17,6 @@ from app.core.security import (
     verify_password,
 )
 from app.schemas.auth import (
-    AdminRegisterRequest,
     ForgotPasswordRequest,
     LoginRequest,
     RegisterRequest,
