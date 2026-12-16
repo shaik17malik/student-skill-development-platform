@@ -222,7 +222,11 @@ async def submit_assessment_attempt(
     """
     asm_id = validate_object_id(assessment_id, "assessment_id")
     asm = await db.assessments.find_one({"_id": asm_id})
-    if not asm or asm.get("status") != "published":
+    if (
+        not asm
+        or asm.get("status") != "published"
+        or asm.get("review_status") == "pending_review"
+    ):
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
     if asm.get("is_personalized") and asm.get("personalized_for_user_id") != current_user["_id"]:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
