@@ -205,3 +205,26 @@
 }
 /* Exclude elements where transitions look bad */
 img, svg, video { transition: none !important; }
+
+
+/* Softer dark theme: keep contrast while avoiding near-black screens. */
+html.dark body {
+  background-color: #283448;
+  color: #e7edf6;
+}
+html.dark .bg-slate-950,
+html.dark .dark\\:bg-slate-950 { background-color: #29364a !important; }
+html.dark .bg-slate-900,
+html.dark .dark\\:bg-slate-900 { background-color: #303e53 !important; }
+html.dark .bg-slate-800,
+html.dark .dark\\:bg-slate-800 { background-color: #39485f !important; }
+html.dark .bg-slate-700,
+html.dark .dark\\:bg-slate-700 { background-color: #485871 !important; }
+html.dark .bg-slate-600,
+html.dark .dark\\:bg-slate-600 { background-color: #586982 !important; }
+html.dark .border-slate-800,
+html.dark .dark\\:border-slate-800,
+html.dark .border-slate-700,
+html.dark .dark\\:border-slate-700 { border-color: #52627a !important; }
+html.dark .bg-slate-900\\/50,
+html.dark .dark\\:bg-slate-900\\/50 { background-color: rgba(48, 62, 83, .65) !important; }
