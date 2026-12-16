@@ -174,7 +174,11 @@ async def get_assessment_detail(
     user_role = current_user.get("role") if current_user else "student"
     if user_role not in ["faculty", "admin"] and asm.get("status") != "published":
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
-    if user_role == "student" and asm.get("is_personalized") and asm.get("personalized_for_user_id") != current_user["_id"]:
+    if asm.get("is_personalized") and (
+        current_user is None
+        or user_role != "student"
+        or asm.get("personalized_for_user_id") != current_user["_id"]
+    ):
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
     if asm.get("review_status") == "pending_review" or asm.get("status") == "pending_review":
         raise AppException(
@@ -218,7 +222,9 @@ async def submit_assessment_attempt(
     """
     asm_id = validate_object_id(assessment_id, "assessment_id")
     asm = await db.assessments.find_one({"_id": asm_id})
-    if not asm:
+    if not asm or asm.get("status") != "published":
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    if asm.get("is_personalized") and asm.get("personalized_for_user_id") != current_user["_id"]:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
 
     student_id = current_user["_id"]
