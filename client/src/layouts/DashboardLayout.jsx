@@ -4,7 +4,7 @@ import {
   LayoutDashboard, BookOpen, Award, Compass, BarChart2, Trophy, Users,
   FolderKanban, FileText, UserCheck, User, Activity, Sliders, Keyboard,
   Bell, Menu, X, ChevronLeft, ChevronRight, LogOut, CheckCheck, Sun, Moon,
-  Search, Sparkles, StickyNote, Settings, Target, Lightbulb, ArrowRight,
+  Search, Sparkles, Settings, Target, Lightbulb, ArrowRight,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
@@ -604,14 +604,6 @@ function StudentWorkspaceLayout({
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const lightModeApplied = useRef(false);
-
-  useEffect(() => {
-    if (!lightModeApplied.current) {
-      lightModeApplied.current = true;
-      if (theme === 'dark') toggleTheme();
-    }
-  }, [theme, toggleTheme]);
 
   const activeItem = STUDENT_WORKSPACE_NAV.find((item) =>
     item.path === '/student'
@@ -676,15 +668,6 @@ function StudentWorkspaceLayout({
               </Link>
             );
           })}
-          <button
-            type="button"
-            onClick={() => toast('My Notes is coming soon.')}
-            className={navLinkClass(false)}
-          >
-            <StickyNote className="h-[18px] w-[18px] text-slate-400" />
-            <span className="flex-1 text-left">My Notes</span>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">SOON</span>
-          </button>
           {STUDENT_WORKSPACE_NAV.slice(6).map(({ label, path, icon: Icon }) => {
             const active = location.pathname === path || location.pathname.startsWith(path + '/');
             return (
