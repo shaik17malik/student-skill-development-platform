@@ -4,7 +4,7 @@ import {
   LayoutDashboard, BookOpen, Award, Compass, BarChart2, Trophy, Users,
   FolderKanban, FileText, UserCheck, User, Activity, Sliders, Keyboard,
   Bell, Menu, X, ChevronLeft, ChevronRight, LogOut, CheckCheck, Sun, Moon,
-  Search, Sparkles, Settings, Target, Lightbulb, ArrowRight,
+  Search, Sparkles, Settings, Target, Lightbulb, ArrowRight, ShieldCheck,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
