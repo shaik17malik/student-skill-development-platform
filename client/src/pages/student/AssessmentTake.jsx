@@ -187,6 +187,15 @@ export default function AssessmentTake() {
             <h2 className="text-lg sm:text-xl font-bold text-text-heading leading-snug">
               {currentQ.question}
             </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-surface-light px-2 py-1 text-[10px] font-bold uppercase text-text-muted">{currentQ.difficulty || 'medium'} difficulty</span>
+            </div>
+            {currentQ.hint && (
+              <details className="rounded-xl border border-border bg-surface-light p-3 text-xs text-text-muted">
+                <summary className="cursor-pointer font-semibold text-text-heading">Show hint</summary>
+                <p className="mt-2 leading-relaxed">{currentQ.hint}</p>
+              </details>
+            )}
           </div>
 
           {/* Options */}
