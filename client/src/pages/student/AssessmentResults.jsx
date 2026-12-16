@@ -113,6 +113,13 @@ export default function AssessmentResults() {
         </div>
       </Card>
 
+      {results.integrity_flagged && (
+        <Card className="border border-amber-500/40 bg-amber-500/5">
+          <p className="text-sm font-bold text-amber-700 dark:text-amber-400">Assessment integrity notice</p>
+          <p className="text-xs text-text-muted mt-1">This attempt was automatically submitted after three tab switches. Tab switches recorded: {results.tab_switch_count || 3}.</p>
+        </Card>
+      )}
+
       {/* Strengths & Improvement Areas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Identified Strengths */}
