@@ -1,5 +1,5 @@
 """Asynchronous MongoDB connection management using Motor."""
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
@@ -61,7 +61,7 @@ async def bootstrap_admin_account(db: AsyncIOMotorDatabase) -> bool:
             logger.error("Admin bootstrap skipped: the configured email is already used by a non-admin account.")
         return False
 
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     password_hash = await hash_password(password)
     admin_doc = {
         "email": email,
