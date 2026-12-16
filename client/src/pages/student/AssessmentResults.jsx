@@ -197,10 +197,19 @@ export default function AssessmentResults() {
 
                 <p className="text-text-muted font-medium pl-6">{item.question || item.question_text}</p>
 
+                {item.hint && (
+                  <div className="mt-2 pl-6 text-[11px] text-text-dim">
+                    <span className="font-semibold text-text-heading">Hint: </span>{item.hint}
+                  </div>
+                )}
                 {item.explanation && (
                   <div className="mt-2 pl-6 pt-2 border-t border-border/50 text-[11px] text-text-dim">
-                    <span className="font-semibold text-text-heading">Behavioral Rationale: </span>
-                    {item.explanation}
+                    <span className="font-semibold text-text-heading">Explanation: </span>{item.explanation}
+                  </div>
+                )}
+                {item.solution_steps && (
+                  <div className="mt-2 pl-6 text-[11px] text-text-dim whitespace-pre-wrap">
+                    <span className="font-semibold text-text-heading">Step-by-step solution: </span>{item.solution_steps}
                   </div>
                 )}
               </div>
