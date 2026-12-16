@@ -223,6 +223,9 @@ async def submit_assessment_attempt(
         duplicate = await db.assessment_attempts.find_one({
             "student_id": student_id,
             "idempotency_key": payload.idempotency_key,
+        "tab_switch_count": payload.tab_switch_count,
+        "integrity_flagged": payload.tab_switch_count >= 3,
+        "integrity_note": "Assessment auto-submitted after repeated tab switching." if payload.tab_switch_count >= 3 else None,
         })
         if duplicate:
             return format_response(duplicate)
