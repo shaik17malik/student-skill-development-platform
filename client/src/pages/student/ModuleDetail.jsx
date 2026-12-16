@@ -344,7 +344,7 @@ export default function ModuleDetail() {
 
 
 function LessonExplanation({ content }) {
-  const lines = String(content || '').split('\\n');
+  const lines = String(content || '').split('\n');
   return (
     <div className="space-y-2 text-sm leading-7 text-text-muted">
       {lines.map((raw, index) => {
@@ -360,7 +360,7 @@ function LessonExplanation({ content }) {
 }
 
 function inlineLessonText(value, keyPrefix) {
-  return String(value).split(/(\\*\\*.*?\\*\\*|`[^`]+`)/g).map((part, index) => {
+  return String(value).split(/(\*\*.*?\*\*|`[^`]+`)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={keyPrefix + index} className="font-extrabold text-text-heading">{part.slice(2, -2)}</strong>;
     if (part.startsWith('`') && part.endsWith('`')) return <code key={keyPrefix + index} className="rounded bg-slate-200 px-1.5 py-0.5 text-[0.9em] font-bold text-slate-800 dark:bg-slate-700 dark:text-slate-100">{part.slice(1, -1)}</code>;
     return part;
@@ -368,9 +368,9 @@ function inlineLessonText(value, keyPrefix) {
 }
 
 function WorkedExample({ example, index }) {
-  const lines = String(example || '').split('\\n');
+  const lines = String(example || '').split('\n');
   const title = lines[0] || `Example ${index + 1}`;
-  const steps = lines.slice(1).join('\\n');
+  const steps = lines.slice(1).join('\n');
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800/80 sm:p-5">
       <div className="mb-3 flex items-center gap-2">
