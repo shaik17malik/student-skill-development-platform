@@ -232,6 +232,8 @@ def validate_assessment_questions(questions: list[dict]) -> None:
         correct = question.get("correct_index")
         if not isinstance(correct, int) or correct < 0 or correct >= len(options):
             raise AppException(422, "INVALID_CORRECT_OPTION", f"Question {index + 1} has an invalid correct_index.")
+        if len(options) != 4 or any(not str(option).strip() for option in options):
+            raise AppException(422, "INVALID_OPTIONS", f"Question {index + 1} must have four non-empty options.")
         question["difficulty"] = question.get("difficulty", "medium")
         if question["difficulty"] not in ("easy", "medium", "hard"):
             raise AppException(422, "INVALID_DIFFICULTY", f"Question {index + 1} difficulty must be easy, medium, or hard.")
