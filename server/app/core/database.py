@@ -130,11 +130,17 @@ class DatabaseManager:
                 cat_count = await cls.db.skill_categories.count_documents({})
                 if cat_count == 0:
                     logger.info("Database is empty. Seeding initial categories, modules, assessments, and activities...")
-                    from scripts.seed import seed_database_direct
+                    from scripts.seed import seed_database_direct, refresh_student_friendly_curriculum
                     await seed_database_direct(cls.db, with_demo_users=settings.is_development, print_logs=False)
                     logger.info("Initial platform content successfully seeded.")
+                    await refresh_student_friendly_curriculum(cls.db, print_logs=False)
                     if cls.is_mock:
                         await cls.save_mock_snapshot()
+                else:
+                    from scripts.seed import refresh_student_friendly_curriculum
+                    refreshed = await refresh_student_friendly_curriculum(cls.db, print_logs=False)
+                    if refreshed:
+                        logger.info(f"Refreshed student-friendly lesson material in {refreshed} modules.")
         except Exception as seed_err:
             logger.warning(f"Note on initial seeding / restore: {seed_err}")
 
