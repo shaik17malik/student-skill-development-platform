@@ -68,7 +68,7 @@ export default function AssessmentsList() {
         <div>
           <h1 className="text-2xl font-bold text-text-heading">Skill Assessments & Diagnostics</h1>
           <p className="text-sm text-text-muted mt-1">
-            Objective topic evaluations based on your video lessons, plus personalized assessments from completed topics.
+            Practice assessments with clear difficulty levels and personalized evaluations from completed topics.
           </p>
         </div>
 
@@ -145,6 +145,7 @@ export default function AssessmentsList() {
                       <Clock className="w-3.5 h-3.5" />
                       {asm.duration_minutes || 20} mins
                     </span>
+                    <span className="flex items-center gap-1 capitalize">{asm.difficulty || 'medium'}</span>
                     <span className="flex items-center gap-1">
                       <HelpCircle className="w-3.5 h-3.5" />
                       {asm.questions_count || 20} questions
@@ -176,7 +177,7 @@ export default function AssessmentsList() {
                 <div className="flex items-center gap-2 pt-2">
                   {isPendingReview ? (
                     <span className="w-full py-2.5 px-4 rounded-xl bg-surface-light text-text-muted text-xs font-bold text-center border border-border">
-                      Pending Video Verification
+                      Pending Review
                     </span>
                   ) : hasAttempt ? (
                     <>
