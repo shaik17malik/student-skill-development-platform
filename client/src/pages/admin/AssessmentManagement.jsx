@@ -6,7 +6,7 @@ import Card from '../../components/Card';
 import Button from '../../components/Button';
 import Spinner from '../../components/Spinner';
 
-const blankQuestion = () => ({ question: '', options: ['', '', '', ''], correct_index: 0, explanation: '', difficulty: 'medium' });
+const blankQuestion = () => ({ question: '', options: ['', '', '', ''], correct_index: 0, explanation: '', hint: '', solution_steps: '', difficulty: 'medium' });
 const blankForm = () => ({ title: '', description: '', category_slug: 'general', difficulty: 'medium', estimated_minutes: 20, passing_score: 60, status: 'draft', questions: [blankQuestion()] });
 
 export default function AssessmentManagement() {
@@ -95,6 +95,7 @@ export default function AssessmentManagement() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {q.options.map((option, oi) => <div key={oi} className="flex items-center gap-2"><input type="radio" name={'correct-' + qi} checked={q.correct_index === oi} onChange={() => updateQuestion(qi, 'correct_index', oi)} aria-label={'Mark option ' + (oi + 1) + ' correct'} /><input value={option} onChange={(e) => updateOption(qi, oi, e.target.value)} placeholder={'Option ' + (oi + 1)} className="min-w-0 flex-1 rounded-lg border border-border bg-surface p-2.5 text-sm text-text-heading" /></div>)}
                 </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2"><label className="text-xs text-text-muted">Hint for students<textarea value={q.hint || ''} onChange={(e) => updateQuestion(qi, 'hint', e.target.value)} rows="2" placeholder="Give a helpful clue..." className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-text-heading" /></label><label className="text-xs text-text-muted">Step-by-step solution<textarea value={q.solution_steps || ''} onChange={(e) => updateQuestion(qi, 'solution_steps', e.target.value)} rows="3" placeholder="Explain each solving step..." className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-text-heading" /></label></div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2"><label className="text-xs text-text-muted">Question difficulty<select value={q.difficulty} onChange={(e) => updateQuestion(qi, 'difficulty', e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-text-heading"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label><label className="text-xs text-text-muted">Explanation / hint<textarea value={q.explanation} onChange={(e) => updateQuestion(qi, 'explanation', e.target.value)} rows="2" placeholder="Explain why the correct answer is right..." className="mt-1 w-full rounded-lg border border-border bg-surface p-2.5 text-text-heading" /></label></div>
                 <p className="text-[11px] text-text-dim">Select the radio button beside the correct answer. Students see explanations after submission.</p>
               </div>
