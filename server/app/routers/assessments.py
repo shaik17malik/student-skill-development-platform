@@ -195,6 +195,8 @@ async def get_assessment_detail(
                 "options": q.get("options", []),
                 "category_slug": q.get("category_slug"),
                 "score_weight": q.get("score_weight", 5),
+                "difficulty": q.get("difficulty", "medium"),
+                "hint": q.get("hint", ""),
             }
             sanitized_questions.append(sanitized)
         doc["questions"] = sanitized_questions
