@@ -44,13 +44,13 @@ export default function AssessmentManagement() {
 
   const save = async (event) => {
     event.preventDefault();
-    if (form.questions.some((q) => !q.question.trim() || q.options.filter((o) => o.trim()).length < 2 || !q.options[q.correct_index]?.trim())) {
+    if (form.questions.some((q) => !q.question.trim() || q.options.filter((o) => o.trim()).length !== 4 || !q.options[q.correct_index]?.trim())) {
       toast.error('Every question needs text, at least two options, and a valid correct answer.');
       return;
     }
     setSaving(true);
     try {
-      const payload = { ...form, estimated_minutes: Number(form.estimated_minutes), passing_score: Number(form.passing_score), questions: form.questions.map((q) => ({ ...q, options: q.options.filter((o) => o.trim()) })) };
+      const payload = { ...form, estimated_minutes: Number(form.estimated_minutes), passing_score: Number(form.passing_score), questions: form.questions };
       if (editingId) await api.put('/admin/assessments/' + editingId, payload);
       else await api.post('/admin/assessments', payload);
       toast.success(editingId ? 'Assessment updated.' : 'Assessment created.');
