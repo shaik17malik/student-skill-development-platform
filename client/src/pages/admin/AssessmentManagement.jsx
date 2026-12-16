@@ -45,7 +45,7 @@ export default function AssessmentManagement() {
   const save = async (event) => {
     event.preventDefault();
     if (form.questions.some((q) => !q.question.trim() || q.options.filter((o) => o.trim()).length !== 4 || !q.options[q.correct_index]?.trim())) {
-      toast.error('Every question needs text, at least two options, and a valid correct answer.');
+      toast.error('Every question needs text, four options, and a valid correct answer.');
       return;
     }
     setSaving(true);
