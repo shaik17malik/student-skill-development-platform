@@ -46,7 +46,7 @@ const ADMIN_ACTIONS = [
     description: 'Monitor participation, assessment activity and learning outcomes.',
     path: '/admin/analytics',
     label: 'View analytics',
-    icon: ChartNoAxesCombined,
+    icon: BarChart2,
     tone: 'blue',
   },
   {
