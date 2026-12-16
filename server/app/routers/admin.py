@@ -208,3 +208,124 @@ async def get_audit_logs(
     """View recent administrative and security audit events."""
     logs = await db.audit_logs.find().sort("created_at", DESCENDING).limit(50).to_list(50)
     return format_response(logs)
+
+
+class AssessmentAdminRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    title: str = Field(..., min_length=5, max_length=150)
+    description: str = Field(..., min_length=10, max_length=2000)
+    category_slug: str = Field(default="general", min_length=2, max_length=80)
+    difficulty: Literal["easy", "medium", "hard"] = "medium"
+    estimated_minutes: int = Field(default=20, ge=5, le=180)
+    passing_score: int = Field(default=60, ge=0, le=100)
+    questions: list[dict] = Field(..., min_length=1, max_length=100)
+    status: Literal["draft", "published"] = "draft"
+
+
+def validate_assessment_questions(questions: list[dict]) -> None:
+    for index, question in enumerate(questions):
+        if not str(question.get("question", "")).strip():
+            raise AppException(422, "INVALID_QUESTION", f"Question {index + 1} needs question text.")
+        options = question.get("options")
+        if not isinstance(options, list) or len(options) < 2:
+            raise AppException(422, "INVALID_OPTIONS", f"Question {index + 1} needs at least two options.")
+        correct = question.get("correct_index")
+        if not isinstance(correct, int) or correct < 0 or correct >= len(options):
+            raise AppException(422, "INVALID_CORRECT_OPTION", f"Question {index + 1} has an invalid correct_index.")
+        question["difficulty"] = question.get("difficulty", "medium")
+        if question["difficulty"] not in ("easy", "medium", "hard"):
+            raise AppException(422, "INVALID_DIFFICULTY", f"Question {index + 1} difficulty must be easy, medium, or hard.")
+
+
+@router.get("/assessments")
+async def admin_list_assessments(
+    current_user: dict = Depends(require_roles("admin")),
+    db: AsyncIOMotorDatabase = Depends(get_db),
+):
+    """List all assessments, including drafts, for administration."""
+    items = await db.assessments.find({"is_personalized": {"$ne": True}}).sort("updated_at", DESCENDING).to_list(200)
+    return format_response([clean_mongo_doc(item) for item in items])
+
+
+@router.post("/assessments", status_code=status.HTTP_201_CREATED)
+async def admin_create_assessment(
+    payload: AssessmentAdminRequest,
+    current_user: dict = Depends(require_roles("admin")),
+    db: AsyncIOMotorDatabase = Depends(get_db),
+):
+    """Create a draft or published assessment."""
+    validate_assessment_questions(payload.questions)
+    now = datetime.now(timezone.utc)
+    doc = {
+        "title": payload.title,
+        "description": payload.description,
+        "category_slug": payload.category_slug,
+        "difficulty": payload.difficulty,
+        "estimated_minutes": payload.estimated_minutes,
+        "duration_minutes": payload.estimated_minutes,
+        "passing_score": payload.passing_score,
+        "questions": payload.questions,
+        "type": "practice",
+        "is_initial": False,
+        "is_personalized": False,
+        "status": payload.status,
+        "review_status": "verified",
+        "created_by": current_user["_id"],
+        "created_at": now,
+        "updated_at": now,
+    }
+    result = await db.assessments.insert_one(doc)
+    doc["_id"] = result.inserted_id
+    await db.audit_logs.insert_one({"user_id": current_user["_id"], "action": "ASSESSMENT_CREATED", "details": {"assessment_id": str(result.inserted_id), "title": payload.title}, "created_at": now})
+    return format_response(clean_mongo_doc(doc))
+
+
+@router.put("/assessments/{assessment_id}")
+async def admin_update_assessment(
+    assessment_id: str,
+    payload: AssessmentAdminRequest,
+    current_user: dict = Depends(require_roles("admin")),
+    db: AsyncIOMotorDatabase = Depends(get_db),
+):
+    """Update assessment content, difficulty, and publication state."""
+    validate_assessment_questions(payload.questions)
+    asm_id = validate_object_id(assessment_id, "assessment_id")
+    existing = await db.assessments.find_one({"_id": asm_id, "is_personalized": {"$ne": True}})
+    if not existing:
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    now = datetime.now(timezone.utc)
+    update = {
+        "title": payload.title,
+        "description": payload.description,
+        "category_slug": payload.category_slug,
+        "difficulty": payload.difficulty,
+        "estimated_minutes": payload.estimated_minutes,
+        "duration_minutes": payload.estimated_minutes,
+        "passing_score": payload.passing_score,
+        "questions": payload.questions,
+        "status": payload.status,
+        "review_status": "verified",
+        "updated_at": now,
+    }
+    await db.assessments.update_one({"_id": asm_id}, {"$set": update})
+    await db.audit_logs.insert_one({"user_id": current_user["_id"], "action": "ASSESSMENT_UPDATED", "details": {"assessment_id": assessment_id, "title": payload.title}, "created_at": now})
+    return format_response(clean_mongo_doc(await db.assessments.find_one({"_id": asm_id})))
+
+
+@router.delete("/assessments/{assessment_id}")
+async def admin_delete_assessment(
+    assessment_id: str,
+    current_user: dict = Depends(require_roles("admin")),
+    db: AsyncIOMotorDatabase = Depends(get_db),
+):
+    """Delete an assessment only when it has no student attempts."""
+    asm_id = validate_object_id(assessment_id, "assessment_id")
+    existing = await db.assessments.find_one({"_id": asm_id, "is_personalized": {"$ne": True}})
+    if not existing:
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    attempts = await db.assessment_attempts.count_documents({"assessment_id": asm_id})
+    if attempts:
+        raise AppException(409, "ASSESSMENT_HAS_ATTEMPTS", "This assessment has student attempts. Unpublish it instead of deleting it.")
+    await db.assessments.delete_one({"_id": asm_id})
+    await db.audit_logs.insert_one({"user_id": current_user["_id"], "action": "ASSESSMENT_DELETED", "details": {"assessment_id": assessment_id, "title": existing.get("title")}, "created_at": datetime.now(timezone.utc)})
+    return format_response({"message": "Assessment deleted."})
