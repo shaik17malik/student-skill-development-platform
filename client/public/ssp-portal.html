@@ -49,7 +49,7 @@ label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing
     <div class="field" style="margin-bottom:20px"><label for="loginPassword">PASSWORD <span class="req">*</span></label><div class="input-group"><span class="input-icon">🔒</span><input class="control" id="loginPassword" type="password" placeholder="Enter Password" autocomplete="current-password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
     <div class="field"><label for="loginCaptchaInput">CAPTCHA VERIFICATION <span class="req">*</span></label><div class="captcha-row"><div class="input-group"><span class="input-icon">⬡</span><input class="control" id="loginCaptchaInput" placeholder="Enter code" required></div><div class="captcha" id="loginCaptcha">K7P4X</div><button class="refresh" type="button" data-refresh="loginCaptcha" aria-label="Refresh captcha">⟳</button></div></div>
     <div class="actions"><button class="primary" type="submit">⇥ &nbsp; Log In</button><button class="secondary" type="reset">Cancel</button></div>
-    <div class="links"><button class="link-btn" type="button" data-info="forgot">Forgot Password?</button><button class="link-btn" type="button" id="goRegister">New student? Register here</button></div>
+    <div class="links"><button class="link-btn" type="button" data-info="forgot">Forgot Password?</button><button class="link-btn" type="button" id="goRegister">New student? Register here</button><button class="link-btn" type="button" id="goAdmin">Admin portal</button></div>
   </form>
 </section>
 
@@ -58,18 +58,14 @@ label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing
   <h2 class="section-title">PERSONAL INFORMATION</h2>
   <div class="grid">
     <div class="field full"><label for="fullName">FULL NAME <span class="req">*</span></label><input class="control" id="fullName" placeholder="Enter your full name" autocomplete="name" required></div>
-    <div class="field"><label for="dob">DATE OF BIRTH <span class="req">*</span></label><input class="control" id="dob" type="date" required></div>
-    <div class="field"><label for="gender">GENDER <span class="req">*</span></label><select class="control" id="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option><option>Other</option></select></div>
     <div class="field"><label for="email">EMAIL ADDRESS <span class="req">*</span></label><input class="control" id="email" type="email" placeholder="Enter email address" autocomplete="email" required></div>
     <div class="field"><label for="mobile">MOBILE NUMBER <span class="req">*</span></label><input class="control" id="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required></div>
   </div>
   <h2 class="section-title" style="margin-top:28px">ACADEMIC INFORMATION</h2>
   <div class="grid">
-    <div class="field full"><label for="college">COLLEGE / INSTITUTE NAME <span class="req">*</span></label><input class="control" id="college" placeholder="Enter college or institute name" required></div>
-    <div class="field"><label for="studentId">STUDENT ID / USN <span class="req">*</span></label><input class="control" id="studentId" placeholder="Enter your Student ID / USN" required></div>
+    <div class="field"><label for="studentId">STUDENT ID / USN <span class="req">*</span></label><input class="control" id="studentId" placeholder="Enter your Student ID / USN" required><p class="hint">You can use this Student ID to log in later.</p></div>
     <div class="field"><label for="course">COURSE <span class="req">*</span></label><select class="control" id="course" required><option value="">Select course</option><option>BE</option><option>B.Tech</option><option>BCA</option><option>B.Sc</option><option>B.Com</option><option>BA</option><option>MCA</option><option>MBA</option><option>M.Tech</option><option>Other</option></select></div>
     <div class="field"><label for="semester">CLASS / SEMESTER <span class="req">*</span></label><select class="control" id="semester" required><option value="">Select class / semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
-    <div class="field"><label for="academicYear">ACADEMIC YEAR <span class="req">*</span></label><input class="control" id="academicYear" list="academicYearOptions" placeholder="e.g. 2026–2027 or type your year" required><datalist id="academicYearOptions"><option value="2016–2017"><option value="2017–2018"><option value="2018–2019"><option value="2019–2020"><option value="2020–2021"><option value="2021–2022"><option value="2022–2023"><option value="2023–2024"><option value="2024–2025"><option value="2025–2026"><option value="2026–2027"><option value="2027–2028"><option value="2028–2029"><option value="2029–2030"><option value="2030–2031"></datalist><p class="hint">Choose a suggested year or type any academic year.</p></div>
     <div class="field"><label for="passingYear">EXPECTED PASSING YEAR <span class="req">*</span></label><input class="control" id="passingYear" list="passingYearOptions" inputmode="numeric" placeholder="e.g. 2028 or type a year" required><datalist id="passingYearOptions"><option value="2020"><option value="2021"><option value="2022"><option value="2023"><option value="2024"><option value="2025"><option value="2026"><option value="2027"><option value="2028"><option value="2029"><option value="2030"><option value="2031"><option value="2032"><option value="2033"><option value="2034"><option value="2035"></datalist><p class="hint">Choose a suggested year or type your expected passing year.</p></div>
   </div>
   <h2 class="section-title" style="margin-top:28px">ACCOUNT SECURITY</h2>
@@ -97,7 +93,7 @@ function showPanel(which){
  $('heroTitle').textContent=login?'LOG IN':'REGISTER';notice.textContent='';notice.className='notice';
 }
 if(new URLSearchParams(window.location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register'){showPanel('register');}
-$('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');
+$('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');$('goAdmin').onclick=()=>goTo('/admin/login');
 function code(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>chars[Math.floor(Math.random()*chars.length)]).join('')}
 document.querySelectorAll('[data-refresh]').forEach(b=>b.onclick=()=>{const target=$(b.dataset.refresh);target.textContent=code();$('loginCaptchaInput').value='';notice.textContent='';});
 document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const el=$(b.dataset.toggle);el.type=el.type==='password'?'text':'password';b.textContent=el.type==='password'?'◉':'◎';});
@@ -137,15 +133,11 @@ $('registerForm').onsubmit=async e=>{
  try{
   await apiPost('/auth/register',{
    full_name:$('fullName').value.trim(),
-   dob:$('dob').value,
-   gender:$('gender').value,
    email:$('email').value.trim(),
    mobile:$('mobile').value.trim(),
-   college:$('college').value.trim(),
    student_id:registeredId,
    course:$('course').value,
    semester:$('semester').value,
-   academic_year:$('academicYear').value.trim(),
    passing_year:$('passingYear').value.trim(),
    password:$('registerPassword').value,
    confirm_password:$('registerConfirmPassword').value

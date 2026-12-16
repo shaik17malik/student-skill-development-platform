@@ -27,7 +27,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       // Clear token on 401 only if not already on an auth route
-      if (!window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/register')) {
+      if (!window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/register') && !window.location.pathname.startsWith('/admin/login')) {
         localStorage.removeItem('ssp_token');
         localStorage.removeItem('ssp_user');
         window.location.href = '/login?expired=1';

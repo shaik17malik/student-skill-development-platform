@@ -532,6 +532,208 @@ def _q(question, options, correct_index, explanation, category_slug, topic_id):
     }
 
 
+
+
+# Student-friendly teaching material: plain-language introductions, worked steps, and practice.
+# These examples are refreshed into existing module documents on backend startup.
+STUDENT_FRIENDLY_LESSONS = {
+    "qa-percentages": {
+        "student_intro": "A percentage means “out of 100”. You use it when comparing marks, discounts, attendance, salary changes, and exam results.",
+        "examples": [
+            "Example 1 — Find 25% of ₹800.\nStep 1: Change 25% into a fraction: 25/100.\nStep 2: Multiply 800 × 25/100.\nStep 3: 800 ÷ 4 = 200.\nAnswer: 25% of ₹800 is ₹200.",
+            "Example 2 — A bag costs ₹500. Its price increases by 20% and then gets a 10% discount.\nStep 1: 20% of ₹500 = ₹100, so the new price is ₹600.\nStep 2: 10% of ₹600 = ₹60.\nStep 3: ₹600 − ₹60 = ₹540.\nAnswer: Final price is ₹540. The overall change is an 8% increase, not 10%.",
+            "Example 3 — A student scores 36 marks out of 45.\nStep 1: Percentage = (marks scored ÷ total marks) × 100.\nStep 2: (36 ÷ 45) × 100 = 0.8 × 100.\nAnswer: The student scored 80%."
+        ],
+        "practical_exercises": [
+            "Find 15% of ₹600. Show the fraction or multiplication you use.",
+            "A laptop price changes from ₹40,000 to ₹44,000. Find the percentage increase.",
+            "A student gets 42 out of 60 marks. Calculate the percentage."
+        ]
+    },
+    "qa-profit-loss": {
+        "student_intro": "Profit and loss questions compare the price you paid with the price you received. First identify the Cost Price (CP) and Selling Price (SP).",
+        "examples": [
+            "Example 1 — A shopkeeper buys a bag for ₹800 and sells it for ₹920.\nStep 1: CP = ₹800 and SP = ₹920.\nStep 2: Profit = SP − CP = 920 − 800 = ₹120.\nStep 3: Profit % = (Profit ÷ CP) × 100 = (120 ÷ 800) × 100.\nAnswer: Profit is ₹120, which is 15%.",
+            "Example 2 — A shirt has a marked price of ₹1,500 and a discount of 20%.\nStep 1: Discount = 20% of 1,500 = ₹300.\nStep 2: Selling price = 1,500 − 300.\nAnswer: The customer pays ₹1,200.",
+            "Example 3 — A bicycle bought for ₹600 is sold for ₹540.\nStep 1: Loss = CP − SP = 600 − 540 = ₹60.\nStep 2: Loss % = (60 ÷ 600) × 100.\nAnswer: Loss is ₹60, or 10%."
+        ],
+        "practical_exercises": [
+            "An item costs ₹750 and is sold for ₹900. Find the profit and profit percentage.",
+            "A book marked at ₹400 is sold at a 15% discount. Find its selling price.",
+            "A phone cover bought for ₹250 is sold for ₹225. Find the loss percentage."
+        ]
+    },
+    "qa-ratio-proportion": {
+        "student_intro": "A ratio compares quantities. The order matters: a ratio of 2:3 means two parts of the first quantity for every three parts of the second.",
+        "examples": [
+            "Example 1 — Divide ₹1,200 between A and B in the ratio 2:3.\nStep 1: Total parts = 2 + 3 = 5.\nStep 2: One part = 1,200 ÷ 5 = ₹240.\nStep 3: A gets 2 × 240 = ₹480; B gets 3 × 240 = ₹720.\nAnswer: A gets ₹480 and B gets ₹720.",
+            "Example 2 — A:B = 3:4 and B:C = 8:5. Find A:B:C.\nStep 1: Make the B values equal. Multiply 3:4 by 2 to get 6:8.\nStep 2: The second ratio is already 8:5.\nAnswer: A:B:C = 6:8:5.",
+            "Example 3 — Five notebooks cost ₹150. What is the cost of eight notebooks at the same rate?\nStep 1: Cost of one notebook = 150 ÷ 5 = ₹30.\nStep 2: Cost of eight = 8 × 30.\nAnswer: Eight notebooks cost ₹240."
+        ],
+        "practical_exercises": [
+            "Divide ₹2,000 in the ratio 3:2.",
+            "If P:Q = 2:5 and Q:R = 10:7, find P:Q:R.",
+            "Six pens cost ₹90. Find the cost of ten pens at the same rate."
+        ]
+    },
+    "qa-time-work": {
+        "student_intro": "Time and Work is easier when you think in “work completed per day”. A person who finishes a job sooner has a higher daily work rate.",
+        "examples": [
+            "Example 1 — A can finish a job in 10 days and B in 15 days. How long together?\nStep 1: Take total work as LCM(10,15) = 30 units.\nStep 2: A completes 30 ÷ 10 = 3 units per day.\nStep 3: B completes 30 ÷ 15 = 2 units per day.\nStep 4: Together they complete 3 + 2 = 5 units per day.\nAnswer: 30 ÷ 5 = 6 days.",
+            "Example 2 — A finishes a job in 12 days and B in 18 days.\nStep 1: Total work = LCM(12,18) = 36 units.\nStep 2: A's rate = 36 ÷ 12 = 3 units/day; B's rate = 36 ÷ 18 = 2 units/day.\nStep 3: Combined time = 36 ÷ (3 + 2).\nAnswer: They finish in 7.2 days.",
+            "Example 3 — Six workers complete a task in 12 days. How many days will nine workers need at the same rate?\nStep 1: Total work = workers × days = 6 × 12 = 72 worker-days.\nStep 2: Days for 9 workers = 72 ÷ 9.\nAnswer: Nine workers need 8 days."
+        ],
+        "practical_exercises": [
+            "A completes a task in 8 days and B in 12 days. Find their combined time.",
+            "Ten workers finish a job in 18 days. How long would 15 workers take at the same rate?",
+            "A pipe fills a tank in 6 hours and a leak empties it in 12 hours. Find the time to fill the tank when both are open."
+        ]
+    },
+    "qa-probability": {
+        "student_intro": "Probability tells us how likely an event is. It is the number of outcomes we want divided by the number of equally likely outcomes possible.",
+        "examples": [
+            "Example 1 — What is the probability of rolling an even number on a fair die?\nStep 1: Possible results are 1, 2, 3, 4, 5, 6: six outcomes.\nStep 2: Even results are 2, 4, 6: three favourable outcomes.\nStep 3: Probability = 3/6.\nAnswer: 1/2.",
+            "Example 2 — Two fair coins are tossed. What is the probability of getting exactly one head?\nStep 1: Outcomes are HH, HT, TH, TT: four equally likely outcomes.\nStep 2: Exactly one head occurs in HT and TH: two outcomes.\nStep 3: Probability = 2/4.\nAnswer: 1/2.",
+            "Example 3 — A bag has 3 red, 2 blue and 1 green ball. Find the probability of selecting blue.\nStep 1: Total balls = 3 + 2 + 1 = 6.\nStep 2: Blue balls = 2.\nStep 3: Probability = 2/6.\nAnswer: 1/3."
+        ],
+        "practical_exercises": [
+            "Find the probability of getting a number greater than 4 on a fair six-sided die.",
+            "A box contains 5 red and 3 yellow cards. Find the probability of selecting a yellow card.",
+            "Two coins are tossed. Find the probability of getting two tails."
+        ]
+    },
+    "lr-blood-relations": {
+        "student_intro": "Blood relation questions describe a family connection in words. Draw a small family tree and solve one relationship at a time instead of guessing.",
+        "examples": [
+            "Example 1 — Ravi says, “She is the daughter of my mother's only son.” Who is she to Ravi?\nStep 1: Ravi's mother's only son is Ravi (assuming Ravi is male and there is no other son).\nStep 2: The daughter of Ravi is his daughter.\nAnswer: She is Ravi's daughter.",
+            "Example 2 — Meena says, “Arun is the son of my father's sister.” How is Arun related to Meena?\nStep 1: Meena's father's sister is her paternal aunt.\nStep 2: The aunt's son is Meena's cousin.\nAnswer: Arun is Meena's cousin.",
+            "Example 3 — “My mother's brother” is whose relation?\nStep 1: Your mother's brother is your maternal uncle.\nStep 2: Maternal refers to your mother's side of the family.\nAnswer: Maternal uncle."
+        ],
+        "practical_exercises": [
+            "Draw a family tree for: “A is B's mother's father.” State A's relation to B.",
+            "A woman says, “The boy is the son of my only daughter.” What is the boy's relation to her?",
+            "If P is Q's brother and Q is R's mother, how is P related to R?"
+        ]
+    },
+    "lr-coding-decoding": {
+        "student_intro": "Coding and decoding questions hide a word or number using a rule. Find the rule from the example first, then apply exactly the same rule.",
+        "examples": [
+            "Example 1 — If each letter is moved one step forward, CAT becomes DBU. Encode DOG.\nStep 1: D moves to E.\nStep 2: O moves to P.\nStep 3: G moves to H.\nAnswer: DOG becomes EPH.",
+            "Example 2 — If a word's code is the sum of its letter positions (A=1, B=2, ...), find the code for SUN.\nStep 1: S = 19 and U = 21.\nStep 2: N = 14.\nStep 3: Add 19 + 21 + 14.\nAnswer: SUN = 54.",
+            "Example 3 — If each letter is replaced by its opposite alphabet letter (A↔Z, B↔Y), code BAD.\nStep 1: B becomes Y.\nStep 2: A becomes Z.\nStep 3: D becomes W.\nAnswer: BAD becomes YZW."
+        ],
+        "practical_exercises": [
+            "Using the +1 letter rule, encode PEN.",
+            "Using A=1 to Z=26, calculate the code for CAB.",
+            "Using opposite alphabet letters, decode the code XZG."
+        ]
+    },
+    "lr-direction-sense": {
+        "student_intro": "Direction questions track where a person is facing and moving. Use North at the top, East on the right, South at the bottom and West on the left.",
+        "examples": [
+            "Example 1 — A student walks 4 m east and then 3 m north. Find the shortest distance from the starting point.\nStep 1: The horizontal movement is 4 m and the vertical movement is 3 m.\nStep 2: These form a right-angled triangle.\nStep 3: Distance = √(4² + 3²) = √25.\nAnswer: 5 m, towards the north-east.",
+            "Example 2 — A person walks 5 m north, 2 m south and 4 m west.\nStep 1: Net north-south movement = 5 − 2 = 3 m north.\nStep 2: Net east-west movement = 4 m west.\nStep 3: Shortest distance = √(3² + 4²) = 5 m.\nAnswer: 5 m towards the north-west.",
+            "Example 3 — You face north, turn right, then turn right again. Which direction are you facing?\nStep 1: Facing north, a right turn points east.\nStep 2: A second right turn points south.\nAnswer: South."
+        ],
+        "practical_exercises": [
+            "Walk 6 m east and 8 m north. Find the shortest distance and direction.",
+            "A person faces west and turns left. Which direction are they facing now?",
+            "A student walks 7 m south and then 7 m north. How far are they from the starting point?"
+        ]
+    },
+    "lr-seating-arrangement": {
+        "student_intro": "Seating arrangement questions are small logic puzzles. Write each person's name in a box or circle and place only the people whose positions are certain first.",
+        "examples": [
+            "Example 1 — Four students A, B, C and D sit in a row facing north. A is left of B, C is right of B, and D is left of A.\nStep 1: D must be before A.\nStep 2: A must be before B.\nStep 3: C must be after B.\nAnswer: The order is D – A – B – C.",
+            "Example 2 — Six people sit around a circular table. How many seats apart is the person directly opposite you?\nStep 1: There are 6 equal positions around the circle.\nStep 2: Half of 6 is 3.\nAnswer: The opposite person is 3 seats away. Fix one person's position first to avoid rotating the whole diagram.",
+            "Example 3 — P sits immediately to the left of Q, and R sits immediately to the right of Q in a row facing north.\nStep 1: Place P and Q together as P – Q.\nStep 2: R must be next to Q on the right.\nAnswer: The consecutive order is P – Q – R."
+        ],
+        "practical_exercises": [
+            "Five students sit in a row facing north. M is in the middle, N is immediately left of M and P is immediately right of M. Draw the arrangement.",
+            "Eight people sit in a circle. How many positions separate two people sitting opposite each other?",
+            "A is to the right of B; C is to the right of A. Write their order when all face north."
+        ]
+    },
+    "lr-syllogisms": {
+        "student_intro": "A syllogism checks whether a conclusion must be true based only on the statements. Do not add outside knowledge or assume something that was not given.",
+        "examples": [
+            "Example 1 — Statements: All engineers are graduates. Ravi is an engineer. Conclusion: Ravi is a graduate.\nStep 1: Every engineer belongs to the group of graduates.\nStep 2: Ravi is inside the engineer group.\nStep 3: Therefore Ravi must also be inside the graduate group.\nAnswer: The conclusion definitely follows.",
+            "Example 2 — Statements: All roses are flowers. Some flowers are red. Conclusion: Some roses are red.\nStep 1: All roses are inside the flower group.\nStep 2: The red flowers may be roses or may be other flowers.\nStep 3: The statements do not connect the red group specifically to roses.\nAnswer: The conclusion does not definitely follow.",
+            "Example 3 — Statements: No cats are birds. All tigers are cats. Conclusion: No tigers are birds.\nStep 1: Tigers are inside the cat group.\nStep 2: The cat group has no overlap with birds.\nAnswer: No tigers are birds; the conclusion follows."
+        ],
+        "practical_exercises": [
+            "Statements: All doctors are graduates. Anil is a doctor. Decide whether “Anil is a graduate” follows.",
+            "Statements: Some books are new. All new things are useful. Decide whether “Some books are useful” follows.",
+            "Statements: No buses are bicycles. All school buses are buses. Decide whether any school bus can be a bicycle."
+        ]
+    },
+    "va-reading-comprehension": {
+        "student_intro": "Reading comprehension tests whether you understand the passage, not whether you know the topic already. Read the question carefully and support your answer with a line or idea from the passage.",
+        "examples": [
+            "Example 1 — Passage: “The college library extended its hours during exams. More students used the quiet study rooms, and the number of late-evening study sessions increased.” Question: Why were the library hours extended?\nStep 1: Find the sentence that gives the reason or context.\nStep 2: The passage connects the extended hours with students needing more study time during exams.\nAnswer: To give students more time and space to study during exams.",
+            "Example 2 — Passage: “Online classes save travel time. However, students need a quiet place and a reliable internet connection.” Question: What does “However” signal?\nStep 1: Notice that the first sentence gives a benefit.\nStep 2: “However” introduces a limitation or contrast.\nAnswer: It signals that online classes also have challenges.",
+            "Example 3 — Passage: “Water harvesting stores rainwater for later use. It can reduce pressure on groundwater during dry months.” Question: What is the main idea?\nStep 1: Identify the repeated central topic: storing rainwater.\nStep 2: The second sentence explains its benefit.\nAnswer: Rainwater harvesting helps conserve water and reduces groundwater use."
+        ],
+        "practical_exercises": [
+            "Read a short news report and write its main idea in one sentence.",
+            "Find a contrast word in a passage and explain which two ideas it connects.",
+            "Answer an inference question using evidence from the passage rather than personal opinion."
+        ]
+    },
+    "va-synonyms-antonyms": {
+        "student_intro": "A synonym has a similar meaning. An antonym has an opposite meaning. Learn each word in a sentence because the correct choice can depend on the context.",
+        "examples": [
+            "Example 1 — “The instructions were lucid.” Find a synonym for lucid.\nStep 1: Use the sentence: the instructions were easy to understand.\nStep 2: Lucid means clear or easy to understand.\nAnswer: Clear is a synonym; obscure is an antonym.",
+            "Example 2 — “The team made a rapid recovery.” Find an antonym for rapid.\nStep 1: Rapid means fast or quick.\nStep 2: The opposite of fast is slow.\nAnswer: Slow is an antonym of rapid.",
+            "Example 3 — “Meera was reluctant to speak on stage.” Choose a synonym for reluctant.\nStep 1: Reluctant means unwilling or hesitant.\nStep 2: Look for a word with the same sense.\nAnswer: Hesitant is a synonym; eager is an antonym."
+        ],
+        "practical_exercises": [
+            "Write one synonym and one antonym for “generous”.",
+            "Choose the best synonym for “accurate” and use it in a sentence.",
+            "Explain the difference between “affect” and “effect” with one example sentence each."
+        ]
+    },
+    "va-para-jumbles": {
+        "student_intro": "Para jumbles ask you to arrange mixed-up sentences into a clear paragraph. Find the opening idea, pronoun references, time order and linking words.",
+        "examples": [
+            "Example 1 — Arrange: A) Finally, submit the form. B) First, open the application page. C) Then, enter your details. D) Check the information carefully.\nStep 1: “First” clearly starts the process: B.\nStep 2: “Then” follows: C.\nStep 3: Checking must happen before submitting: D then A.\nAnswer: B – C – D – A.",
+            "Example 2 — Arrange: A) This habit improves concentration. B) Many students make a daily study plan. C) It also helps them use time wisely.\nStep 1: B introduces the habit.\nStep 2: A explains the result; “This habit” refers to the plan.\nStep 3: C adds another benefit; “It” refers to the plan/habit.\nAnswer: B – A – C.",
+            "Example 3 — Arrange: A) As a result, the streets became safer. B) The town installed better streetlights. C) Visibility improved for drivers and pedestrians.\nStep 1: B introduces the action.\nStep 2: C explains the immediate effect.\nStep 3: “As a result” introduces the final outcome: A.\nAnswer: B – C – A."
+        ],
+        "practical_exercises": [
+            "Arrange these ideas: “The plants grew.” “The student watered the seeds.” “She planted seeds in a pot.”",
+            "Find the sentence that should open a paragraph when the remaining sentences begin with “This”, “Therefore” and “As a result”.",
+            "Create a three-sentence paragraph using First, Next and Finally."
+        ]
+    },
+    "va-subject-verb-agreement": {
+        "student_intro": "The verb must agree with the subject. A singular subject usually takes a singular verb, and a plural subject usually takes a plural verb. Find the real subject before choosing the verb.",
+        "examples": [
+            "Example 1 — Choose: “Each of the students (has/have) a notebook.”\nStep 1: The subject is “Each”, not “students”.\nStep 2: “Each” is singular.\nAnswer: “Each of the students has a notebook.”",
+            "Example 2 — Choose: “Neither the teacher nor the students (was/were) present.”\nStep 1: With neither…nor, the verb agrees with the nearer subject.\nStep 2: The nearer subject is “students”, which is plural.\nAnswer: “Neither the teacher nor the students were present.”",
+            "Example 3 — Choose: “The list of selected candidates (is/are) ready.”\nStep 1: The subject is “list”, not “candidates”.\nStep 2: “List” is singular.\nAnswer: “The list of selected candidates is ready.”"
+        ],
+        "practical_exercises": [
+            "Choose the correct verb: “Everyone in the class (is/are) ready.” Explain why.",
+            "Choose the correct verb: “The captain, along with the players, (was/were) invited.” Identify the subject.",
+            "Correct the sentence: “The quality of these answers are good.”"
+        ]
+    },
+    "va-paragraph-completion": {
+        "student_intro": "A good final sentence completes the idea already being discussed. It should match the topic, tone and logic. Do not choose an option that suddenly changes the subject.",
+        "examples": [
+            "Example 1 — Paragraph: “Regular exercise improves heart health. It also helps people manage stress. ___”\nOption A: “Therefore, making exercise a regular habit supports overall well-being.”\nOption B: “Many people prefer blue cars.”\nStep 1: The paragraph discusses benefits of exercise.\nStep 2: Option A summarizes those benefits; Option B is unrelated.\nAnswer: Option A.",
+            "Example 2 — Paragraph: “Public transport can reduce the number of private cars on the road. Fewer cars can also lower traffic congestion. ___”\nStep 1: Identify the cause-and-effect chain: public transport → fewer cars → less congestion.\nStep 2: Choose a sentence that concludes this benefit.\nAnswer: “Investing in reliable public transport can make city travel smoother.”",
+            "Example 3 — Paragraph: “Digital notes are easy to search and share. However, students must organize files carefully. ___”\nStep 1: “However” introduces a caution.\nStep 2: The final line should give a useful action related to organizing files.\nAnswer: “Using clear folder names helps students find their notes quickly.”"
+        ],
+        "practical_exercises": [
+            "Complete: “A balanced diet provides energy and nutrients. ___” Write a sentence that logically follows.",
+            "Choose a closing sentence for a paragraph about the benefits of reading. Reject any option about an unrelated topic.",
+            "Write a three-sentence paragraph with a final sentence that summarizes the main point."
+        ]
+    }
+}
+
 TOPIC_ASSESSMENTS = [
     # ===================== QUANTITATIVE APTITUDE =====================
     {

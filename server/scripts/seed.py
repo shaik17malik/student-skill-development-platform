@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from motor.motor_asyncio import AsyncIOMotorClient
 from app.core.config import get_settings
 from app.core.security import hash_password
-from scripts.curriculum_data import CATEGORIES, MODULE_SPECS, TOPIC_ASSESSMENTS
+from scripts.curriculum_data import CATEGORIES, MODULE_SPECS, STUDENT_FRIENDLY_LESSONS, TOPIC_ASSESSMENTS
 
 settings = get_settings()
 
@@ -327,7 +327,7 @@ def build_modules_for_category(category_id, cat_slug, cat_name):
                 "learning_objectives": spec["learning_objectives"],
                 "status": "published",
                 "points_reward": spec["points_reward"],
-                "lessons": spec["lessons"],
+                "lessons": [{**lesson, **STUDENT_FRIENDLY_LESSONS.get(lesson["id"], {})} for lesson in spec["lessons"]],
             })
     return modules
 
@@ -579,6 +579,34 @@ INITIAL_ASSESSMENT_QUESTIONS = [
         "explanation": "Assesses foundational reliability and digital courtesy.",
     },
 ]
+
+
+async def refresh_student_friendly_curriculum(db, print_logs: bool = False):
+    """Refresh only curated lesson teaching content without changing student accounts or progress."""
+    now = datetime.now(timezone.utc)
+    refreshed = 0
+    for category in CATEGORIES:
+        stored_category = await db.skill_categories.find_one({"slug": category["slug"]})
+        if not stored_category:
+            continue
+        modules = build_modules_for_category(
+            stored_category["_id"], category["slug"], category["name"]
+        )
+        for module in modules:
+            result = await db.learning_modules.update_one(
+                {"slug": module["slug"]},
+                {"$set": {
+                    "description": module["description"],
+                    "learning_objectives": module["learning_objectives"],
+                    "lessons": module["lessons"],
+                    "updated_at": now,
+                }},
+            )
+            if result.matched_count:
+                refreshed += 1
+    if print_logs:
+        print(f"  + Refreshed student-friendly lesson content in {refreshed} modules")
+    return refreshed
 
 
 async def seed_database_direct(db, with_demo_users: bool = False, print_logs: bool = True):
