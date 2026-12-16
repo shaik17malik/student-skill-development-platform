@@ -22,7 +22,7 @@ async def list_assessments(
     db: AsyncIOMotorDatabase = Depends(get_db),
 ):
     """List published (and pending-review topic) assessments with student completion status."""
-    query: dict = {"status": {"$in": ["published", "pending_review"]}}
+    query: dict = {"status": "published"}
     if current_user and current_user.get("role") == "student":
         query["$or"] = [
             {"is_personalized": {"$ne": True}},
