@@ -17,7 +17,6 @@ from app.core.security import (
     verify_password,
 )
 from app.schemas.auth import (
-    AdminRegisterRequest,
     ForgotPasswordRequest,
     LoginRequest,
     RegisterRequest,
@@ -124,56 +123,6 @@ async def register_student(
     user_doc["_id"] = result.inserted_id
     user_data = clean_mongo_doc(user_doc)
     user_data["profile"] = clean_mongo_doc(profile_doc)
-
-    return format_response({
-        "access_token": access_token,
-        "token_type": "bearer",
-        "user": user_data,
-    })
-
-
-@router.post("/admin-register", status_code=status.HTTP_201_CREATED)
-@limiter.limit("10/minute")
-async def register_admin(
-    request: Request,
-    payload: AdminRegisterRequest,
-    db: AsyncIOMotorDatabase = Depends(get_db),
-):
-    """Create an administrator account through the public signup flow."""
-    existing_email = await db.users.find_one({"email": {"$regex": f"^{re.escape(payload.email)}$", "$options": "i"}})
-    if existing_email:
-        raise AppException(
-            status_code=status.HTTP_409_CONFLICT,
-            code="EMAIL_EXISTS",
-            message=f"An account with email '{payload.email}' already exists.",
-        )
-
-    now = datetime.now(timezone.utc)
-    user_doc = {
-        "email": payload.email.lower().strip(),
-        "password_hash": await hash_password(payload.password),
-        "full_name": payload.full_name.strip(),
-        "role": "admin",
-        "is_active": True,
-        "created_at": now,
-        "updated_at": now,
-    }
-
-    result = await db.users.insert_one(user_doc)
-    await db.audit_logs.insert_one({
-        "user_id": result.inserted_id,
-        "action": "ADMIN_SELF_REGISTERED",
-        "details": {"email": payload.email, "role": "admin"},
-        "created_at": now,
-    })
-
-    from app.core.database import DatabaseManager
-    if DatabaseManager.is_mock:
-        await DatabaseManager.save_mock_snapshot()
-
-    access_token = create_access_token(user_id=str(result.inserted_id), role="admin")
-    user_doc["_id"] = result.inserted_id
-    user_data = clean_mongo_doc(user_doc)
 
     return format_response({
         "access_token": access_token,

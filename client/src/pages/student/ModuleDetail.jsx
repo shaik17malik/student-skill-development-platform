@@ -16,19 +16,6 @@ import Button from '../../components/Button';
 import Spinner from '../../components/Spinner';
 import toast from 'react-hot-toast';
 
-function getVideoEmbedConfig(lesson) {
-  const url = lesson?.video_url;
-  if (!url) return null;
-  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  if (ytMatch) {
-    const params = new URLSearchParams({ rel: '0', modestbranding: '1' });
-    if (lesson.video_start_seconds != null) params.set('start', String(lesson.video_start_seconds));
-    if (lesson.video_end_seconds != null) params.set('end', String(lesson.video_end_seconds));
-    return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}?${params.toString()}` };
-  }
-  return { type: 'video', src: url };
-}
-
 export default function ModuleDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -111,7 +98,6 @@ export default function ModuleDetail() {
 
   const lessons = module.lessons || [];
   const currentLesson = lessons[activeLessonIndex] || {};
-  const videoEmbed = getVideoEmbedConfig(currentLesson);
   const isCurrentLessonComplete = completedLessonIds.includes(currentLesson.id);
   const totalLessons = lessons.length;
   const progressPct = Math.round((completedLessonIds.length / Math.max(1, totalLessons)) * 100);
@@ -245,27 +231,16 @@ export default function ModuleDetail() {
                 )}
               </div>
             </div>
-
-            {/* Embedded Topic Video Player */}
-            {videoEmbed && (
-              <div className="mb-6 rounded-xl overflow-hidden border border-border bg-black aspect-video">
-                {videoEmbed.type === 'youtube' ? (
-                  <iframe
-                    key={currentLesson.id}
-                    src={videoEmbed.src}
-                    title={currentLesson.title}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video
-                    key={currentLesson.id}
-                    src={videoEmbed.src}
-                    controls
-                    className="w-full h-full"
-                  />
-                )}
+            {currentLesson.description || currentLesson.content ? (
+              <div className="mb-6 rounded-xl border border-border bg-surface-light p-5">
+                <h3 className="text-sm font-bold text-text-heading mb-2">Topic Explanation</h3>
+                <div className="text-sm text-text-muted leading-7 whitespace-pre-wrap">
+                  {currentLesson.content || currentLesson.description}
+                </div>
+              </div>
+            ) : (
+              <div className="mb-6 rounded-xl border border-dashed border-border bg-surface-light p-5 text-sm text-text-muted">
+                Study the topic notes and learning objectives, then mark this topic complete.
               </div>
             )}
 

@@ -113,6 +113,13 @@ export default function AssessmentResults() {
         </div>
       </Card>
 
+      {results.integrity_flagged && (
+        <Card className="border border-amber-500/40 bg-amber-500/5">
+          <p className="text-sm font-bold text-amber-700 dark:text-amber-400">Assessment integrity notice</p>
+          <p className="text-xs text-text-muted mt-1">This attempt was automatically submitted after three tab switches. Tab switches recorded: {results.tab_switch_count || 3}.</p>
+        </Card>
+      )}
+
       {/* Strengths & Improvement Areas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Identified Strengths */}
@@ -197,10 +204,19 @@ export default function AssessmentResults() {
 
                 <p className="text-text-muted font-medium pl-6">{item.question || item.question_text}</p>
 
+                {item.hint && (
+                  <div className="mt-2 pl-6 text-[11px] text-text-dim">
+                    <span className="font-semibold text-text-heading">Hint: </span>{item.hint}
+                  </div>
+                )}
                 {item.explanation && (
                   <div className="mt-2 pl-6 pt-2 border-t border-border/50 text-[11px] text-text-dim">
-                    <span className="font-semibold text-text-heading">Behavioral Rationale: </span>
-                    {item.explanation}
+                    <span className="font-semibold text-text-heading">Explanation: </span>{item.explanation}
+                  </div>
+                )}
+                {item.solution_steps && (
+                  <div className="mt-2 pl-6 text-[11px] text-text-dim whitespace-pre-wrap">
+                    <span className="font-semibold text-text-heading">Step-by-step solution: </span>{item.solution_steps}
                   </div>
                 )}
               </div>

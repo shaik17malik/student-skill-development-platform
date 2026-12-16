@@ -78,25 +78,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const registerAdmin = async (registerData) => {
-    try {
-      const res = await api.post('/auth/admin-register', registerData);
-      if (res.data?.success) {
-        const { access_token, user: userData } = res.data.data;
-        setToken(access_token);
-        setUser(userData);
-        localStorage.setItem('ssp_token', access_token);
-        localStorage.setItem('ssp_user', JSON.stringify(userData));
-        toast.success('Administrator account created successfully.');
-        return { success: true, user: userData };
-      }
-      return { success: false, message: 'Administrator registration failed.' };
-    } catch (err) {
-      const message = err.response?.data?.error?.message || 'Administrator registration failed.';
-      toast.error(message);
-      return { success: false, message };
-    }
-  };
+
 
   const logout = async () => {
     try {
@@ -133,7 +115,6 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated: !!token && !!user,
         login,
         register,
-        registerAdmin,
         logout,
         refreshUser,
       }}

@@ -8,7 +8,6 @@ import DashboardLayout from './layouts/DashboardLayout';
 // Auth Pages
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
-import AdminSignup from './pages/auth/AdminSignup';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 
@@ -26,6 +25,7 @@ import Achievements from './pages/student/Achievements';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AssessmentManagement from './pages/admin/AssessmentManagement';
 import UserManagement from './pages/admin/UserManagement';
 import FacultyAssignments from './pages/admin/FacultyAssignments';
 import PlatformAnalytics from './pages/admin/PlatformAnalytics';
@@ -68,7 +68,6 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/admin-signup" element={<AdminSignup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
@@ -104,6 +103,7 @@ export default function App() {
           >
             <Route index element={<AdminDashboard />} />
             <Route path="users" element={<UserManagement />} />
+            <Route path="assessments" element={<AssessmentManagement />} />
             <Route path="assignments" element={<FacultyAssignments />} />
             <Route path="modules" element={<ModuleManage />} />
             <Route path="analytics" element={<PlatformAnalytics />} />

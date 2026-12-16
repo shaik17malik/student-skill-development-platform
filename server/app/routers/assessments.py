@@ -22,7 +22,7 @@ async def list_assessments(
     db: AsyncIOMotorDatabase = Depends(get_db),
 ):
     """List published (and pending-review topic) assessments with student completion status."""
-    query: dict = {"status": {"$in": ["published", "pending_review"]}}
+    query: dict = {"status": "published"}
     if current_user and current_user.get("role") == "student":
         query["$or"] = [
             {"is_personalized": {"$ne": True}},
@@ -106,7 +106,7 @@ async def create_personalized_assessment(
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
             code="NO_VERIFIED_ASSESSMENTS",
-            message="No verified topic assessments are available for your completed topics yet.",
+            message="No published topic assessments are available for your completed topics yet.",
         )
 
     combined_questions = []
@@ -120,7 +120,7 @@ async def create_personalized_assessment(
     doc = {
         "title": f"Personalized Assessment ({len(topic_titles)} Completed Topics)",
         "slug": f"personalized-{str(student_id)}-{len(completed_topic_ids)}-{int(now.timestamp())}",
-        "description": "Custom MCQ assessment generated from your completed video topics: " + ", ".join(topic_titles) + ".",
+        "description": "Custom practice assessment generated from your completed topics: " + ", ".join(topic_titles) + ".",
         "category_slug": "personalized",
         "type": "personalized",
         "is_personalized": True,
@@ -171,17 +171,25 @@ async def get_assessment_detail(
     asm = await db.assessments.find_one({"_id": obj_id})
     if not asm:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    user_role = current_user.get("role") if current_user else "student"
+    if user_role not in ["faculty", "admin"] and asm.get("status") != "published":
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    if asm.get("is_personalized") and (
+        current_user is None
+        or user_role != "student"
+        or asm.get("personalized_for_user_id") != current_user["_id"]
+    ):
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
     if asm.get("review_status") == "pending_review" or asm.get("status") == "pending_review":
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
             code="ASSESSMENT_PENDING_REVIEW",
-            message="This topic assessment is pending review because its video content could not be verified.",
+            message="This topic assessment is pending review because it is awaiting administrator review.",
         )
 
     doc = clean_mongo_doc(asm)
 
     # Sanitize questions for test-taker: remove answers/explanations
-    user_role = current_user.get("role") if current_user else "student"
     if user_role not in ["faculty", "admin"]:
         sanitized_questions = []
         for q in doc.get("questions", []):
@@ -191,6 +199,8 @@ async def get_assessment_detail(
                 "options": q.get("options", []),
                 "category_slug": q.get("category_slug"),
                 "score_weight": q.get("score_weight", 5),
+                "difficulty": q.get("difficulty", "medium"),
+                "hint": q.get("hint", ""),
             }
             sanitized_questions.append(sanitized)
         doc["questions"] = sanitized_questions
@@ -212,7 +222,13 @@ async def submit_assessment_attempt(
     """
     asm_id = validate_object_id(assessment_id, "assessment_id")
     asm = await db.assessments.find_one({"_id": asm_id})
-    if not asm:
+    if (
+        not asm
+        or asm.get("status") != "published"
+        or asm.get("review_status") == "pending_review"
+    ):
+        raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
+    if asm.get("is_personalized") and asm.get("personalized_for_user_id") != current_user["_id"]:
         raise AppException(404, "ASSESSMENT_NOT_FOUND", "Assessment not found.")
 
     student_id = current_user["_id"]
@@ -248,6 +264,9 @@ async def submit_assessment_attempt(
         "detailed_breakdown": scoring_result["detailed_breakdown"],
         "formula_documentation": scoring_result["formula_documentation"],
         "idempotency_key": payload.idempotency_key,
+        "tab_switch_count": payload.tab_switch_count,
+        "integrity_flagged": payload.tab_switch_count >= 3,
+        "integrity_note": "Assessment auto-submitted after repeated tab switching." if payload.tab_switch_count >= 3 else None,
         "completed_at": now,
     }
 

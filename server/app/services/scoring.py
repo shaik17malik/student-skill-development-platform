@@ -77,6 +77,8 @@ def calculate_assessment_results(questions: list[dict], answers: list[dict]) -> 
             "points_earned": round(earned, 2),
             "max_points": weight,
             "explanation": q.get("explanation", ""),
+            "hint": q.get("hint", ""),
+            "solution_steps": q.get("solution_steps", ""),
         })
 
     # Calculate overall score

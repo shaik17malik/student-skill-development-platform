@@ -134,6 +134,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
       const shortcuts = user?.role === 'admin' ? {
         D: { path: '/admin',              name: 'Admin Dashboard' },
         U: { path: '/admin/users',        name: 'User Directory' },
+        E: { path: '/admin/assessments',   name: 'Assessment Management' },
         A: { path: '/admin/assignments',  name: 'Student Allocation' },
         M: { path: '/admin/modules',      name: 'Modules & Categories' },
         P: { path: '/admin/analytics',    name: 'Platform Analytics' },
@@ -169,6 +170,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
     if (user.role === 'admin') return [
       { label: 'Admin Dashboard',     path: '/admin',             icon: LayoutDashboard, shortcut: 'D' },
       { label: 'User Directory',      path: '/admin/users',       icon: Users,           shortcut: 'U' },
+      { label: 'Assessments',         path: '/admin/assessments',  icon: Award,            shortcut: 'E' },
       { label: 'Student Allocation',  path: '/admin/assignments', icon: UserCheck,       shortcut: 'A' },
       { label: 'Modules & Categories',path: '/admin/modules',     icon: FolderKanban,     shortcut: 'M' },
       { label: 'Platform Analytics',  path: '/admin/analytics',   icon: Activity,         shortcut: 'P' },
@@ -534,6 +536,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
               {(user?.role === 'admin' ? [
                 { key: 'D', name: 'Admin Dashboard',     path: '/admin',             desc: 'System overview & KPIs' },
                 { key: 'U', name: 'User Directory',      path: '/admin/users',       desc: 'Users, roles & status' },
+                { key: 'E', name: 'Assessment Management', path: '/admin/assessments', desc: 'Create and publish assessments' },
                 { key: 'A', name: 'Student Allocation',  path: '/admin/assignments', desc: 'Faculty mentorship pairing' },
                 { key: 'M', name: 'Modules & Categories',path: '/admin/modules',     desc: 'Curriculum organization' },
                 { key: 'P', name: 'Platform Analytics',  path: '/admin/analytics',   desc: 'Platform telemetry & trends' },
