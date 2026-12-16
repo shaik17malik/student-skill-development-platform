@@ -8,6 +8,7 @@ from bson import ObjectId
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 from pymongo import ASCENDING, IndexModel
 from app.core.config import get_settings
+from app.core.security import hash_password
 
 logger = logging.getLogger("ssp.database")
 settings = get_settings()
@@ -39,6 +40,47 @@ def _deserialize_val(val: Any) -> Any:
         return [_deserialize_val(x) for x in val]
     return val
 
+
+
+
+async def bootstrap_admin_account(db: AsyncIOMotorDatabase) -> bool:
+    """Create one administrator from one-time Render settings, without resetting existing accounts."""
+    email = (settings.ADMIN_BOOTSTRAP_EMAIL or "").strip().lower()
+    password = settings.ADMIN_BOOTSTRAP_PASSWORD or ""
+    if not email or not password:
+        return False
+    if len(password) < 16:
+        logger.error("Admin bootstrap skipped: the configured bootstrap password is too short.")
+        return False
+
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        if existing.get("role") == "admin":
+            logger.info("Configured bootstrap administrator already exists; leaving its password unchanged.")
+        else:
+            logger.error("Admin bootstrap skipped: the configured email is already used by a non-admin account.")
+        return False
+
+    now = datetime.now()
+    password_hash = await hash_password(password)
+    admin_doc = {
+        "email": email,
+        "password_hash": password_hash,
+        "full_name": "SSP Platform Administrator",
+        "role": "admin",
+        "is_active": True,
+        "created_at": now,
+        "updated_at": now,
+    }
+    result = await db.users.insert_one(admin_doc)
+    await db.audit_logs.insert_one({
+        "user_id": result.inserted_id,
+        "action": "ADMIN_BOOTSTRAP_CREATED",
+        "details": {"email": email, "role": "admin"},
+        "created_at": now,
+    })
+    logger.info("One-time administrator account created from bootstrap settings.")
+    return True
 
 class DatabaseManager:
     """Manages the MongoDB client and database connections."""
@@ -143,6 +185,11 @@ class DatabaseManager:
                         logger.info(f"Refreshed student-friendly lesson material in {refreshed} modules.")
         except Exception as seed_err:
             logger.warning(f"Note on initial seeding / restore: {seed_err}")
+
+        try:
+            await bootstrap_admin_account(cls.db)
+        except Exception as bootstrap_err:
+            logger.error("One-time administrator provisioning failed: %s", bootstrap_err)
 
     @classmethod
     async def disconnect(cls):
