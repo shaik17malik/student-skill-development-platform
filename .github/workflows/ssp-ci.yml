@@ -47,4 +47,4 @@ jobs:
         env:
           APP_ENV: development
           JWT_SECRET: ci-test-secret-key-at-least-32-characters-long
-        run: pytest -q
+        run: python -m pytest -q
