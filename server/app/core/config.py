@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     DEMO_ADMIN_PASSWORD: str | None = None
     DEMO_FACULTY_PASSWORD: str | None = None
     DEMO_STUDENT_PASSWORD: str | None = None
+    # One-time production administrator bootstrap settings.
+    ADMIN_BOOTSTRAP_EMAIL: str | None = None
+    ADMIN_BOOTSTRAP_PASSWORD: str | None = None
     # CORS & Frontend
     CORS_ORIGINS: str = "http://localhost:5173"
     FRONTEND_URL: str = "http://localhost:5173"
