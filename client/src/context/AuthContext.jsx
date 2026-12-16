@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
     initAuth();
   }, []);
 
-  const login = async (identifier, password) => {
+  const login = async (identifier, password, expectedRole = null) => {
     try {
       const res = await api.post('/auth/login', {
         username: identifier,
@@ -43,6 +43,14 @@ export const AuthProvider = ({ children }) => {
       });
       if (res.data?.success) {
         const { access_token, user: userData } = res.data.data;
+        if (expectedRole && userData?.role !== expectedRole) {
+          return {
+            success: false,
+            message: expectedRole === 'admin'
+              ? 'This account does not have administrator access. Please use an admin account.'
+              : 'This account cannot access this portal.',
+          };
+        }
         setToken(access_token);
         setUser(userData);
         localStorage.setItem('ssp_token', access_token);
