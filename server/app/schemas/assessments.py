@@ -22,6 +22,7 @@ class AssessmentSubmissionRequest(BaseModel):
 
     answers: list[QuestionAnswerItem] = Field(..., min_length=1)
     idempotency_key: str | None = None
+    tab_switch_count: int = Field(default=0, ge=0, le=100)
 
 
 class AssessmentCreateRequest(BaseModel):
