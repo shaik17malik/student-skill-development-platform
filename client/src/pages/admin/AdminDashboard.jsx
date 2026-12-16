@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity, ArrowRight, Award, FileText, FolderKanban, Settings,
-  ShieldCheck, TrendingUp, Users, UserCheck, ChartNoAxesCombined,
+  ShieldCheck, TrendingUp, Users, UserCheck, BarChart2,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
