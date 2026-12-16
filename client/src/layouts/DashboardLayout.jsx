@@ -1,29 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  BookOpen,
-  Award,
-  Compass,
-  BarChart2,
-  Trophy,
-  Users,
-  FolderKanban,
-  FileText,
-  UserCheck,
-  User,
-  Activity,
-  Sliders,
-  Keyboard,
-  Bell,
-  Menu,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  LogOut,
-  CheckCheck,
-  Sun,
-  Moon,
+  LayoutDashboard, BookOpen, Award, Compass, BarChart2, Trophy, Users,
+  FolderKanban, FileText, UserCheck, User, Activity, Sliders, Keyboard,
+  Bell, Menu, X, ChevronLeft, ChevronRight, LogOut, CheckCheck, Sun, Moon,
+  Search, Sparkles, StickyNote, Settings, Target, Lightbulb, ArrowRight,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
@@ -190,6 +171,23 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
 
   const navItems = getNavItems();
   const handleLogout = async () => { await logout(); navigate('/login'); };
+
+  if (user?.role === 'student') {
+    return (
+      <StudentWorkspaceLayout
+        user={user}
+        theme={theme}
+        toggleTheme={toggleTheme}
+        handleLogout={handleLogout}
+        notifications={notifications}
+        unreadCount={unreadCount}
+        notificationOpen={notificationOpen}
+        setNotificationOpen={setNotificationOpen}
+        markAllNotificationsRead={markAllNotificationsRead}
+        markSingleNotificationRead={markSingleNotificationRead}
+      />
+    );
+  }
 
   // ──────────────────────────────────────────────────────────────────────────
   return (
@@ -582,6 +580,200 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+
+const STUDENT_WORKSPACE_NAV = [
+  { label: 'Dashboard', path: '/student', icon: LayoutDashboard },
+  { label: 'Learning', path: '/student/modules', icon: BookOpen },
+  { label: 'Assessments', path: '/student/assessments', icon: Award },
+  { label: 'AI Skills Lab', path: '/student/learning-path', icon: Sparkles },
+  { label: 'Leaderboard', path: '/student/achievements', icon: Trophy },
+  { label: 'My Progress', path: '/student/progress', icon: BarChart2 },
+  { label: 'Settings', path: '/student/profile', icon: Settings },
+];
+
+function StudentWorkspaceLayout({
+  user, theme, toggleTheme, handleLogout, notifications, unreadCount,
+  notificationOpen, setNotificationOpen, markAllNotificationsRead,
+  markSingleNotificationRead,
+}) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const lightModeApplied = useRef(false);
+
+  useEffect(() => {
+    if (!lightModeApplied.current) {
+      lightModeApplied.current = true;
+      if (theme === 'dark') toggleTheme();
+    }
+  }, [theme, toggleTheme]);
+
+  const activeItem = STUDENT_WORKSPACE_NAV.find((item) =>
+    item.path === '/student'
+      ? location.pathname === '/student'
+      : location.pathname === item.path || location.pathname.startsWith(item.path + '/')
+  );
+  const pageTitle = activeItem?.label === 'Dashboard' ? 'Overview' : (activeItem?.label || 'Overview');
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const value = search.trim();
+    if (!value) return;
+    navigate(`/student/modules?search=${encodeURIComponent(value)}`);
+    setMobileMenuOpen(false);
+  };
+
+  const navLinkClass = (active) =>
+    `flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-200 ${
+      active
+        ? 'bg-violet-100 text-violet-800 shadow-sm dark:bg-violet-950/60 dark:text-violet-200'
+        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+    }`;
+
+  return (
+    <div className="min-h-screen bg-[#f6f7fc] text-slate-900 dark:bg-slate-950 dark:text-slate-100 md:flex">
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-slate-200 bg-white px-4 py-5 shadow-xl transition-transform duration-300 dark:border-slate-800 dark:bg-slate-900 md:sticky md:top-0 md:h-screen md:translate-x-0 md:shadow-none ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="mb-8 flex items-center justify-between px-1">
+          <Link to="/student" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-500 text-lg font-black text-white shadow-md shadow-violet-500/25">◆</span>
+            <span>
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SkillSpace</span>
+              <span className="mt-0.5 block text-[9px] font-bold tracking-[0.18em] text-slate-400">STUDENT WORKSPACE</span>
+            </span>
+          </Link>
+          <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="mb-3 flex items-center justify-between px-2 text-[10px] font-bold tracking-[0.16em] text-slate-400">
+          <span>WORKSPACE</span><ChevronLeft className="h-3.5 w-3.5" />
+        </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Student workspace">
+          {STUDENT_WORKSPACE_NAV.slice(0, 6).map(({ label, path, icon: Icon }) => {
+            const active = path === '/student'
+              ? location.pathname === path
+              : location.pathname === path || location.pathname.startsWith(path + '/');
+            return (
+              <Link key={path} to={path} onClick={() => setMobileMenuOpen(false)} className={navLinkClass(active)}>
+                <Icon className={`h-[18px] w-[18px] ${active ? 'text-violet-700 dark:text-violet-300' : 'text-slate-400'}`} />
+                <span className="flex-1">{label}</span>
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-violet-600" />}
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => toast('My Notes is coming soon.')}
+            className={navLinkClass(false)}
+          >
+            <StickyNote className="h-[18px] w-[18px] text-slate-400" />
+            <span className="flex-1 text-left">My Notes</span>
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">SOON</span>
+          </button>
+          {STUDENT_WORKSPACE_NAV.slice(6).map(({ label, path, icon: Icon }) => {
+            const active = location.pathname === path || location.pathname.startsWith(path + '/');
+            return (
+              <Link key={path} to={path} onClick={() => setMobileMenuOpen(false)} className={navLinkClass(active)}>
+                <Icon className={`h-[18px] w-[18px] ${active ? 'text-violet-700 dark:text-violet-300' : 'text-slate-400'}`} />
+                <span className="flex-1">{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-5 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-indigo-50 p-4 dark:border-violet-900/50 dark:from-violet-950/50 dark:to-indigo-950/40">
+          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white"><Lightbulb className="h-4 w-4" /></div>
+          <p className="text-xs font-extrabold text-violet-950 dark:text-violet-100">Your potential starts here.</p>
+          <p className="mt-1 text-[11px] leading-4 text-violet-700/80 dark:text-violet-200/70">Small steps today. Stronger skills tomorrow.</p>
+          <Link to="/student/modules" onClick={() => setMobileMenuOpen(false)} className="mt-3 inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-violet-700">
+            Explore skills <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3 border-t border-slate-100 px-1 pt-4 dark:border-slate-800">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-extrabold text-violet-700 dark:bg-violet-900/50 dark:text-violet-200">{user?.full_name?.charAt(0) || 'S'}</span>
+          <span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold text-slate-800 dark:text-slate-100">{user?.full_name}</span><span className="block truncate text-[10px] text-slate-500 dark:text-slate-400">Student account</span></span>
+          <button type="button" onClick={handleLogout} title="Sign out" className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"><LogOut className="h-4 w-4" /></button>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <button type="button" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation" className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 md:hidden"><Menu className="h-5 w-5" /></button>
+            <div className="min-w-0">
+              <p className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 sm:block">Workspace</p>
+              <h1 className="truncate text-lg font-extrabold tracking-tight text-slate-900 dark:text-white sm:mt-0.5 sm:text-xl">{pageTitle}</h1>
+            </div>
+          </div>
+
+          <form onSubmit={submitSearch} className="hidden w-full max-w-[340px] flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-violet-300 focus-within:bg-white focus-within:ring-4 focus-within:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-violet-700 dark:focus-within:ring-violet-950/40 sm:flex">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search topics..." aria-label="Search learning topics" className="w-full min-w-0 bg-transparent text-xs font-medium text-slate-700 outline-none placeholder:text-slate-400 dark:text-slate-100" />
+            <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[9px] font-bold text-slate-400 dark:border-slate-600 dark:bg-slate-700">↵</kbd>
+          </form>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button type="button" onClick={toggleTheme} aria-label="Toggle color theme" title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} className="rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-violet-700 dark:text-slate-300 dark:hover:bg-slate-800">
+              {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+            </button>
+            <div className="relative">
+              <button type="button" onClick={() => setNotificationOpen(!notificationOpen)} aria-label="Notifications" className="relative rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-violet-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                <Bell className="h-[18px] w-[18px]" />
+                {unreadCount > 0 && <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white">{unreadCount > 9 ? '9+' : unreadCount}</span>}
+              </button>
+              {notificationOpen && (
+                <div className="absolute right-0 mt-2 w-[min(90vw,360px)] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-700 dark:bg-slate-800">
+                  <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-700">
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white">Notifications</span>
+                    {unreadCount > 0 && <button type="button" onClick={markAllNotificationsRead} className="text-[10px] font-bold text-violet-700 hover:underline dark:text-violet-300">Mark all read</button>}
+                  </div>
+                  <div className="max-h-64 space-y-2 overflow-y-auto">
+                    {notifications.length === 0 ? <p className="py-5 text-center text-xs text-slate-500">You are all caught up.</p> : notifications.map((item) => (
+                      <button type="button" key={item.id} onClick={() => !item.is_read && markSingleNotificationRead(item.id)} className="block w-full rounded-xl bg-slate-50 p-3 text-left hover:bg-violet-50 dark:bg-slate-900 dark:hover:bg-violet-950/40">
+                        <span className="flex items-center justify-between gap-2 text-xs font-bold text-slate-800 dark:text-slate-100">{item.title}{!item.is_read && <span className="h-2 w-2 rounded-full bg-violet-500" />}</span>
+                        <span className="mt-1 block text-[11px] leading-4 text-slate-600 dark:text-slate-300">{item.message}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <button type="button" onClick={() => navigate('/student/profile')} title="Open student profile" className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-violet-200 bg-violet-100 text-xs font-extrabold text-violet-700 transition hover:ring-4 hover:ring-violet-100 dark:border-violet-800 dark:bg-violet-950 dark:text-violet-200 dark:hover:ring-violet-950">{user?.full_name?.charAt(0) || 'S'}</button>
+          </div>
+        </header>
+
+        <main className="min-h-[calc(100vh-76px)] px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 md:pb-8">
+          <Outlet />
+        </main>
+      </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 px-2 py-2 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 md:hidden" aria-label="Quick student navigation">
+        {[
+          { label: 'Home', path: '/student', icon: LayoutDashboard },
+          { label: 'Learning', path: '/student/modules', icon: BookOpen },
+          { label: 'Assessments', path: '/student/assessments', icon: Award },
+          { label: 'Progress', path: '/student/progress', icon: BarChart2 },
+        ].map(({ label, path, icon: Icon }) => {
+          const active = path === '/student' ? location.pathname === path : location.pathname.startsWith(path);
+          return <Link key={path} to={path} className={`flex flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[9px] font-bold ${active ? 'text-violet-700 dark:text-violet-300' : 'text-slate-400'}`}><Icon className="h-[18px] w-[18px]" />{label}</Link>;
+        })}
+      </nav>
     </div>
   );
 }
