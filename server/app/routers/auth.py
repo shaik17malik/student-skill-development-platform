@@ -177,13 +177,6 @@ async def login(
             message="No account found matching this email, student ID, or name.",
         )
 
-    if user.get("role") == "faculty":
-        raise AppException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            code="INVALID_CREDENTIALS",
-            message="Faculty accounts are no longer available on this platform.",
-        )
-
     # Check deactivated user
     if not user.get("is_active", True):
         raise AppException(

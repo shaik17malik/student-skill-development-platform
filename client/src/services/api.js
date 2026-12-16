@@ -12,6 +12,10 @@ const api = axios.create({
 // Request interceptor: attach Bearer token if present
 api.interceptors.request.use(
   (config) => {
+    // Let the browser set the multipart boundary for PDF/image uploads.
+    if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+      delete config.headers['Content-Type'];
+    }
     const token = localStorage.getItem('ssp_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

@@ -33,6 +33,11 @@ import PlatformAnalytics from './pages/admin/PlatformAnalytics';
 import AuditLogs from './pages/admin/AuditLogs';
 import PlatformSettings from './pages/admin/PlatformSettings';
 import ModuleManage from './pages/faculty/ModuleManage';
+import FacultyDashboard from './pages/faculty/FacultyDashboard';
+import AssignedStudents from './pages/faculty/AssignedStudents';
+import FacultyReports from './pages/faculty/FacultyReports';
+import SubmissionsReview from './pages/faculty/SubmissionsReview';
+import FacultyAssessments from './pages/faculty/FacultyAssessments';
 
 export default function App() {
   return (
@@ -111,6 +116,23 @@ export default function App() {
             <Route path="analytics" element={<PlatformAnalytics />} />
             <Route path="audit-logs" element={<AuditLogs />} />
             <Route path="settings" element={<PlatformSettings />} />
+          </Route>
+
+          {/* Faculty Routes (Protected, nested inside the shared SkillSpace layout) */}
+          <Route
+            path="/faculty"
+            element={
+              <RoleRoute allowedRoles={['faculty']}>
+                <DashboardLayout title="Faculty Workspace" />
+              </RoleRoute>
+            }
+          >
+            <Route index element={<FacultyDashboard />} />
+            <Route path="students" element={<AssignedStudents />} />
+            <Route path="reports" element={<FacultyReports />} />
+            <Route path="modules" element={<ModuleManage />} />
+            <Route path="submissions" element={<SubmissionsReview />} />
+            <Route path="assessments" element={<FacultyAssessments />} />
           </Route>
 
           {/* Catch-all 404 */}

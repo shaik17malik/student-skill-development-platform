@@ -172,6 +172,20 @@ export default function FacultyDashboard() {
             </Link>
 
             <Link
+              to="/faculty/assessments"
+              className="p-3.5 rounded-2xl bg-surface-light hover:bg-surface-lighter border border-border transition-all flex items-center justify-between group"
+            >
+              <div className="flex items-center gap-3">
+                <FileCheck className="w-4 h-4 text-primary-light" />
+                <div>
+                  <h4 className="text-xs font-bold text-text-heading">Assessment Authoring</h4>
+                  <p className="text-[11px] text-text-dim">Upload a PDF/photo and build a question set</p>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-text-dim group-hover:text-text transition-colors" />
+            </Link>
+
+            <Link
               to="/faculty/modules"
               className="p-3.5 rounded-2xl bg-surface-light hover:bg-surface-lighter border border-border transition-all flex items-center justify-between group"
             >

@@ -42,6 +42,7 @@ export const RoleRoute = ({ children, allowedRoles }) => {
   if (!allowedRoles.includes(user.role)) {
     // Redirect to the user's role-appropriate home
     if (user.role === 'admin') return <Navigate to="/admin" replace />;
+    if (user.role === 'faculty') return <Navigate to="/faculty" replace />;
     return <Navigate to="/student" replace />;
   }
 

@@ -1,5 +1,5 @@
 """Admin Portal Management Router."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 from fastapi import APIRouter, Depends, Query, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
@@ -46,6 +46,26 @@ async def get_platform_analytics(
     pending_reviews = await db.activity_submissions.count_documents({"status": {"$in": ["submitted", "under_review"]}})
     active_students = await db.users.count_documents({"role": "student", "is_active": True})
 
+    # Build the most recent four weekly periods from persisted activity records.
+    now = datetime.now(timezone.utc)
+    weekly_engagement = []
+    four_weeks_ago = now - timedelta(days=28)
+    for week_index in range(4):
+        period_start = four_weeks_ago + timedelta(days=7 * week_index)
+        period_end = period_start + timedelta(days=7)
+        completions = await db.learning_progress.count_documents({
+            "status": "completed",
+            "updated_at": {"$gte": period_start, "$lt": period_end},
+        })
+        submissions = await db.activity_submissions.count_documents({
+            "created_at": {"$gte": period_start, "$lt": period_end},
+        })
+        weekly_engagement.append({
+            "week": f"Week {week_index + 1}",
+            "completions": completions,
+            "submissions": submissions,
+        })
+
     return format_response({
         "total_students": total_students,
         "total_faculty": total_faculty,
@@ -53,6 +73,7 @@ async def get_platform_analytics(
         "total_assessments_taken": total_assessments,
         "pending_reviews": pending_reviews,
         "active_students": active_students,
+        "weekly_engagement": weekly_engagement,
     })
 
 
