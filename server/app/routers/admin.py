@@ -269,25 +269,33 @@ async def import_assessment_pdf(
 ):
     """Extract multiple-choice questions from a PDF for HOD review before saving."""
     filename = (file.filename or "").lower()
-    if not filename.endswith(".pdf"):
-        raise AppException(400, "PDF_REQUIRED", "Please upload a PDF file.")
+    suffix = filename.rsplit(".", 1)[-1] if "." in filename else ""
+    if suffix not in {"pdf", "txt"}:
+        raise AppException(400, "UNSUPPORTED_FILE", "Upload a text-based PDF (.pdf) or plain text file (.txt).")
     content = await file.read()
     if len(content) > 15 * 1024 * 1024:
-        raise AppException(413, "PDF_TOO_LARGE", "PDF must be 15 MB or smaller.")
-    if not content.startswith(b"%PDF-"):
-        raise AppException(400, "INVALID_PDF", "The uploaded file is not a valid PDF.")
-    try:
-        from pypdf import PdfReader
-        reader = PdfReader(io.BytesIO(content))
-        if len(reader.pages) > 100:
-            raise AppException(400, "PDF_TOO_MANY_PAGES", "PDF must contain no more than 100 pages.")
-        raw_text = "\n".join((page.extract_text() or "") for page in reader.pages)
-    except AppException:
-        raise
-    except Exception:
-        raise AppException(422, "PDF_TEXT_EXTRACTION_FAILED", "Could not read text from this PDF. Use a text-based PDF rather than a scanned image.")
+        raise AppException(413, "FILE_TOO_LARGE", "Question paper must be 15 MB or smaller.")
+    if suffix == "pdf":
+        if not content.startswith(b"%PDF-"):
+            raise AppException(400, "INVALID_PDF", "The uploaded file is not a valid PDF.")
+        try:
+            from pypdf import PdfReader
+            reader = PdfReader(io.BytesIO(content))
+            if len(reader.pages) > 100:
+                raise AppException(400, "PDF_TOO_MANY_PAGES", "PDF must contain no more than 100 pages.")
+            raw_text = "\\n".join((page.extract_text() or "") for page in reader.pages)
+        except AppException:
+            raise
+        except Exception:
+            raise AppException(422, "PDF_TEXT_EXTRACTION_FAILED", "Could not read this PDF. Use a text-based PDF rather than a scanned image.")
+    else:
+        try:
+            raw_text = content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            raise AppException(422, "TEXT_ENCODING_UNSUPPORTED", "Please save the question paper as a UTF-8 .txt file.")
     if not raw_text.strip():
-        raise AppException(422, "PDF_EMPTY", "No selectable text was found in this PDF.")
+        message = "No selectable text was found in this PDF. Upload a text-based PDF or a .txt file. Scanned/image-only PDFs require OCR and are not supported yet." if suffix == "pdf" else "The text file is empty."
+        raise AppException(422, "NO_EXTRACTABLE_TEXT", message)
 
     lines = [re.sub(r"\s+", " ", line).strip() for line in raw_text.splitlines()]
     lines = [line for line in lines if line]
