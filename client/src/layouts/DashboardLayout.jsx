@@ -119,9 +119,6 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
         E: { path: '/admin/assessments',   name: 'Assessment Management' },
         A: { path: '/admin/assignments',  name: 'Student Allocation' },
         M: { path: '/admin/modules',      name: 'Modules & Categories' },
-        P: { path: '/admin/analytics',    name: 'Platform Analytics' },
-        L: { path: '/admin/audit-logs',   name: 'Audit Logs' },
-        S: { path: '/admin/settings',     name: 'Platform Settings' },
       } : user?.role === 'student' ? {
         D: { path: '/student',                    name: 'Student Dashboard' },
         P: { path: '/student/profile',            name: 'Student Profile' },
@@ -155,9 +152,6 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
       { label: 'Assessments',         path: '/admin/assessments',  icon: Award,            shortcut: 'E' },
       { label: 'Student Allocation',  path: '/admin/assignments', icon: UserCheck,       shortcut: 'A' },
       { label: 'Modules & Categories',path: '/admin/modules',     icon: FolderKanban,     shortcut: 'M' },
-      { label: 'Platform Analytics',  path: '/admin/analytics',   icon: Activity,         shortcut: 'P' },
-      { label: 'Audit Logs',          path: '/admin/audit-logs',  icon: FileText,         shortcut: 'L' },
-      { label: 'Platform Settings',   path: '/admin/settings',    icon: Sliders,          shortcut: 'S' },
     ];
     return [
       { label: 'Student Dashboard',    path: '/student',               icon: LayoutDashboard, shortcut: 'D' },
