@@ -5,6 +5,7 @@ from typing import Any
 import os
 import re
 import uuid
+import io
 
 import bcrypt
 from bson import ObjectId
@@ -14,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 from pymongo import MongoClient
+from pypdf import PdfReader
 from pymongo.errors import DuplicateKeyError
 from fastapi.staticfiles import StaticFiles
 
@@ -270,6 +272,54 @@ def public_portfolio(slug: str):
         raise HTTPException(404, "Portfolio not found")
     uid = str(user["_id"])
     return {"profile": {key: clean(user.get(key)) for key in ("name", "bio", "profileImage", "github", "linkedin", "portfolio", "skills")}, "projects": clean(list(db.projects.find({"student": uid}))), "certificates": clean(list(db.certificates.find({"student": uid, "status": "Verified"}))), "courses": clean(list(db.enrollments.find({"student": uid, "progress": 100})))}
+
+
+
+@app.post("/api/admin/assessments/import-pdf")
+async def import_assessment_questions(file: UploadFile = File(...), user: dict = Depends(require_roles("admin"))):
+    """Extract editable MCQs from a text-based PDF or UTF-8 text file."""
+    filename = (file.filename or "").lower()
+    suffix = Path(filename).suffix
+    if suffix not in {".pdf", ".txt"}:
+        raise HTTPException(415, "Upload a text-based PDF (.pdf) or plain text file (.txt).")
+    content = await file.read()
+    if not content or len(content) > 12 * 1024 * 1024:
+        raise HTTPException(413, "The question paper must be non-empty and smaller than 12 MB.")
+    try:
+        if suffix == ".pdf":
+            reader = PdfReader(io.BytesIO(content))
+            raw_text = "\\n".join(page.extract_text() or "" for page in reader.pages)
+        else:
+            raw_text = content.decode("utf-8-sig")
+    except Exception as exc:
+        raise HTTPException(422, "Could not read this file. Please use a valid PDF or UTF-8 .txt file.") from exc
+    if not raw_text.strip():
+        raise HTTPException(422, "No selectable text was found. Upload a text-based PDF or a .txt file. Scanned/image-only PDFs require OCR and are not supported yet.")
+    answer_key = {}
+    key_match = re.search(r"(?is)(?:answer\\s*key|answers)\\s*[:\\n]+(.*)$", raw_text)
+    if key_match:
+        for number, letter in re.findall(r"(?m)\\b(\\d+)\\s*[.)-]?\\s*([A-D])\\b", key_match.group(1), re.I):
+            answer_key[int(number)] = "ABCD".index(letter.upper())
+        raw_text = raw_text[:key_match.start()]
+    starts = list(re.finditer(r"(?m)^\\s*(?:Q(?:uestion)?\\s*)?(\\d{1,3})[.)]\\s*", raw_text, re.I))
+    questions = []
+    for index, match in enumerate(starts):
+        block = raw_text[match.end():starts[index + 1].start() if index + 1 < len(starts) else len(raw_text)]
+        option_matches = list(re.finditer(r"(?m)^\\s*([A-D])[).]\\s*(.+?)\\s*$", block))
+        if len(option_matches) < 4:
+            continue
+        stem = block[:option_matches[0].start()].strip()
+        options = [""] * 4
+        for option_match in option_matches:
+            options["ABCD".index(option_match.group(1).upper())] = option_match.group(2).strip()
+        if not stem or any(not option for option in options):
+            continue
+        q_number = int(match.group(1))
+        correct = answer_key.get(q_number, 0)
+        questions.append({"question": stem, "options": options, "correct_index": correct, "explanation": "", "hint": "", "solution_steps": "", "difficulty": "medium", "answer_needs_review": q_number not in answer_key})
+    if not questions:
+        raise HTTPException(422, "Text was read, but no complete multiple-choice questions were detected. Format each question with a number and four A), B), C), D) options.")
+    return {"success": True, "data": {"questions": questions, "question_count": len(questions), "raw_text_preview": raw_text[:5000]}}
 
 
 @app.get("/api/users")
