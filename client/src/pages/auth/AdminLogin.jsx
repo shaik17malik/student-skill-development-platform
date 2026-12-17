@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function AdminLogin() {
@@ -28,9 +28,10 @@ export default function AdminLogin() {
   return (
     <main className="min-h-screen bg-[#f4f5fb] px-4 py-10 text-slate-900 dark:bg-[#283448] dark:text-slate-100 sm:grid sm:place-items-center">
       <div className="mx-auto w-full max-w-md">
-        <Link to="/login" className="mb-6 inline-flex items-center gap-2 text-xs font-bold text-slate-600 transition hover:text-violet-700 dark:text-slate-300 dark:hover:text-violet-200">
-          <ArrowLeft className="h-4 w-4" /> Back to student portal
-        </Link>
+        <nav aria-label="Portal navigation" className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-[#344158]">
+          <Link to="/login" className="rounded-lg px-4 py-2 text-xs font-extrabold text-slate-600 transition hover:bg-violet-50 hover:text-violet-700 dark:text-slate-200 dark:hover:bg-slate-700">Student Portal</Link>
+          <span aria-current="page" className="rounded-lg bg-violet-700 px-4 py-2 text-xs font-extrabold text-white">HOD Portal</span>
+        </nav>
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70 dark:border-slate-700 dark:bg-[#344158] dark:shadow-black/10">
           <div className="bg-gradient-to-br from-violet-700 via-indigo-700 to-blue-700 px-7 py-8 text-white">
             <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/15">
