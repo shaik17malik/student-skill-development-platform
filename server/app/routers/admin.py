@@ -345,7 +345,6 @@ async def import_assessment_pdf(
             })
     if not questions:
         raise AppException(422, "NO_MCQ_QUESTIONS_FOUND", "No multiple-choice questions with four A–D options were detected. Format the PDF with numbered questions and options A), B), C), D).")
-    await current_user.get("_id")  # ensure authenticated admin context is evaluated
     return format_response({
         "filename": file.filename,
         "questions": questions,
