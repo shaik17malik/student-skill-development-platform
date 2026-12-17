@@ -114,7 +114,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
 
       const key = e.key.toUpperCase();
       const shortcuts = user?.role === 'admin' ? {
-        D: { path: '/admin',              name: 'HOD Dashboard' },
+        D: { path: '/admin',              name: 'Admin Dashboard' },
         U: { path: '/admin/users',        name: 'User Directory' },
         E: { path: '/admin/assessments',   name: 'Assessment Management' },
         A: { path: '/admin/assignments',  name: 'Student Allocation' },
@@ -147,7 +147,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
   const getNavItems = () => {
     if (!user) return [];
     if (user.role === 'admin') return [
-      { label: 'HOD Dashboard',     path: '/admin',             icon: LayoutDashboard, shortcut: 'D' },
+      { label: 'Admin Dashboard',     path: '/admin',             icon: LayoutDashboard, shortcut: 'D' },
       { label: 'User Directory',      path: '/admin/users',       icon: Users,           shortcut: 'U' },
       { label: 'Assessments',         path: '/admin/assessments',  icon: Award,            shortcut: 'E' },
       { label: 'Student Allocation',  path: '/admin/assignments', icon: UserCheck,       shortcut: 'A' },
@@ -555,7 +555,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
               {(user?.role === 'admin' ? [
-                { key: 'D', name: 'HOD Dashboard',     path: '/admin',             desc: 'System overview & KPIs' },
+                { key: 'D', name: 'Admin Dashboard',     path: '/admin',             desc: 'System overview & KPIs' },
                 { key: 'U', name: 'User Directory',      path: '/admin/users',       desc: 'Users, roles & status' },
                 { key: 'E', name: 'Assessment Management', path: '/admin/assessments', desc: 'Create and publish assessments' },
                 { key: 'A', name: 'Student Allocation',  path: '/admin/assignments', desc: 'Faculty mentorship pairing' },
@@ -822,7 +822,7 @@ function AdminWorkspaceLayout({
             
             <span>
               
-              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">HOD Workspace</span>
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">Admin Workspace</span>
             </span>
           </Link>
           <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
