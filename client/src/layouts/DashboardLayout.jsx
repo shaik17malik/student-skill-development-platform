@@ -701,12 +701,9 @@ function StudentWorkspaceLayout({
         </nav>
 
         <div className="mt-5 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-indigo-50 p-4 dark:border-violet-900/50 dark:from-violet-950/50 dark:to-indigo-950/40">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white"><Lightbulb className="h-4 w-4" /></div>
-          <p className="text-xs font-extrabold text-violet-950 dark:text-violet-100">Your potential starts here.</p>
-          <p className="mt-1 text-[11px] leading-4 text-violet-700/80 dark:text-violet-200/70">Small steps today. Stronger skills tomorrow.</p>
-          <Link to="/student/modules" onClick={() => setMobileMenuOpen(false)} className="mt-3 inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-violet-700">
-            Explore skills <ArrowRight className="h-3 w-3" />
-          </Link>
+          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-violet-700 text-white"><ShieldCheck className="h-4 w-4" /></div>
+          <p className="text-xs font-extrabold text-violet-950 dark:text-violet-100">HOD workspace</p>
+          <p className="mt-1 text-[11px] leading-4 text-violet-700/80 dark:text-violet-200/70">Manage students, assessments and learning content from one place.</p>
         </div>
 
         <div className="mt-4 flex items-center gap-3 border-t border-slate-100 px-1 pt-4 dark:border-slate-800">
@@ -789,9 +786,7 @@ const ADMIN_WORKSPACE_NAV = [
   { label: 'Assessments', path: '/admin/assessments', icon: Award },
   { label: 'Student Allocation', path: '/admin/assignments', icon: UserCheck },
   { label: 'Modules & Categories', path: '/admin/modules', icon: FolderKanban },
-  { label: 'Platform Analytics', path: '/admin/analytics', icon: Activity },
   { label: 'Audit Logs', path: '/admin/audit-logs', icon: FileText },
-  { label: 'Platform Settings', path: '/admin/settings', icon: Sliders },
 ];
 
 function AdminWorkspaceLayout({
