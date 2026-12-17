@@ -67,10 +67,10 @@ export default function AdminDashboard() {
         <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-white/90">
-              <ShieldCheck className="h-3.5 w-3.5" /> HOD WORKSPACE
+              <ShieldCheck className="h-3.5 w-3.5" /> Admin WORKSPACE
             </span>
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Welcome back, {user?.full_name?.split(' ')[0] || 'HOD'}.</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/80">Your HOD workspace. Create assessment tests, import PDF question papers, manage student access and organize learning content.</p>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Welcome back, {user?.full_name?.split(' ')[0] || 'Admin'}.</h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/80">Your Admin workspace. Create assessment tests, import PDF question papers, manage student access and organize learning content.</p>
             <Link to="/admin/assessments" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-violet-50">
               Manage assessments <ArrowRight className="h-4 w-4" />
             </Link>
@@ -82,7 +82,7 @@ export default function AdminDashboard() {
       </section>
 
       <section>
-        <div className="mb-4 flex items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-300">HOD MANAGEMENT</p><h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">HOD tools</h3></div><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">5 management areas</span></div>
+        <div className="mb-4 flex items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-300">Admin MANAGEMENT</p><h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">Admin tools</h3></div><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">5 management areas</span></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {ADMIN_ACTIONS.map(({ title, description, path, label, icon: Icon, tone }) => (
             <Link key={path} to={path} className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:hover:border-violet-700">
