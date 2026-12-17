@@ -12,7 +12,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:linear-gradient(135deg,#eef2f9,#f8fafc)}
 .card{width:min(100%,560px);overflow:hidden;border:1px solid #e1e6ef;border-radius:26px;background:#fff;box-shadow:0 24px 70px #1e31531a}
 .hero{padding:32px 30px 28px;color:#fff;background:linear-gradient(125deg,#6d28d9,#4338ca 55%,#1d4ed8)}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff55;border-radius:13px;background:#ffffff20;font-weight:900;letter-spacing:-1px}.brand-name{font-size:15px;font-weight:800;letter-spacing:.02em}
+.brand{display:flex;align-items:center;justify-content:center;margin-bottom:18px}.brand-name{font-size:15px;font-weight:800;letter-spacing:.02em}.portal-switch{display:flex;justify-content:center;gap:8px;margin:0 auto 20px}.portal-switch a{padding:8px 15px;border:1px solid #ffffff70;border-radius:999px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;transition:.18s}.portal-switch a.active,.portal-switch a:hover{background:#fff;color:#4338ca}
 .eyebrow{text-align:center;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e5ddff}
 h1{margin:8px 0 8px;text-align:center;font-size:27px;letter-spacing:-.04em;font-weight:800}.subtitle{margin:0;text-align:center;color:#e7eaff;font-size:12px;line-height:1.6}
 .tabs{display:flex;gap:5px;width:max-content;margin:22px auto 0;padding:4px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff18}.tab{min-width:112px;padding:10px 18px;border:0;border-radius:10px;background:transparent;color:#f0edff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.tab.active{background:#fff;color:#4338ca}
@@ -30,7 +30,7 @@ label{display:block;margin:0 0 7px;color:#334155;font-size:11px;font-weight:800;
 <body>
 <div class="card">
 <header class="hero">
-  <div class="brand"><span class="brand-mark">SSDP</span><span class="brand-name">Student Skill Development Platform</span></div>
+  <div class="brand"><span class="brand-name">Student Skill Development Platform</span></div>\n  <nav class="portal-switch" aria-label="Choose portal"><a class="active" href="/login" aria-current="page">Student Portal</a><a href="/admin/login">HOD Portal</a></nav>
   <div class="eyebrow">Student portal</div>
   <h1 id="heroTitle">Welcome back</h1>
   <p class="subtitle" id="heroSubtitle">Sign in to continue your learning journey.</p>
@@ -45,7 +45,7 @@ label{display:block;margin:0 0 7px;color:#334155;font-size:11px;font-weight:800;
   <div class="field"><label for="loginId">USERNAME / EMAIL</label><input class="control" id="loginId" autocomplete="username" placeholder="Enter your username or email" required></div>
   <div class="field"><label for="loginPassword">PASSWORD</label><div class="password-wrap"><input class="control" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
   <button class="primary" type="submit">Sign in to Student Portal</button>
-  <div class="links"><button class="link" type="button" id="goRegister">New student? Create an account</button><button class="link" type="button" data-info="forgot">Forgot password?</button><button class="link" type="button" id="goAdmin">HOD portal</button></div>
+  <div class="links"><button class="link" type="button" id="goRegister">New student? Create an account</button><button class="link" type="button" data-info="forgot">Forgot password?</button></div>
 </form>
 </section>
 <section class="panel" id="registerPanel" hidden>
@@ -81,7 +81,7 @@ function showNotice(message,ok=false){notice.className=ok?'notice ok':'notice';n
 function goTo(path){(window.top||window).location.href=path;}
 function showPanel(which){const login=which==='login';$('loginPanel').hidden=!login;$('registerPanel').hidden=login;$('loginTab').classList.toggle('active',login);$('registerTab').classList.toggle('active',!login);$('loginTab').setAttribute('aria-selected',String(login));$('registerTab').setAttribute('aria-selected',String(!login));$('heroTitle').textContent=login?'Welcome back':'Create your account';$('heroSubtitle').textContent=login?'Sign in to continue your learning journey.':'Enter your details to join the student learning platform.';notice.textContent='';notice.className='notice';}
 if(new URLSearchParams(location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register')showPanel('register');
-$('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');$('goAdmin').onclick=()=>goTo('/admin/login');
+$('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');
 document.querySelectorAll('[data-toggle]').forEach(button=>button.onclick=()=>{const field=$(button.dataset.toggle);field.type=field.type==='password'?'text':'password';button.textContent=field.type==='password'?'◉':'◎';});
 async function apiPost(path,body){const response=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const json=await response.json().catch(()=>({}));if(!response.ok||json.success===false){const detail=json?.error?.message||(Array.isArray(json?.detail)?json.detail.map(item=>item.msg).join(', '):json?.detail)||'Request failed.';throw new Error(detail);}return json.data||json;}
 $('loginForm').onsubmit=async event=>{event.preventDefault();const identifier=$('loginId').value.trim(),password=$('loginPassword').value,button=$('loginForm').querySelector('[type="submit"]');button.disabled=true;showNotice('Signing in...',true);try{const data=await apiPost('/auth/login',{username:identifier,email:identifier,password});localStorage.setItem('ssp_token',data.access_token);localStorage.setItem('ssp_user',JSON.stringify(data.user));const destination=data.user?.role==='admin'?'/admin':data.user?.role==='faculty'?'/faculty':'/student';showNotice('Login successful. Opening your workspace...',true);goTo(destination);}catch(error){showNotice(error.message||'Unable to sign in. Check your username and password.');}finally{button.disabled=false;}};
