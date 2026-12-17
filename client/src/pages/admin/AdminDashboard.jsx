@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity, ArrowRight, Award, FileText, FolderKanban,
-  ShieldCheck, TrendingUp, Users, UserCheck,
+  ArrowRight, Award, FileText, FolderKanban,
+  ShieldCheck, Users, UserCheck,
 } from 'lucide-react';
-import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
-import Spinner from '../../components/Spinner';
 
 const ADMIN_ACTIONS = [
   {
@@ -60,7 +58,6 @@ const TONES = {
 
 export default function AdminDashboard() {
   const { user } = useAuth();
-  if (false) { return null; }
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 sm:space-y-7">
@@ -73,7 +70,7 @@ export default function AdminDashboard() {
               <ShieldCheck className="h-3.5 w-3.5" /> HOD WORKSPACE
             </span>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Welcome back, {user?.full_name?.split(' ')[0] || 'HOD'}.</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/80">Your HOD workspace. Manage student access, learning content and assessments in one place.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/80">Your HOD workspace. Create assessment tests, import PDF question papers, manage student access and organize learning content.</p>
             <Link to="/admin/assessments" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-violet-50">
               Manage assessments <ArrowRight className="h-4 w-4" />
             </Link>
