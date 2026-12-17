@@ -114,7 +114,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
 
       const key = e.key.toUpperCase();
       const shortcuts = user?.role === 'admin' ? {
-        D: { path: '/admin',              name: 'Admin Dashboard' },
+        D: { path: '/admin',              name: 'HOD Dashboard' },
         U: { path: '/admin/users',        name: 'User Directory' },
         E: { path: '/admin/assessments',   name: 'Assessment Management' },
         A: { path: '/admin/assignments',  name: 'Student Allocation' },
@@ -147,7 +147,7 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
   const getNavItems = () => {
     if (!user) return [];
     if (user.role === 'admin') return [
-      { label: 'Admin Dashboard',     path: '/admin',             icon: LayoutDashboard, shortcut: 'D' },
+      { label: 'HOD Dashboard',     path: '/admin',             icon: LayoutDashboard, shortcut: 'D' },
       { label: 'User Directory',      path: '/admin/users',       icon: Users,           shortcut: 'U' },
       { label: 'Assessments',         path: '/admin/assessments',  icon: Award,            shortcut: 'E' },
       { label: 'Student Allocation',  path: '/admin/assignments', icon: UserCheck,       shortcut: 'A' },
@@ -555,14 +555,12 @@ export default function DashboardLayout({ title = 'Dashboard' }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
               {(user?.role === 'admin' ? [
-                { key: 'D', name: 'Admin Dashboard',     path: '/admin',             desc: 'System overview & KPIs' },
+                { key: 'D', name: 'HOD Dashboard',     path: '/admin',             desc: 'System overview & KPIs' },
                 { key: 'U', name: 'User Directory',      path: '/admin/users',       desc: 'Users, roles & status' },
                 { key: 'E', name: 'Assessment Management', path: '/admin/assessments', desc: 'Create and publish assessments' },
                 { key: 'A', name: 'Student Allocation',  path: '/admin/assignments', desc: 'Faculty mentorship pairing' },
                 { key: 'M', name: 'Modules & Categories',path: '/admin/modules',     desc: 'Curriculum organization' },
-                { key: 'P', name: 'Platform Analytics',  path: '/admin/analytics',   desc: 'Platform telemetry & trends' },
                 { key: 'L', name: 'Audit Logs',          path: '/admin/audit-logs',  desc: 'Security & action history' },
-                { key: 'S', name: 'Platform Settings',   path: '/admin/settings',    desc: 'Scoring weights & controls' },
               ] : [
                 { key: 'D', name: 'Student Dashboard',    path: '/student',               desc: 'Home workspace & KPIs' },
                 { key: 'P', name: 'Student Profile',      path: '/student/profile',       desc: 'Personal & academic details' },
