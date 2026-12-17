@@ -821,7 +821,7 @@ function AdminWorkspaceLayout({
           <Link to="/admin" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-700 to-indigo-600 text-lg font-black text-white shadow-md shadow-violet-500/25">◆</span>
             <span>
-              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SkillSpace</span>
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SSDP</span>
               <span className="mt-0.5 block text-[9px] font-bold tracking-[0.18em] text-slate-400">ADMIN WORKSPACE</span>
             </span>
           </Link>
