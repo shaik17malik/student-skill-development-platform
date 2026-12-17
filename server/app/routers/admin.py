@@ -1,7 +1,9 @@
 """Admin Portal Management Router."""
 from datetime import datetime, timedelta, timezone
 from typing import Literal
-from fastapi import APIRouter, Depends, Query, status
+import io
+import re
+from fastapi import APIRouter, Depends, Query, status, UploadFile, File
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from pymongo import DESCENDING
@@ -258,6 +260,99 @@ def validate_assessment_questions(questions: list[dict]) -> None:
         question["difficulty"] = question.get("difficulty", "medium")
         if question["difficulty"] not in ("easy", "medium", "hard"):
             raise AppException(422, "INVALID_DIFFICULTY", f"Question {index + 1} difficulty must be easy, medium, or hard.")
+
+
+@router.post("/assessments/import-pdf")
+async def import_assessment_pdf(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(require_roles("admin")),
+):
+    """Extract multiple-choice questions from a PDF for HOD review before saving."""
+    filename = (file.filename or "").lower()
+    if not filename.endswith(".pdf"):
+        raise AppException(400, "PDF_REQUIRED", "Please upload a PDF file.")
+    content = await file.read()
+    if len(content) > 15 * 1024 * 1024:
+        raise AppException(413, "PDF_TOO_LARGE", "PDF must be 15 MB or smaller.")
+    if not content.startswith(b"%PDF-"):
+        raise AppException(400, "INVALID_PDF", "The uploaded file is not a valid PDF.")
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(content))
+        if len(reader.pages) > 100:
+            raise AppException(400, "PDF_TOO_MANY_PAGES", "PDF must contain no more than 100 pages.")
+        raw_text = "\n".join((page.extract_text() or "") for page in reader.pages)
+    except AppException:
+        raise
+    except Exception:
+        raise AppException(422, "PDF_TEXT_EXTRACTION_FAILED", "Could not read text from this PDF. Use a text-based PDF rather than a scanned image.")
+    if not raw_text.strip():
+        raise AppException(422, "PDF_EMPTY", "No selectable text was found in this PDF.")
+
+    lines = [re.sub(r"\s+", " ", line).strip() for line in raw_text.splitlines()]
+    lines = [line for line in lines if line]
+    question_start = re.compile(r"^(?:Q(?:uestion)?\s*)?(\d{1,3})\s*[\).:\-]\s*(.+)$", re.I)
+    option_start = re.compile(r"^\s*(?:\(([A-D])\)|([A-D])[\).:\-])\s*(.+)$", re.I)
+    answer_start = re.compile(r"^(?:answer\s*key|answers|answer)\s*[:\-]?\s*$", re.I)
+    answer_item = re.compile(r"(\d{1,3})\s*[\).:\-]?\s*([A-D])\b", re.I)
+    blocks = []
+    current = None
+    answer_mode = False
+    answer_map = {}
+    for line in lines:
+        if answer_start.match(line):
+            answer_mode = True
+            if current:
+                blocks.append(current)
+                current = None
+            continue
+        if answer_mode:
+            for number, letter in answer_item.findall(line):
+                answer_map[int(number)] = ord(letter.upper()) - ord("A")
+            continue
+        qmatch = question_start.match(line)
+        omatch = option_start.match(line)
+        if qmatch:
+            if current:
+                blocks.append(current)
+            current = {"number": int(qmatch.group(1)), "question": qmatch.group(2), "options": []}
+        elif current and omatch:
+            current["options"].append(omatch.group(3).strip())
+        elif current and len(current["options"]) < 4:
+            current["question"] += " " + line
+        elif current and current["options"]:
+            # Ignore trailing page headers/footers after all options have been read.
+            continue
+    if current:
+        blocks.append(current)
+
+    questions = []
+    for block in blocks:
+        options = block["options"][:4]
+        if block["question"].strip() and len(options) == 4:
+            correct_index = answer_map.get(block["number"], 0)
+            if correct_index > 3:
+                correct_index = 0
+            questions.append({
+                "question": block["question"].strip(),
+                "options": options,
+                "correct_index": correct_index,
+                "explanation": "",
+                "hint": "",
+                "solution_steps": "",
+                "difficulty": "medium",
+                "answer_needs_review": block["number"] not in answer_map,
+            })
+    if not questions:
+        raise AppException(422, "NO_MCQ_QUESTIONS_FOUND", "No multiple-choice questions with four A–D options were detected. Format the PDF with numbered questions and options A), B), C), D).")
+    await current_user.get("_id")  # ensure authenticated admin context is evaluated
+    return format_response({
+        "filename": file.filename,
+        "questions": questions,
+        "question_count": len(questions),
+        "answer_key_found": bool(answer_map),
+        "raw_text_preview": raw_text[:12000],
+    })
 
 
 @router.get("/assessments")
