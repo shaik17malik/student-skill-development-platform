@@ -3,153 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SSP | Student Portal</title>
+<title>SSDP | Student Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#172d54;--navy2:#203d69;--blue:#10558d;--gold:#f0b34f;--ink:#34445a;--muted:#8996a7;--line:#dce6f0;--bg:#f1f5f9}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:26px 14px;display:grid;place-items:center;background:linear-gradient(135deg,#edf3f8,#f8fafc);font-family:'Plus Jakarta Sans',Inter,Segoe UI,Arial,sans-serif;font-weight:600;color:var(--ink)}
-.card{width:min(100%,760px);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 22px 65px rgba(24,48,79,.14)}
-.hero{padding:34px 24px 27px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 10%,#30486e,#1c345c 48%,#14294d);border-bottom:5px solid var(--gold)}
-.lock{width:82px;height:82px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff45;font-size:34px;color:#ffe477}
-h1{margin:0;font-size:34px;letter-spacing:8px;font-weight:800}.hero p{margin:12px 0 0;color:#d4deeb;font-size:16px;letter-spacing:1.4px}
-.tabs{display:flex;justify-content:center;gap:8px;margin:24px auto 0;padding:5px;width:max-content;max-width:100%;border-radius:30px;background:#ffffff18}
-.tab{border:0;border-radius:24px;padding:10px 24px;background:transparent;color:#e3eaf3;font-weight:700;cursor:pointer}
-.tab.active{background:#fff;color:var(--navy)}
-main{padding:30px 32px 34px}.panel[hidden]{display:none}
-.section-title{font-size:13px;font-weight:800;letter-spacing:1.6px;color:var(--blue);margin:4px 0 18px;padding-bottom:10px;border-bottom:1px solid #e9eef4}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.field{min-width:0}.field.full{grid-column:1/-1}
-label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing:1.2px;color:#394b61}
-.req{color:#d94343}.control{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:0;transition:.18s}
-.control:focus{border-color:#4388b8;box-shadow:0 0 0 3px #2474ae18}.control::placeholder{color:#9aa5b3}
-.input-group{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}.input-group:focus-within{border-color:#4388b8;box-shadow:0 0 0 3px #2474ae18}.input-group .control{border:0;border-radius:0;box-shadow:none}.input-icon{width:48px;align-self:stretch;display:grid;place-items:center;background:#f7f9fb;color:#52647a;font-size:17px}.show{border:0;background:#f7f9fb;height:48px;width:48px;cursor:pointer;color:#52647a;font-size:17px}
-
-.hint{margin:7px 0 0;font-size:11px;line-height:1.5;font-weight:600;color:#475569}.actions{display:flex;gap:12px;margin-top:26px}.primary,.secondary{min-height:54px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer}.primary{flex:1;color:#fff;background:var(--blue);border:1px solid var(--blue)}.primary:hover{background:#0c4779}.secondary{padding:0 24px;color:#334155;background:#fff;border:1px solid var(--line)}
-.links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}.link-btn{border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer;padding:8px}
-.notice{min-height:18px;margin:14px 0 0;text-align:center;font-size:13px;color:#b33b3b}.notice.ok{color:#217448}
-@media(max-width:600px){body{padding:10px}.card{border-radius:20px}.hero{padding:28px 16px 22px}.lock{width:72px;height:72px;font-size:29px}h1{font-size:28px;letter-spacing:6px}.hero p{font-size:13px}main{padding:24px 18px 28px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.actions{flex-direction:column}.secondary{min-height:48px}.tab{padding:9px 18px;font-size:13px}}
+:root{font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;color:#172033;background:#f4f5fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:linear-gradient(135deg,#eef2f9,#f8fafc)}
+.card{width:min(100%,560px);overflow:hidden;border:1px solid #e1e6ef;border-radius:26px;background:#fff;box-shadow:0 24px 70px #1e31531a}
+.hero{padding:32px 30px 28px;color:#fff;background:linear-gradient(125deg,#6d28d9,#4338ca 55%,#1d4ed8)}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff55;border-radius:13px;background:#ffffff20;font-weight:900;letter-spacing:-1px}.brand-name{font-size:15px;font-weight:800;letter-spacing:.02em}
+.eyebrow{text-align:center;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e5ddff}
+h1{margin:8px 0 8px;text-align:center;font-size:27px;letter-spacing:-.04em;font-weight:800}.subtitle{margin:0;text-align:center;color:#e7eaff;font-size:12px;line-height:1.6}
+.tabs{display:flex;gap:5px;width:max-content;margin:22px auto 0;padding:4px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff18}.tab{min-width:112px;padding:10px 18px;border:0;border-radius:10px;background:transparent;color:#f0edff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.tab.active{background:#fff;color:#4338ca}
+main{padding:28px 30px 30px}.panel[hidden]{display:none}.field{min-width:0;margin-bottom:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}
+label{display:block;margin:0 0 7px;color:#334155;font-size:11px;font-weight:800;letter-spacing:.045em}
+.control{width:100%;height:46px;padding:0 13px;border:1px solid #d8e0eb;border-radius:11px;background:#f9fafc;color:#172033;font:inherit;font-size:13px;outline:none;transition:.18s}
+.control:focus{border-color:#7c6ce4;background:#fff;box-shadow:0 0 0 3px #7c6ce420}.control::placeholder{color:#9aa5b5}
+.password-wrap{display:flex;align-items:center;border:1px solid #d8e0eb;border-radius:11px;background:#f9fafc}.password-wrap:focus-within{border-color:#7c6ce4;box-shadow:0 0 0 3px #7c6ce420}.password-wrap .control{border:0;background:transparent;box-shadow:none}.show{width:42px;height:44px;border:0;background:transparent;color:#64748b;cursor:pointer}
+.section-title{margin:5px 0 16px;padding-bottom:9px;border-bottom:1px solid #e8edf4;color:#4f46a5;font-size:10px;font-weight:800;letter-spacing:.13em}
+.primary{width:100%;height:48px;margin-top:5px;border:0;border-radius:11px;background:#5b43c5;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #5b43c52b;transition:.18s}.primary:hover{background:#4932ae}.primary:disabled{opacity:.6;cursor:not-allowed}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.link{padding:5px;border:0;background:transparent;color:#5141b5;font:inherit;font-size:11px;font-weight:700;cursor:pointer}.notice{min-height:18px;margin:16px 0 0;text-align:center;font-size:12px;line-height:1.5;color:#b42336}.notice.ok{color:#18794e}
+@media(max-width:560px){body{padding:10px}.card{border-radius:20px}.hero{padding:25px 18px 22px}main{padding:23px 18px 25px}.grid{grid-template-columns:1fr}.full{grid-column:auto}h1{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="card">
 <header class="hero">
-  <div class="lock" aria-hidden="true">🔒</div>
-  <h1 id="heroTitle">LOG IN</h1>
-  <p>Student Skill Development Platform</p>
+  <div class="brand"><span class="brand-mark">SSDP</span><span class="brand-name">Student Skill Development Platform</span></div>
+  <div class="eyebrow">Student portal</div>
+  <h1 id="heroTitle">Welcome back</h1>
+  <p class="subtitle" id="heroSubtitle">Sign in to continue your learning journey.</p>
   <div class="tabs" role="tablist" aria-label="Student account">
     <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Login</button>
-    <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Registration</button>
+    <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Register</button>
   </div>
 </header>
 <main>
 <section class="panel" id="loginPanel">
-  <form id="loginForm">
-    <div class="field" style="margin-bottom:20px"><label for="loginId">STUDENT ID / FACULTY EMAIL <span class="req">*</span></label><div class="input-group"><span class="input-icon">👤</span><input class="control" id="loginId" placeholder="Enter Student ID or faculty email" autocomplete="username" required></div></div>
-    <div class="field" style="margin-bottom:20px"><label for="loginPassword">PASSWORD <span class="req">*</span></label><div class="input-group"><span class="input-icon">🔒</span><input class="control" id="loginPassword" type="password" placeholder="Enter Password" autocomplete="current-password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
-    <div class="actions"><button class="primary" type="submit">⇥ &nbsp; Log In</button><button class="secondary" type="reset">Cancel</button></div>
-    <div class="links"><button class="link-btn" type="button" data-info="forgot">Forgot Password?</button><button class="link-btn" type="button" id="goRegister">New student? Register here</button><button class="link-btn" type="button" id="goAdmin">Admin portal</button></div>
-  </form>
+<form id="loginForm">
+  <div class="field"><label for="loginId">USERNAME / EMAIL</label><input class="control" id="loginId" autocomplete="username" placeholder="Enter your username or email" required></div>
+  <div class="field"><label for="loginPassword">PASSWORD</label><div class="password-wrap"><input class="control" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
+  <button class="primary" type="submit">Sign in to Student Portal</button>
+  <div class="links"><button class="link" type="button" id="goRegister">New student? Create an account</button><button class="link" type="button" data-info="forgot">Forgot password?</button><button class="link" type="button" id="goAdmin">HOD portal</button></div>
+</form>
 </section>
-
 <section class="panel" id="registerPanel" hidden>
 <form id="registerForm">
-  <h2 class="section-title">PERSONAL INFORMATION</h2>
+  <h2 class="section-title">PERSONAL DETAILS</h2>
   <div class="grid">
-    <div class="field full"><label for="fullName">FULL NAME <span class="req">*</span></label><input class="control" id="fullName" placeholder="Enter your full name" autocomplete="name" required></div>
-    <div class="field"><label for="email">EMAIL ADDRESS <span class="req">*</span></label><input class="control" id="email" type="email" placeholder="Enter email address" autocomplete="email" required></div>
-    <div class="field"><label for="mobile">MOBILE NUMBER <span class="req">*</span></label><input class="control" id="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required></div>
+    <div class="field full"><label for="fullName">FULL NAME</label><input class="control" id="fullName" autocomplete="name" placeholder="Enter your full name" required minlength="2"></div>
+    <div class="field"><label for="username">USERNAME</label><input class="control" id="username" autocomplete="username" placeholder="Create a username" required minlength="3"></div>
+    <div class="field"><label for="email">EMAIL ADDRESS</label><input class="control" id="email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
   </div>
-  <h2 class="section-title" style="margin-top:28px">ACADEMIC INFORMATION</h2>
+  <h2 class="section-title">ACADEMIC DETAILS</h2>
   <div class="grid">
-    <div class="field"><label for="studentId">STUDENT ID / USN <span class="req">*</span></label><input class="control" id="studentId" placeholder="Enter your Student ID / USN" required><p class="hint">You can use this Student ID to log in later.</p></div>
-    <div class="field"><label for="course">COURSE <span class="req">*</span></label><select class="control" id="course" required><option value="">Select course</option><option>BE</option><option>B.Tech</option><option>BCA</option><option>B.Sc</option><option>B.Com</option><option>BA</option><option>MCA</option><option>MBA</option><option>M.Tech</option><option>Other</option></select></div>
-    <div class="field"><label for="semester">CLASS / SEMESTER <span class="req">*</span></label><select class="control" id="semester" required><option value="">Select class / semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
-    <div class="field"><label for="passingYear">EXPECTED PASSING YEAR <span class="req">*</span></label><input class="control" id="passingYear" list="passingYearOptions" inputmode="numeric" placeholder="e.g. 2028 or type a year" required><datalist id="passingYearOptions"><option value="2020"><option value="2021"><option value="2022"><option value="2023"><option value="2024"><option value="2025"><option value="2026"><option value="2027"><option value="2028"><option value="2029"><option value="2030"><option value="2031"><option value="2032"><option value="2033"><option value="2034"><option value="2035"></datalist><p class="hint">Choose a suggested year or type your expected passing year.</p></div>
+    <div class="field full"><label for="institute">INSTITUTE / COLLEGE</label><input class="control" id="institute" placeholder="Enter your institute name" required></div>
+    <div class="field"><label for="branch">BRANCH</label><select class="control" id="branch" required><option value="">Select branch</option><option>Computer Engineering</option><option>Information Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></div>
+    <div class="field"><label for="semester">SEMESTER</label><select class="control" id="semester" required><option value="">Select semester</option><option value="1">1st Semester</option><option value="2">2nd Semester</option><option value="3">3rd Semester</option><option value="4">4th Semester</option><option value="5">5th Semester</option><option value="6">6th Semester</option><option value="7">7th Semester</option><option value="8">8th Semester</option></select></div>
   </div>
-  <h2 class="section-title" style="margin-top:28px">ACCOUNT SECURITY</h2>
+  <h2 class="section-title">ACCOUNT SECURITY</h2>
   <div class="grid">
-    <div class="field"><label for="registerPassword">CREATE PASSWORD <span class="req">*</span></label><div class="input-group"><input class="control" id="registerPassword" type="password" minlength="8" placeholder="Create a password (min. 8 characters)" autocomplete="new-password" required><button class="show" type="button" data-toggle="registerPassword" aria-label="Show password">◉</button></div><p class="hint">Use at least 8 characters.</p></div>
-    <div class="field"><label for="registerConfirmPassword">CONFIRM PASSWORD <span class="req">*</span></label><div class="input-group"><input class="control" id="registerConfirmPassword" type="password" minlength="8" placeholder="Re-enter your password" autocomplete="new-password" required><button class="show" type="button" data-toggle="registerConfirmPassword" aria-label="Show password">◉</button></div></div>
+    <div class="field"><label for="registerPassword">PASSWORD</label><div class="password-wrap"><input class="control" id="registerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button class="show" type="button" data-toggle="registerPassword" aria-label="Show password">◉</button></div></div>
+    <div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><div class="password-wrap"><input class="control" id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter password" required><button class="show" type="button" data-toggle="confirmPassword" aria-label="Show password">◉</button></div></div>
   </div>
-  <div class="actions"><button class="primary" type="submit">Create Account</button><button class="secondary" type="reset">Clear</button></div>
-  <div class="links"><button class="link-btn" type="button" id="goLogin">Already registered? Log in</button></div>
+  <button class="primary" type="submit">Create Student Account</button>
+  <div class="links"><button class="link" type="button" id="goLogin">Already registered? Sign in</button></div>
 </form>
 </section>
 <p class="notice" id="notice" role="status" aria-live="polite"></p>
 </main>
 </div>
 <script>
-const $=id=>document.getElementById(id), notice=$('notice');
-const API_BASE=(window.location.port==='5173'||window.location.port==='4173')?'/api':'http://127.0.0.1:8000/api';
-function showNotice(msg,ok){notice.className=ok?'notice ok':'notice';notice.textContent=msg;}
+const $=id=>document.getElementById(id),notice=$('notice');
+const API_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8000/api':'https://student-skill-development-platform-5.onrender.com/api';
+function showNotice(message,ok=false){notice.className=ok?'notice ok':'notice';notice.textContent=message;}
 function goTo(path){(window.top||window).location.href=path;}
-function showPanel(which){
- const login=which==='login';
- $('loginPanel').hidden=!login;$('registerPanel').hidden=login;
- $('loginTab').classList.toggle('active',login);$('registerTab').classList.toggle('active',!login);
- $('loginTab').setAttribute('aria-selected',String(login));$('registerTab').setAttribute('aria-selected',String(!login));
- $('heroTitle').textContent=login?'LOG IN':'REGISTER';notice.textContent='';notice.className='notice';
-}
-if(new URLSearchParams(window.location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register'){showPanel('register');}
+function showPanel(which){const login=which==='login';$('loginPanel').hidden=!login;$('registerPanel').hidden=login;$('loginTab').classList.toggle('active',login);$('registerTab').classList.toggle('active',!login);$('loginTab').setAttribute('aria-selected',String(login));$('registerTab').setAttribute('aria-selected',String(!login));$('heroTitle').textContent=login?'Welcome back':'Create your account';$('heroSubtitle').textContent=login?'Sign in to continue your learning journey.':'Enter your details to join the student learning platform.';notice.textContent='';notice.className='notice';}
+if(new URLSearchParams(location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register')showPanel('register');
 $('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');$('goAdmin').onclick=()=>goTo('/admin/login');
-document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const el=$(b.dataset.toggle);el.type=el.type==='password'?'text':'password';b.textContent=el.type==='password'?'◉':'◎';});
-async function apiPost(path,body){
- const res=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const json=await res.json().catch(()=>({}));
- if(!res.ok||json.success===false){
-  const detail=json?.error?.message||(Array.isArray(json?.detail)?json.detail.map(d=>d.msg).join(', '):json?.detail)||'Request failed.';
-  throw new Error(detail);
- }
- return json.data||json;
-}
-$('loginForm').onsubmit=async e=>{
- e.preventDefault();
- const id=$('loginId').value.trim(), pw=$('loginPassword').value;
- const btn=$('loginForm').querySelector('button[type="submit"]');
- btn.disabled=true;showNotice('Signing in...',true);
- try{
-  const data=await apiPost('/auth/login',{username:id,email:id,password:pw});
-  localStorage.setItem('ssp_token',data.access_token);
-  localStorage.setItem('ssp_user',JSON.stringify(data.user));
-  const destination = data.user?.role === 'admin' ? '/admin'
-   : data.user?.role === 'faculty' ? '/faculty' : '/student';
-  showNotice('Login successful! Opening your workspace...',true);
-  goTo(destination);
- }catch(err){
-  showNotice(err.message||'Invalid Student ID or password.',false);
- }finally{btn.disabled=false;}
-};
-$('registerForm').onsubmit=async e=>{
- e.preventDefault();
- if($('registerPassword').value.length<8){showNotice('Password must contain at least 8 characters.',false);return;}
- if($('registerPassword').value!==$('registerConfirmPassword').value){showNotice('Passwords do not match. Please confirm your password.',false);return;}
- const registeredId=$('studentId').value.trim().toUpperCase();
- const btn=$('registerForm').querySelector('button[type="submit"]');
- btn.disabled=true;showNotice('Creating your account...',true);
- try{
-  await apiPost('/auth/register',{
-   full_name:$('fullName').value.trim(),
-   email:$('email').value.trim(),
-   mobile:$('mobile').value.trim(),
-   student_id:registeredId,
-   course:$('course').value,
-   semester:$('semester').value,
-   passing_year:$('passingYear').value.trim(),
-   password:$('registerPassword').value,
-   confirm_password:$('registerConfirmPassword').value
-  });
-  $('registerForm').reset();
-  showPanel('login');
-  $('loginId').value=registeredId;
-  $('loginPassword').value='';
-  showNotice('Registration successful! Sign in with your Student ID and password.',true);
-  $('loginPassword').focus();
- }catch(err){
-  showNotice(err.message||'Registration failed. Please check your details.',false);
- }finally{btn.disabled=false;}
-};
-document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>goTo('/forgot-password'));
+document.querySelectorAll('[data-toggle]').forEach(button=>button.onclick=()=>{const field=$(button.dataset.toggle);field.type=field.type==='password'?'text':'password';button.textContent=field.type==='password'?'◉':'◎';});
+async function apiPost(path,body){const response=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const json=await response.json().catch(()=>({}));if(!response.ok||json.success===false){const detail=json?.error?.message||(Array.isArray(json?.detail)?json.detail.map(item=>item.msg).join(', '):json?.detail)||'Request failed.';throw new Error(detail);}return json.data||json;}
+$('loginForm').onsubmit=async event=>{event.preventDefault();const identifier=$('loginId').value.trim(),password=$('loginPassword').value,button=$('loginForm').querySelector('[type="submit"]');button.disabled=true;showNotice('Signing in...',true);try{const data=await apiPost('/auth/login',{username:identifier,email:identifier,password});localStorage.setItem('ssp_token',data.access_token);localStorage.setItem('ssp_user',JSON.stringify(data.user));const destination=data.user?.role==='admin'?'/admin':data.user?.role==='faculty'?'/faculty':'/student';showNotice('Login successful. Opening your workspace...',true);goTo(destination);}catch(error){showNotice(error.message||'Unable to sign in. Check your username and password.');}finally{button.disabled=false;}};
+$('registerForm').onsubmit=async event=>{event.preventDefault();const password=$('registerPassword').value,confirmPassword=$('confirmPassword').value;if(password.length<8){showNotice('Password must contain at least 8 characters.');return;}if(password!==confirmPassword){showNotice('Passwords do not match.');return;}const button=$('registerForm').querySelector('[type="submit"]');button.disabled=true;showNotice('Creating your student account...',true);try{const username=$('username').value.trim();await apiPost('/auth/register',{full_name:$('fullName').value.trim(),email:$('email').value.trim(),student_id:username,branch:$('branch').value,semester:Number($('semester').value),college:$('institute').value.trim(),password,confirm_password:confirmPassword});$('registerForm').reset();showPanel('login');$('loginId').value=username;$('loginPassword').value='';showNotice('Registration successful. Sign in with your username and password.',true);$('loginPassword').focus();}catch(error){showNotice(error.message||'Registration failed. Please check your details.');}finally{button.disabled=false;}};
+document.querySelectorAll('[data-info]').forEach(button=>button.onclick=()=>goTo('/forgot-password'));
 </script>
 </body>
 </html>
