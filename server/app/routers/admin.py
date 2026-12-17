@@ -330,9 +330,9 @@ async def import_assessment_pdf(
     for block in blocks:
         options = block["options"][:4]
         if block["question"].strip() and len(options) == 4:
-            correct_index = answer_map.get(block["number"], 0)
+            correct_index = answer_map.get(block["number"], -1)
             if correct_index > 3:
-                correct_index = 0
+                correct_index = -1
             questions.append({
                 "question": block["question"].strip(),
                 "options": options,
