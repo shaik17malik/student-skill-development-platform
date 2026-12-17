@@ -151,6 +151,10 @@ async def login(
             message="Please provide your email, student ID, or username.",
         )
 
+    # HOD login ID maps to the configured production bootstrap administrator.
+    if identifier == "hod" and settings.ADMIN_BOOTSTRAP_EMAIL:
+        identifier = settings.ADMIN_BOOTSTRAP_EMAIL.strip().lower()
+
     # Convenient demo username mappings
     if identifier == "student":
         identifier = "student1@example.com"
