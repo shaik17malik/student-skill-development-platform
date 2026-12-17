@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Save, Trash2, Pencil, RefreshCw } from 'lucide-react';
+import { Plus, Save, Trash2, Pencil, RefreshCw, Upload, FileText, ClipboardList } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/Card';
@@ -15,6 +15,9 @@ export default function AssessmentManagement() {
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [importing, setImporting] = useState(false);
+  const [importInfo, setImportInfo] = useState('');
 
   const load = async () => {
     setLoading(true);
@@ -54,10 +57,53 @@ export default function AssessmentManagement() {
       if (editingId) await api.put('/admin/assessments/' + editingId, payload);
       else await api.post('/admin/assessments', payload);
       toast.success(editingId ? 'Assessment updated.' : 'Assessment created.');
-      setForm(blankForm()); setEditingId(null); await load();
+      setForm(blankForm()); setEditingId(null); setPdfFile(null); setImportInfo(''); await load();
     } catch (error) {
       toast.error(error.response?.data?.error?.message || 'Could not save assessment.');
     } finally { setSaving(false); }
+  };
+
+
+  const importPdf = async (event) => {
+    event.preventDefault();
+    if (!pdfFile) { toast.error('Choose a PDF question paper first.'); return; }
+    const data = new FormData();
+    data.append('file', pdfFile);
+    setImporting(true);
+    try {
+      const res = await api.post('/admin/assessments/import-pdf', data);
+      const imported = res.data?.data;
+      if (!imported?.questions?.length) throw new Error('No questions were extracted.');
+      setEditingId(null);
+      setForm((old) => ({
+        ...old,
+        title: old.title || pdfFile.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' '),
+        description: old.description || 'Imported from ' + pdfFile.name + '. Review every question and correct answer before publishing.',
+        status: 'draft',
+        questions: imported.questions.map(({ answer_needs_review, ...q }) => q),
+      }));
+      const reviewCount = imported.questions.filter((q) => q.answer_needs_review).length;
+      setImportInfo(imported.raw_text_preview || '');
+      toast.success(imported.question_count + ' questions imported. ' + (reviewCount ? reviewCount + ' correct answers need manual review.' : 'Answer key detected; verify answers before publishing.'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      toast.error(error.response?.data?.error?.message || error.message || 'Could not import this PDF.');
+    } finally { setImporting(false); }
+  };
+
+  const startTemplate = (name, slug, minutes, count, marks) => {
+    setEditingId(null);
+    setForm({
+      ...blankForm(),
+      title: name + ' Assessment',
+      description: name + ' assessment for student skill development and placement preparation.',
+      category_slug: slug,
+      estimated_minutes: minutes,
+      passing_score: 60,
+      questions: Array.from({ length: 1 }, blankQuestion),
+    });
+    toast.success(name + ' assessment template selected. Add questions or import a PDF question paper.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const remove = async (item) => {
@@ -72,6 +118,34 @@ export default function AssessmentManagement() {
         <div><h1 className="text-2xl font-bold text-text-heading">Assessment Management</h1><p className="text-sm text-text-muted mt-1">Create, edit, publish and organize student assessments.</p></div>
         <Button variant="secondary" size="sm" onClick={load} icon={RefreshCw}>Refresh</Button>
       </div>
+
+
+      <Card className="p-5 sm:p-6">
+        <div className="mb-4 flex items-center gap-3"><div className="rounded-xl bg-violet-100 p-2 text-violet-700 dark:bg-violet-900/40 dark:text-violet-200"><ClipboardList className="h-5 w-5" /></div><div><h2 className="font-bold text-text-heading">Assessment Question Banks & Test Configuration</h2><p className="text-xs text-text-muted">Choose a test type, configure it, or import a question paper as PDF.</p></div></div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[
+            { name: 'Quantitative Aptitude', slug: 'quantitative-aptitude', questions: '15 questions', duration: 20, marks: '15 marks' },
+            { name: 'Logical Reasoning', slug: 'logical-reasoning', questions: '15 questions', duration: 20, marks: '15 marks' },
+            { name: 'Verbal Ability', slug: 'verbal-ability', questions: '15 questions', duration: 15, marks: '15 marks' },
+            { name: 'Combined Assessment', slug: 'combined', questions: '15 questions', duration: 25, marks: '30 marks' },
+          ].map((test) => (
+            <div key={test.slug} className="rounded-2xl border border-border bg-surface-light p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-900/40 dark:text-violet-200">{test.name}</span><span className="text-xs text-text-muted">{test.questions} · {test.duration} mins · {test.marks}</span></div>
+              <h3 className="mt-3 font-bold text-text-heading">{test.name} Test</h3>
+              <Button className="mt-3" size="sm" variant="secondary" onClick={() => startTemplate(test.name, test.slug, test.duration, 15, test.marks)}>Configure test</Button>
+            </div>
+          ))}
+        </div>
+        <form onSubmit={importPdf} className="mt-5 rounded-2xl border border-dashed border-violet-300 bg-violet-50/60 p-4 dark:border-violet-800 dark:bg-violet-950/20">
+          <div className="flex items-center gap-2 text-sm font-bold text-text-heading"><FileText className="h-4 w-4 text-violet-600" /> Upload PDF question paper</div>
+          <p className="mt-1 text-xs text-text-muted">Import a text-based PDF containing numbered multiple-choice questions and A), B), C), D) options. The extracted questions will be editable before saving.</p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input type="file" accept="application/pdf,.pdf" onChange={(e) => { setPdfFile(e.target.files?.[0] || null); setImportInfo(''); }} className="min-w-0 flex-1 text-sm text-text-heading file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold dark:file:bg-slate-800" />
+            <Button type="submit" size="sm" loading={importing} icon={Upload}>Import PDF</Button>
+          </div>
+          {importInfo && <details className="mt-3 text-xs text-text-muted"><summary className="cursor-pointer font-semibold">View extracted PDF text</summary><pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-lg bg-white p-3 dark:bg-slate-900">{importInfo}</pre></details>}
+        </form>
+      </Card>
 
       <Card className="p-5 sm:p-7">
         <h2 className="text-lg font-bold text-text-heading mb-5">{editingId ? 'Edit Assessment' : 'Create Assessment'}</h2>
