@@ -22,7 +22,7 @@ export default function AdminLogin() {
       navigate('/admin', { replace: true });
       return;
     }
-    setError(result.message || 'HOD sign-in failed. Check your credentials.');
+    setError(result.message || 'Admin sign-in failed. Check your credentials.');
   };
 
   return (
@@ -30,7 +30,7 @@ export default function AdminLogin() {
       <div className="mx-auto w-full max-w-md">
         <nav aria-label="Portal navigation" className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-[#344158]">
           <Link to="/login" className="rounded-lg px-4 py-2 text-xs font-extrabold text-slate-600 transition hover:bg-violet-50 hover:text-violet-700 dark:text-slate-200 dark:hover:bg-slate-700">Student Portal</Link>
-          <span aria-current="page" className="rounded-lg bg-violet-700 px-4 py-2 text-xs font-extrabold text-white">HOD Portal</span>
+          <span aria-current="page" className="rounded-lg bg-violet-700 px-4 py-2 text-xs font-extrabold text-white">Admin Portal</span>
         </nav>
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70 dark:border-slate-700 dark:bg-[#344158] dark:shadow-black/10">
           <div className="bg-gradient-to-br from-violet-700 via-indigo-700 to-blue-700 px-7 py-8 text-white">
@@ -38,15 +38,15 @@ export default function AdminLogin() {
               <ShieldCheck className="h-6 w-6" />
             </span>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-violet-100">Secure access</p>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight">HOD Portal</h1>
-            <p className="mt-2 text-sm leading-6 text-white/80">Sign in with your HOD account to manage learning content and student assessments.</p>
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight">Admin Portal</h1>
+            <p className="mt-2 text-sm leading-6 text-white/80">Sign in with your Admin account to manage learning content and student assessments.</p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-7">
             <div>
-              <label htmlFor="admin-identifier" className="mb-2 block text-xs font-bold text-slate-700 dark:text-slate-100">HOD login ID</label>
+              <label htmlFor="admin-identifier" className="mb-2 block text-xs font-bold text-slate-700 dark:text-slate-100">Admin login ID</label>
               <div className="flex items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-3.5 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-100 dark:border-slate-600 dark:bg-[#29364a] dark:focus-within:ring-violet-950/50">
                 <UserRound className="h-4 w-4 shrink-0 text-slate-400" />
-                <input id="admin-identifier" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter HOD login ID" className="h-12 w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" />
+                <input id="admin-identifier" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter Admin login ID" className="h-12 w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" />
               </div>
             </div>
             <div>
@@ -61,10 +61,10 @@ export default function AdminLogin() {
             </div>
             {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-5 text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/30 dark:text-rose-200">{error}</p>}
             <button type="submit" disabled={submitting} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-extrabold text-white shadow-md shadow-violet-700/20 transition hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60">
-              {submitting ? 'Verifying account…' : 'Sign in to HOD Portal'}
+              {submitting ? 'Verifying account…' : 'Sign in to Admin Portal'}
               {!submitting && <ShieldCheck className="h-4 w-4" />}
             </button>
-            <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-300">HOD access is provided by the platform owner. Student registration cannot create an admin account.</p>
+            <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-300">Admin access is provided by the platform owner. Student registration cannot create an admin account.</p>
           </form>
         </section>
       </div>
