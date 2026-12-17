@@ -664,7 +664,7 @@ function StudentWorkspaceLayout({
           <Link to="/student" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-500 text-lg font-black text-white shadow-md shadow-violet-500/25">◆</span>
             <span>
-              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SkillSpace</span>
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SSDP</span>
               <span className="mt-0.5 block text-[9px] font-bold tracking-[0.18em] text-slate-400">STUDENT WORKSPACE</span>
             </span>
           </Link>
@@ -699,12 +699,6 @@ function StudentWorkspaceLayout({
             );
           })}
         </nav>
-
-        <div className="mt-5 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-indigo-50 p-4 dark:border-violet-900/50 dark:from-violet-950/50 dark:to-indigo-950/40">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-violet-700 text-white"><ShieldCheck className="h-4 w-4" /></div>
-          <p className="text-xs font-extrabold text-violet-950 dark:text-violet-100">HOD workspace</p>
-          <p className="mt-1 text-[11px] leading-4 text-violet-700/80 dark:text-violet-200/70">Manage students, assessments and learning content from one place.</p>
-        </div>
 
         <div className="mt-4 flex items-center gap-3 border-t border-slate-100 px-1 pt-4 dark:border-slate-800">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-extrabold text-violet-700 dark:bg-violet-900/50 dark:text-violet-200">{user?.full_name?.charAt(0) || 'S'}</span>
