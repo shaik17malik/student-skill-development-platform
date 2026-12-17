@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Plus, Save, Trash2, Pencil, RefreshCw, Upload, FileText, ClipboardList } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
@@ -18,6 +18,7 @@ export default function AssessmentManagement() {
   const [pdfFile, setPdfFile] = useState(null);
   const [importing, setImporting] = useState(false);
   const [importInfo, setImportInfo] = useState('');
+  const pdfInputRef = useRef(null);
 
   const load = async () => {
     setLoading(true);
@@ -57,7 +58,7 @@ export default function AssessmentManagement() {
       if (editingId) await api.put('/admin/assessments/' + editingId, payload);
       else await api.post('/admin/assessments', payload);
       toast.success(editingId ? 'Assessment updated.' : 'Assessment created.');
-      setForm(blankForm()); setEditingId(null); setPdfFile(null); setImportInfo(''); await load();
+      setForm(blankForm()); setEditingId(null); setPdfFile(null); setImportInfo(''); if (pdfInputRef.current) pdfInputRef.current.value = ''; await load();
     } catch (error) {
       toast.error(error.response?.data?.error?.message || 'Could not save assessment.');
     } finally { setSaving(false); }
@@ -138,10 +139,10 @@ export default function AssessmentManagement() {
         </div>
         <form onSubmit={importPdf} className="mt-5 rounded-2xl border border-dashed border-violet-300 bg-violet-50/60 p-4 dark:border-violet-800 dark:bg-violet-950/20">
           <div className="flex items-center gap-2 text-sm font-bold text-text-heading"><FileText className="h-4 w-4 text-violet-600" /> Upload PDF question paper</div>
-          <p className="mt-1 text-xs text-text-muted">Import a text-based PDF containing numbered multiple-choice questions and A), B), C), D) options. The extracted questions will be editable before saving.</p>
+          <p className="mt-1 text-xs text-text-muted">Supported: text-based PDFs and plain .txt files containing numbered multiple-choice questions with A), B), C), D) options. Scanned/image-only PDFs need OCR and cannot be read by this importer. Extracted questions can be edited before saving.</p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <input type="file" accept="application/pdf,.pdf" onChange={(e) => { setPdfFile(e.target.files?.[0] || null); setImportInfo(''); }} className="min-w-0 flex-1 text-sm text-text-heading file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold dark:file:bg-slate-800" />
-            <Button type="submit" size="sm" loading={importing} icon={Upload}>Import PDF</Button>
+            <input type="file" ref={pdfInputRef} accept="application/pdf,.pdf,text/plain,.txt" onChange={(e) => { setPdfFile(e.target.files?.[0] || null); setImportInfo(''); }} className="min-w-0 flex-1 text-sm text-text-heading file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold dark:file:bg-slate-800" />
+            {pdfFile && <Button type="button" size="sm" variant="secondary" onClick={() => { setPdfFile(null); setImportInfo(''); if (pdfInputRef.current) pdfInputRef.current.value = ''; }}>Remove file</Button>}<Button type="submit" size="sm" loading={importing} icon={Upload}>Import Questions</Button>
           </div>
           {importInfo && <details className="mt-3 text-xs text-text-muted"><summary className="cursor-pointer font-semibold">View extracted PDF text</summary><pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-lg bg-white p-3 dark:bg-slate-900">{importInfo}</pre></details>}
         </form>
