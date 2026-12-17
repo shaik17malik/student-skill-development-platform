@@ -819,10 +819,10 @@ function AdminWorkspaceLayout({
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-slate-200 bg-white px-4 py-5 shadow-xl transition-transform duration-300 dark:border-slate-800 dark:bg-slate-900 md:sticky md:top-0 md:h-screen md:translate-x-0 md:shadow-none ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="mb-8 flex items-center justify-between px-1">
           <Link to="/admin" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-700 to-indigo-600 text-lg font-black text-white shadow-md shadow-violet-500/25">◆</span>
+            
             <span>
-              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">SSDP</span>
-              <span className="mt-0.5 block text-[9px] font-bold tracking-[0.18em] text-slate-400">ADMIN WORKSPACE</span>
+              
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">HOD Workspace</span>
             </span>
           </Link>
           <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
