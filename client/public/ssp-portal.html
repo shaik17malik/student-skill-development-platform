@@ -24,11 +24,11 @@ label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing
 .req{color:#d94343}.control{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:0;transition:.18s}
 .control:focus{border-color:#4388b8;box-shadow:0 0 0 3px #2474ae18}.control::placeholder{color:#9aa5b3}
 .input-group{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}.input-group:focus-within{border-color:#4388b8;box-shadow:0 0 0 3px #2474ae18}.input-group .control{border:0;border-radius:0;box-shadow:none}.input-icon{width:48px;align-self:stretch;display:grid;place-items:center;background:#f7f9fb;color:#52647a;font-size:17px}.show{border:0;background:#f7f9fb;height:48px;width:48px;cursor:pointer;color:#52647a;font-size:17px}
-.captcha-row{display:grid;grid-template-columns:minmax(0,1fr) 132px 48px;gap:9px;align-items:center}.captcha{height:50px;border:1px solid #d9e2ec;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800;letter-spacing:5px;text-shadow:2px 2px #172d54;background:repeating-linear-gradient(155deg,#1d3157 0 10px,#293f6c 10px 20px,#162849 20px 30px);user-select:none}.refresh{height:50px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:23px;color:#506176;cursor:pointer}
+
 .hint{margin:7px 0 0;font-size:11px;line-height:1.5;font-weight:600;color:#475569}.actions{display:flex;gap:12px;margin-top:26px}.primary,.secondary{min-height:54px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer}.primary{flex:1;color:#fff;background:var(--blue);border:1px solid var(--blue)}.primary:hover{background:#0c4779}.secondary{padding:0 24px;color:#334155;background:#fff;border:1px solid var(--line)}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}.link-btn{border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer;padding:8px}
 .notice{min-height:18px;margin:14px 0 0;text-align:center;font-size:13px;color:#b33b3b}.notice.ok{color:#217448}
-@media(max-width:600px){body{padding:10px}.card{border-radius:20px}.hero{padding:28px 16px 22px}.lock{width:72px;height:72px;font-size:29px}h1{font-size:28px;letter-spacing:6px}.hero p{font-size:13px}main{padding:24px 18px 28px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.captcha-row{grid-template-columns:minmax(0,1fr) 94px 42px;gap:6px}.captcha{font-size:17px;letter-spacing:3px}.actions{flex-direction:column}.secondary{min-height:48px}.tab{padding:9px 18px;font-size:13px}}
+@media(max-width:600px){body{padding:10px}.card{border-radius:20px}.hero{padding:28px 16px 22px}.lock{width:72px;height:72px;font-size:29px}h1{font-size:28px;letter-spacing:6px}.hero p{font-size:13px}main{padding:24px 18px 28px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.actions{flex-direction:column}.secondary{min-height:48px}.tab{padding:9px 18px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -47,7 +47,6 @@ label{display:block;margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing
   <form id="loginForm">
     <div class="field" style="margin-bottom:20px"><label for="loginId">STUDENT ID / FACULTY EMAIL <span class="req">*</span></label><div class="input-group"><span class="input-icon">👤</span><input class="control" id="loginId" placeholder="Enter Student ID or faculty email" autocomplete="username" required></div></div>
     <div class="field" style="margin-bottom:20px"><label for="loginPassword">PASSWORD <span class="req">*</span></label><div class="input-group"><span class="input-icon">🔒</span><input class="control" id="loginPassword" type="password" placeholder="Enter Password" autocomplete="current-password" required><button class="show" type="button" data-toggle="loginPassword" aria-label="Show password">◉</button></div></div>
-    <div class="field"><label for="loginCaptchaInput">CAPTCHA VERIFICATION <span class="req">*</span></label><div class="captcha-row"><div class="input-group"><span class="input-icon">⬡</span><input class="control" id="loginCaptchaInput" placeholder="Enter code" required></div><div class="captcha" id="loginCaptcha">K7P4X</div><button class="refresh" type="button" data-refresh="loginCaptcha" aria-label="Refresh captcha">⟳</button></div></div>
     <div class="actions"><button class="primary" type="submit">⇥ &nbsp; Log In</button><button class="secondary" type="reset">Cancel</button></div>
     <div class="links"><button class="link-btn" type="button" data-info="forgot">Forgot Password?</button><button class="link-btn" type="button" id="goRegister">New student? Register here</button><button class="link-btn" type="button" id="goAdmin">Admin portal</button></div>
   </form>
@@ -94,8 +93,6 @@ function showPanel(which){
 }
 if(new URLSearchParams(window.location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register'){showPanel('register');}
 $('loginTab').onclick=()=>showPanel('login');$('registerTab').onclick=()=>showPanel('register');$('goRegister').onclick=()=>showPanel('register');$('goLogin').onclick=()=>showPanel('login');$('goAdmin').onclick=()=>goTo('/admin/login');
-function code(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>chars[Math.floor(Math.random()*chars.length)]).join('')}
-document.querySelectorAll('[data-refresh]').forEach(b=>b.onclick=()=>{const target=$(b.dataset.refresh);target.textContent=code();$('loginCaptchaInput').value='';notice.textContent='';});
 document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const el=$(b.dataset.toggle);el.type=el.type==='password'?'text':'password';b.textContent=el.type==='password'?'◉':'◎';});
 async function apiPost(path,body){
  const res=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -108,7 +105,6 @@ async function apiPost(path,body){
 }
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();
- if($('loginCaptchaInput').value.trim().toUpperCase()!==$('loginCaptcha').textContent){showNotice('Please enter the displayed CAPTCHA correctly.',false);return;}
  const id=$('loginId').value.trim(), pw=$('loginPassword').value;
  const btn=$('loginForm').querySelector('button[type="submit"]');
  btn.disabled=true;showNotice('Signing in...',true);
@@ -122,7 +118,6 @@ $('loginForm').onsubmit=async e=>{
   goTo(destination);
  }catch(err){
   showNotice(err.message||'Invalid Student ID or password.',false);
-  $('loginCaptcha').textContent=code();$('loginCaptchaInput').value='';
  }finally{btn.disabled=false;}
 };
 $('registerForm').onsubmit=async e=>{
@@ -148,8 +143,6 @@ $('registerForm').onsubmit=async e=>{
   showPanel('login');
   $('loginId').value=registeredId;
   $('loginPassword').value='';
-  $('loginCaptcha').textContent=code();
-  $('loginCaptchaInput').value='';
   showNotice('Registration successful! Sign in with your Student ID and password.',true);
   $('loginPassword').focus();
  }catch(err){
