@@ -49,26 +49,31 @@ async def bootstrap_admin_account(db: AsyncIOMotorDatabase) -> bool:
     password = settings.ADMIN_BOOTSTRAP_PASSWORD or ""
     if not email or not password:
         return False
-    if len(password) < 16:
+    if len(password) < 8:
         logger.error("Admin bootstrap skipped: the configured bootstrap password is too short.")
         return False
 
     existing = await db.users.find_one({"email": email})
+    now = datetime.now(timezone.utc)
+    password_hash = await hash_password(password)
     if existing:
         if existing.get("role") == "admin":
-            logger.info("Configured bootstrap administrator already exists; leaving its password unchanged.")
+            await db.users.update_one(
+                {"_id": existing["_id"]},
+                {"$set": {"password_hash": password_hash, "is_active": True, "updated_at": now, "bootstrap_managed": True}},
+            )
+            logger.info("Configured bootstrap administrator credentials synchronized.")
         else:
             logger.error("Admin bootstrap skipped: the configured email is already used by a non-admin account.")
         return False
 
-    now = datetime.now(timezone.utc)
-    password_hash = await hash_password(password)
     admin_doc = {
         "email": email,
         "password_hash": password_hash,
         "full_name": "SSP Platform Administrator",
         "role": "admin",
         "is_active": True,
+        "bootstrap_managed": True,
         "created_at": now,
         "updated_at": now,
     }
