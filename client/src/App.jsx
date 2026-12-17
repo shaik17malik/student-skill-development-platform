@@ -29,9 +29,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AssessmentManagement from './pages/admin/AssessmentManagement';
 import UserManagement from './pages/admin/UserManagement';
 import FacultyAssignments from './pages/admin/FacultyAssignments';
-import PlatformAnalytics from './pages/admin/PlatformAnalytics';
 import AuditLogs from './pages/admin/AuditLogs';
-import PlatformSettings from './pages/admin/PlatformSettings';
 import ModuleManage from './pages/faculty/ModuleManage';
 import FacultyDashboard from './pages/faculty/FacultyDashboard';
 import AssignedStudents from './pages/faculty/AssignedStudents';
@@ -113,9 +111,7 @@ export default function App() {
             <Route path="assessments" element={<AssessmentManagement />} />
             <Route path="assignments" element={<FacultyAssignments />} />
             <Route path="modules" element={<ModuleManage />} />
-            <Route path="analytics" element={<PlatformAnalytics />} />
             <Route path="audit-logs" element={<AuditLogs />} />
-            <Route path="settings" element={<PlatformSettings />} />
           </Route>
 
           {/* Faculty Routes (Protected, nested inside the shared SkillSpace layout) */}
