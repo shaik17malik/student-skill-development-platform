@@ -75,8 +75,8 @@ export default function AdminLogin() {
             </button>
 
             <div className="flex justify-center gap-3 pt-1">
-              <button type="button" onClick={() => navigate('/login')} className="rounded-[10px] border border-[#e4d9fa] bg-[#f1eaff] px-4 py-2 text-[13px] font-semibold text-[#6134a9] hover:bg-[#e9ddff]">Student Demo</button>
-              <button type="button" onClick={() => setError('Enter your administrator email and password above to access the admin portal.')} className="rounded-[10px] border border-[#e4d9fa] bg-[#f8f6fc] px-4 py-2 text-[13px] font-semibold text-[#6134a9] hover:bg-[#f1eaff]">Admin Demo</button>
+              <button type="button" onClick={() => navigate('/login')} className="rounded-[10px] border border-[#e4d9fa] bg-[#f1eaff] px-4 py-2 text-[13px] font-semibold text-[#6134a9] hover:bg-[#e9ddff]">Student Login</button>
+              <button type="button" onClick={() => document.querySelector('form')?.requestSubmit()} className="rounded-[10px] border border-[#e4d9fa] bg-[#f8f6fc] px-4 py-2 text-[13px] font-semibold text-[#6134a9] hover:bg-[#f1eaff]">Admin Login</button>
             </div>
           </form>
         </section>
