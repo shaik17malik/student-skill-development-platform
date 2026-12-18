@@ -9,7 +9,7 @@
 <div class="field"><div class="control-wrap"><svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="control" id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="eye" type="button" data-eye="loginPassword" aria-label="Show password">◉</button></div></div>
 <div class="remember"><label><input type="checkbox" id="remember" checked> Remember Me</label><button class="link" type="button" id="forgot">Forgot Password?</button></div></div>
 <button class="primary" type="submit">Login</button><p class="notice" id="notice" role="status" aria-live="polite"></p>
-<p class="foot">New student? <button class="link" type="button" id="signup">Register here</button></p></form>
+<p class="foot" id="studentRegisterLink">New student? <button class="link" type="button" id="signup">Register here</button></p></form>
 <form id="registerForm" hidden><div class="form-grid">
 <div class="field wide"><label for="fullName">Full Name <span class="req">*</span></label><div class="control-wrap"><input class="control" id="fullName" placeholder="Enter your full name" autocomplete="name" required minlength="2"></div><div class="hint">Example: Sanjana</div></div>
 <div class="field"><label for="usn">University Seat Number (USN) <span class="req">*</span></label><div class="control-wrap"><input class="control" id="usn" placeholder="Enter your USN" required></div></div>
@@ -22,15 +22,66 @@
 </div><button class="primary" type="submit">Create Student Account</button><p class="notice" id="registerNotice" role="status" aria-live="polite"></p><p class="foot">Already registered? <button class="link" type="button" id="signin">Sign in</button></p></form>
 </main></div>
 <script>
-const $=id=>document.getElementById(id),API_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8000/api':'https://student-skill-development-platform-5.onrender.com/api';
+const $=id=>document.getElementById(id);
+const API_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8000/api':'https://student-skill-development-platform-5.onrender.com/api';
+let loginRole='student';
 function message(id,text,ok=false){const n=$(id);n.textContent=text;n.className='notice'+(ok?' ok':'')}
 function navigate(path){(window.top||window).location.href=path}
-function tab(which){const reg=which==='register';$('loginForm').hidden=reg;$('registerForm').hidden=!reg;$('title').textContent=reg?'Student Registration':'Welcome Back!';$('subtitle').textContent=reg?'Create your student account and start developing your skills.':'Sign in to continue your journey';document.title='SSDP | '+(reg?'Student Registration':'Student Login')}
-$('signup').onclick=()=>tab('register');$('signin').onclick=()=>tab('login');$('forgot').onclick=()=>navigate('/forgot-password');
+function setRole(role){
+ loginRole=role;
+ $('studentTab').classList.toggle('active',role==='student');
+ $('adminTab').classList.toggle('active',role==='admin');
+ $('studentTab').setAttribute('aria-selected',String(role==='student'));
+ $('adminTab').setAttribute('aria-selected',String(role==='admin'));
+ $('title').textContent=role==='admin'?'Admin Login':'Welcome Back!';
+ $('subtitle').textContent=role==='admin'?'Sign in to access the SSDP administration portal':'Sign in to continue your student journey';
+ $('loginId').placeholder=role==='admin'?'Enter your admin email address':'Enter your email address';
+ $('loginForm').querySelector('.primary').textContent=role==='admin'?'Admin Login':'Student Login';
+ $('studentRegisterLink').hidden=role==='admin';
+ message('notice','');
+ document.title='SSDP | '+(role==='admin'?'Admin Login':'Student Login');
+}
+function tab(which){
+ const reg=which==='register';
+ $('loginForm').hidden=reg;$('registerForm').hidden=!reg;$('portalTabs').hidden=reg;
+ $('title').textContent=reg?'Student Registration':(loginRole==='admin'?'Admin Login':'Welcome Back!');
+ $('subtitle').textContent=reg?'Create your student account and start developing your skills.':(loginRole==='admin'?'Sign in to access the SSDP administration portal':'Sign in to continue your student journey');
+ document.title='SSDP | '+(reg?'Student Registration':loginRole==='admin'?'Admin Login':'Student Login');
+}
+$('studentTab').onclick=()=>{setRole('student');tab('login')};
+$('adminTab').onclick=()=>{setRole('admin');tab('login')};
+$('signup').onclick=()=>{setRole('student');tab('register')};
+$('signin').onclick=()=>{setRole('student');tab('login')};
+$('forgot').onclick=()=>navigate('/forgot-password');
 document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const f=$(b.dataset.eye);f.type=f.type==='password'?'text':'password';b.textContent=f.type==='password'?'◉':'◎'});
-async function post(path,body){const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d?.error?.message||(Array.isArray(d?.detail)?d.detail.map(x=>x.msg).join(', '):d?.detail)||'Request failed.');return d.data||d}
-$('loginForm').onsubmit=async e=>{e.preventDefault();const b=$('loginForm').querySelector('.primary');b.disabled=true;message('notice','Signing in...',true);try{const id=$('loginId').value.trim(),d=await post('/auth/login',{username:id,email:id,password:$('loginPassword').value});if(loginRole==='admin'&&d.user?.role!=='admin')throw new Error('This account does not have administrator access. Please use an admin account.');if(loginRole==='student'&&d.user?.role!=='student')throw new Error('Please use a student account in the Student Login portal.');localStorage.setItem('ssp_token',d.access_token);localStorage.setItem('ssp_user',JSON.stringify(d.user));if($('remember').checked)localStorage.setItem('ssp_remember','1');else localStorage.removeItem('ssp_remember');message('notice','Login successful. Opening your workspace...',true);navigate(loginRole==='admin'?'/admin':'/student')}catch(err){message('notice',err.message)}finally{b.disabled=false}};
-$('registerForm').onsubmit=async e=>{e.preventDefault();const p=$('password').value;if(p!==$('confirm').value){message('registerNotice','Passwords do not match.');return}const b=$('registerForm').querySelector('.primary');b.disabled=true;message('registerNotice','Creating your student account...',true);try{const usn=$('usn').value.trim(),registeredEmail=$('email').value.trim();await post('/auth/register',{full_name:$('fullName').value.trim(),email:registeredEmail,student_id:usn,username:usn,semester:$('semester').value,branch:$('branch').value,college:$('institute').value.trim(),mobile:'',password:p,confirm_password:$('confirm').value});$('registerForm').reset();setRole('student');tab('login');$('loginId').value=registeredEmail;message('notice','Registration successful. Please sign in.',true)}catch(err){message('registerNotice',err.message)}finally{b.disabled=false}};
-
+async function post(path,body){
+ const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||d.success===false)throw new Error(d?.error?.message||(Array.isArray(d?.detail)?d.detail.map(x=>x.msg).join(', '):d?.detail)||'Request failed.');
+ return d.data||d;
+}
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();const b=$('loginForm').querySelector('.primary');b.disabled=true;message('notice','Signing in...',true);
+ try{
+  const id=$('loginId').value.trim(),d=await post('/auth/login',{username:id,email:id,password:$('loginPassword').value});
+  const expectedRole=loginRole;
+  if(expectedRole==='admin'&&d.user?.role!=='admin')throw new Error('This account does not have administrator access. Please use an admin account.');
+  if(expectedRole==='student'&&d.user?.role!=='student')throw new Error('Please use a student account in the Student Login portal.');
+  localStorage.setItem('ssp_token',d.access_token);localStorage.setItem('ssp_user',JSON.stringify(d.user));
+  if($('remember').checked)localStorage.setItem('ssp_remember','1');else localStorage.removeItem('ssp_remember');
+  message('notice','Login successful. Opening your workspace...',true);
+  navigate(expectedRole==='admin'?'/admin':'/student');
+ }catch(err){message('notice',err.message)}finally{b.disabled=false}
+};
+$('registerForm').onsubmit=async e=>{
+ e.preventDefault();const p=$('password').value;
+ if(p!==$('confirm').value){message('registerNotice','Passwords do not match.');return}
+ const b=$('registerForm').querySelector('.primary');b.disabled=true;message('registerNotice','Creating your student account...',true);
+ try{
+  const usn=$('usn').value.trim(),registeredEmail=$('email').value.trim();
+  await post('/auth/register',{full_name:$('fullName').value.trim(),email:registeredEmail,student_id:usn,username:usn,semester:$('semester').value,branch:$('branch').value,college:$('institute').value.trim(),mobile:'',password:p,confirm_password:$('confirm').value});
+  $('registerForm').reset();setRole('student');tab('login');$('loginId').value=registeredEmail;message('notice','Registration successful. Please sign in.',true);
+ }catch(err){message('registerNotice',err.message)}finally{b.disabled=false}
+};
 if(new URLSearchParams(location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register')tab('register');
 </script></body></html>
