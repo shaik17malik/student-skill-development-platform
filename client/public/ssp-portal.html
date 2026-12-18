@@ -2,15 +2,17 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ff"><title>SSDP | Student Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{font-family:'Plus Jakarta Sans',sans-serif;color:#17133d;background:#f7f5ff;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 0%,#e9d9ff 0,transparent 36%),radial-gradient(ellipse at 100% 100%,#e8ddff 0,transparent 34%),#f8f7ff}.shell{width:min(100%,570px)}.brand-icon{width:60px;height:60px;margin:0 auto 16px;border-radius:19px;background:linear-gradient(135deg,#7937ec,#9b28e8);display:grid;place-items:center;color:white;box-shadow:0 10px 22px #7737e733}.brand-icon svg{width:30px;height:30px}.heading{text-align:center;margin-bottom:28px}.heading h1{font-size:clamp(25px,5vw,34px);letter-spacing:-1.2px;margin:0 0 8px;font-weight:800}.heading p{color:#64647a;margin:0;font-size:15px}.card{background:#fff;border:1px solid #e8e4f0;border-radius:22px;padding:30px 32px;box-shadow:0 22px 55px #32205b12}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}.field{min-width:0}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;color:#24213a;margin:0 0 8px}.req{color:#e34b68}.control-wrap{height:50px;border:1px solid #dedbe7;border-radius:13px;display:flex;align-items:center;padding:0 13px;gap:12px;transition:.18s;background:#fff}.control-wrap:focus-within{border-color:#8a4bea;box-shadow:0 0 0 3px #8a4bea19}.field-icon{width:18px;height:18px;color:#9565c5;flex:none}.control{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#24213a;font:inherit;font-size:14px}.control::placeholder{color:#a0a2ae}.control select,.control option{color:#24213a}.eye{border:0;background:transparent;color:#74778a;cursor:pointer;padding:4px}.hint{font-size:12px;color:#77798a;margin-top:6px}.primary{width:100%;height:54px;margin-top:23px;border:0;border-radius:14px;background:linear-gradient(100deg,#7737e9,#9829e8);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 16px #8038df32}.primary:disabled{opacity:.6;cursor:wait}.foot{text-align:center;color:#777889;font-size:13px;margin:22px 0 0}.link{border:0;background:none;color:#7137ce;font:inherit;font-weight:800;cursor:pointer;padding:0}.notice{min-height:18px;text-align:center;margin:12px 0 0;font-size:12px;color:#c03954}.notice.ok{color:#168453}.login-card{max-width:480px;margin:auto;padding:34px 38px}.login-card .brand-icon{width:68px;height:68px;border-radius:50%;background:#f0eaff;box-shadow:none;color:#7841d4}.login-card .form-grid{grid-template-columns:1fr;gap:18px}.remember{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#656579;margin-top:2px}.remember label{display:flex;align-items:center;gap:9px;margin:0;font-weight:500}.remember input{accent-color:#8038e8;width:18px;height:18px}.portal-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:22px;border-radius:13px;background:#f3effb}.portal-tab{height:43px;border:0;border-radius:10px;background:transparent;color:#706a83;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.portal-tab.active{background:#fff;color:#7137ce;box-shadow:0 2px 8px #32205b12}@media(max-width:560px){body{padding:18px 12px;align-items:start}.shell{margin:auto}.card{padding:23px 18px;border-radius:19px}.form-grid{grid-template-columns:1fr;gap:15px}.wide{grid-column:auto}.heading{margin-bottom:21px}.heading p{font-size:13px}.login-card{padding:28px 21px}}
+:root{font-family:'Plus Jakarta Sans',sans-serif;color:#17133d;background:#f7f5ff;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 0%,#e9d9ff 0,transparent 36%),radial-gradient(ellipse at 100% 100%,#e8ddff 0,transparent 34%),#f8f7ff}.shell{width:min(100%,570px)}.brand-icon{width:60px;height:60px;margin:0 auto 16px;border-radius:19px;background:linear-gradient(135deg,#7937ec,#9b28e8);display:grid;place-items:center;color:white;box-shadow:0 10px 22px #7737e733}.brand-icon svg{width:30px;height:30px}.heading{text-align:center;margin-bottom:28px}.heading h1{font-size:clamp(25px,5vw,34px);letter-spacing:-1.2px;margin:0 0 8px;font-weight:800}.heading p{color:#64647a;margin:0;font-size:15px}.card{background:#fff;border:1px solid #e8e4f0;border-radius:22px;padding:30px 32px;box-shadow:0 22px 55px #32205b12}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}.field{min-width:0}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;color:#24213a;margin:0 0 8px}.req{color:#e34b68}.control-wrap{height:50px;border:1px solid #dedbe7;border-radius:13px;display:flex;align-items:center;padding:0 13px;gap:12px;transition:.18s;background:#fff}.control-wrap:focus-within{border-color:#8a4bea;box-shadow:0 0 0 3px #8a4bea19}.field-icon{width:18px;height:18px;color:#9565c5;flex:none}.control{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#24213a;font:inherit;font-size:14px}.control::placeholder{color:#a0a2ae}.control select,.control option{color:#24213a}.eye{border:0;background:transparent;color:#74778a;cursor:pointer;padding:4px}.hint{font-size:12px;color:#77798a;margin-top:6px}.primary{width:100%;height:54px;margin-top:23px;border:0;border-radius:14px;background:linear-gradient(100deg,#7737e9,#9829e8);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 16px #8038df32}.primary:disabled{opacity:.6;cursor:wait}.foot{text-align:center;color:#777889;font-size:13px;margin:22px 0 0}.link{border:0;background:none;color:#7137ce;font:inherit;font-weight:800;cursor:pointer;padding:0}.notice{min-height:18px;text-align:center;margin:12px 0 0;font-size:12px;color:#c03954}.notice.ok{color:#168453}.login-card{max-width:480px;margin:auto;padding:34px 38px}.login-card .brand-icon{width:68px;height:68px;border-radius:50%;background:#f0eaff;box-shadow:none;color:#7841d4}.login-card .form-grid{grid-template-columns:1fr;gap:18px}.remember{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#656579;margin-top:2px}.remember label{display:flex;align-items:center;gap:9px;margin:0;font-weight:500}.remember input{accent-color:#8038e8;width:18px;height:18px}.or-divider{display:flex;align-items:center;gap:14px;margin:27px 0 24px;color:#9999a5;font-size:13px}.or-divider span{height:1px;flex:1;background:#eceaf0}.google-button{width:100%;height:51px;border:1px solid #dedbe7;border-radius:13px;background:#fff;color:#30303c;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.google-button b{color:#d34a3d;font-size:19px;margin-right:10px}.switcher{display:flex;justify-content:center;gap:10px;margin-top:20px}.demo{background:#f1eaff;border:1px solid #e4d9fa;color:#6134a9;border-radius:10px;padding:8px 15px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}@media(max-width:560px){body{padding:18px 12px;align-items:start}.shell{margin:auto}.card{padding:23px 18px;border-radius:19px}.form-grid{grid-template-columns:1fr;gap:15px}.wide{grid-column:auto}.heading{margin-bottom:21px}.heading p{font-size:13px}.login-card{padding:28px 21px}}
 </style></head><body><div class="shell"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg></div><header class="heading"><h1 id="title">Welcome Back!</h1><p id="subtitle">Sign in to continue your journey</p></header><main class="card login-card" id="card">
 <form id="loginForm"><div class="form-grid">
-<div class="field"><div class="control-wrap"><svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="control" id="loginId" type="email" placeholder="Enter your email address" autocomplete="username" required></div></div>
+<div class="field"><div class="control-wrap"><svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="control" id="loginId" type="email" placeholder="student@college.edu" autocomplete="username" required></div></div>
 <div class="field"><div class="control-wrap"><svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="control" id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="eye" type="button" data-eye="loginPassword" aria-label="Show password">◉</button></div></div>
 <div class="remember"><label><input type="checkbox" id="remember" checked> Remember Me</label><button class="link" type="button" id="forgot">Forgot Password?</button></div></div>
 <button class="primary" type="submit">Login</button><p class="notice" id="notice" role="status" aria-live="polite"></p>
-<p class="foot" id="studentRegisterLink">New student? <button class="link" type="button" id="signup">Register here</button></p></form>
-<form id="registerForm" hidden><div class="form-grid">
+<div class="or-divider"><span></span>or<span></span></div>
+<button class="google-button" id="googleLogin" type="button"><b>G</b> Continue with Google</button>
+<div class="switcher"><button class="demo" type="button" id="studentDemo">Student Demo</button><button class="demo" type="button" id="adminDemo">Admin Demo</button></div>
+<p class="foot">Don't have an account? <button class="link" type="button" id="signup">Sign Up</button></p></form><form id="registerForm" hidden><div class="form-grid">
 <div class="field wide"><label for="fullName">Full Name <span class="req">*</span></label><div class="control-wrap"><input class="control" id="fullName" placeholder="Enter your full name" autocomplete="name" required minlength="2"></div><div class="hint">Example: Sanjana</div></div>
 <div class="field"><label for="usn">University Seat Number (USN) <span class="req">*</span></label><div class="control-wrap"><input class="control" id="usn" placeholder="Enter your USN" required></div></div>
 <div class="field"><label for="semester">Semester <span class="req">*</span></label><div class="control-wrap"><select class="control" id="semester" required><option value="">Select your semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select></div></div>
@@ -24,64 +26,16 @@
 <script>
 const $=id=>document.getElementById(id);
 const API_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8000/api':'https://student-skill-development-platform-5.onrender.com/api';
-let loginRole='student';
 function message(id,text,ok=false){const n=$(id);n.textContent=text;n.className='notice'+(ok?' ok':'')}
 function navigate(path){(window.top||window).location.href=path}
-function setRole(role){
- loginRole=role;
- $('studentTab').classList.toggle('active',role==='student');
- $('adminTab').classList.toggle('active',role==='admin');
- $('studentTab').setAttribute('aria-selected',String(role==='student'));
- $('adminTab').setAttribute('aria-selected',String(role==='admin'));
- $('title').textContent=role==='admin'?'Admin Login':'Welcome Back!';
- $('subtitle').textContent=role==='admin'?'Sign in to access the SSDP administration portal':'Sign in to continue your student journey';
- $('loginId').placeholder=role==='admin'?'Enter your admin email address':'Enter your email address';
- $('loginForm').querySelector('.primary').textContent=role==='admin'?'Admin Login':'Student Login';
- $('studentRegisterLink').hidden=role==='admin';
- message('notice','');
- document.title='SSDP | '+(role==='admin'?'Admin Login':'Student Login');
-}
-function tab(which){
- const reg=which==='register';
- $('loginForm').hidden=reg;$('registerForm').hidden=!reg;$('portalTabs').hidden=reg;
- $('title').textContent=reg?'Student Registration':(loginRole==='admin'?'Admin Login':'Welcome Back!');
- $('subtitle').textContent=reg?'Create your student account and start developing your skills.':(loginRole==='admin'?'Sign in to access the SSDP administration portal':'Sign in to continue your student journey');
- document.title='SSDP | '+(reg?'Student Registration':loginRole==='admin'?'Admin Login':'Student Login');
-}
-$('studentTab').onclick=()=>{setRole('student');tab('login')};
-$('adminTab').onclick=()=>{setRole('admin');tab('login')};
-$('signup').onclick=()=>{setRole('student');tab('register')};
-$('signin').onclick=()=>{setRole('student');tab('login')};
-$('forgot').onclick=()=>navigate('/forgot-password');
+function tab(which){const reg=which==='register';$('loginForm').hidden=reg;$('registerForm').hidden=!reg;$('title').textContent=reg?'Student Registration':'Welcome Back!';$('subtitle').textContent=reg?'Create your student account and start developing your skills.':'Sign in to continue your journey';document.title='SSDP | '+(reg?'Student Registration':'Student Login')}
+$('signup').onclick=()=>tab('register');$('signin').onclick=()=>tab('login');$('forgot').onclick=()=>navigate('/forgot-password');
+$('studentDemo').onclick=()=>message('notice','Enter your student account details to sign in.');
+$('adminDemo').onclick=()=>navigate('/admin/login');
+$('googleLogin').onclick=()=>message('notice','Google sign-in is not configured yet.');
 document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const f=$(b.dataset.eye);f.type=f.type==='password'?'text':'password';b.textContent=f.type==='password'?'◉':'◎'});
-async function post(path,body){
- const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const d=await r.json().catch(()=>({}));
- if(!r.ok||d.success===false)throw new Error(d?.error?.message||(Array.isArray(d?.detail)?d.detail.map(x=>x.msg).join(', '):d?.detail)||'Request failed.');
- return d.data||d;
-}
-$('loginForm').onsubmit=async e=>{
- e.preventDefault();const b=$('loginForm').querySelector('.primary');b.disabled=true;message('notice','Signing in...',true);
- try{
-  const id=$('loginId').value.trim(),d=await post('/auth/login',{username:id,email:id,password:$('loginPassword').value});
-  const expectedRole=loginRole;
-  if(expectedRole==='admin'&&d.user?.role!=='admin')throw new Error('This account does not have administrator access. Please use an admin account.');
-  if(expectedRole==='student'&&d.user?.role!=='student')throw new Error('Please use a student account in the Student Login portal.');
-  localStorage.setItem('ssp_token',d.access_token);localStorage.setItem('ssp_user',JSON.stringify(d.user));
-  if($('remember').checked)localStorage.setItem('ssp_remember','1');else localStorage.removeItem('ssp_remember');
-  message('notice','Login successful. Opening your workspace...',true);
-  navigate(expectedRole==='admin'?'/admin':'/student');
- }catch(err){message('notice',err.message)}finally{b.disabled=false}
-};
-$('registerForm').onsubmit=async e=>{
- e.preventDefault();const p=$('password').value;
- if(p!==$('confirm').value){message('registerNotice','Passwords do not match.');return}
- const b=$('registerForm').querySelector('.primary');b.disabled=true;message('registerNotice','Creating your student account...',true);
- try{
-  const usn=$('usn').value.trim(),registeredEmail=$('email').value.trim();
-  await post('/auth/register',{full_name:$('fullName').value.trim(),email:registeredEmail,student_id:usn,username:usn,semester:$('semester').value,branch:$('branch').value,college:$('institute').value.trim(),mobile:'',password:p,confirm_password:$('confirm').value});
-  $('registerForm').reset();setRole('student');tab('login');$('loginId').value=registeredEmail;message('notice','Registration successful. Please sign in.',true);
- }catch(err){message('registerNotice',err.message)}finally{b.disabled=false}
-};
+async function post(path,body){const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d?.error?.message||(Array.isArray(d?.detail)?d.detail.map(x=>x.msg).join(', '):d?.detail)||'Request failed.');return d.data||d}
+$('loginForm').onsubmit=async e=>{e.preventDefault();const b=$('loginForm').querySelector('.primary');b.disabled=true;message('notice','Signing in...',true);try{const id=$('loginId').value.trim(),d=await post('/auth/login',{username:id,email:id,password:$('loginPassword').value});if(d.user?.role!=='student')throw new Error('Please use a student account.');localStorage.setItem('ssp_token',d.access_token);localStorage.setItem('ssp_user',JSON.stringify(d.user));if($('remember').checked)localStorage.setItem('ssp_remember','1');else localStorage.removeItem('ssp_remember');message('notice','Login successful. Opening your workspace...',true);navigate('/student')}catch(err){message('notice',err.message)}finally{b.disabled=false}};
+$('registerForm').onsubmit=async e=>{e.preventDefault();const p=$('password').value;if(p!==$('confirm').value){message('registerNotice','Passwords do not match.');return}const b=$('registerForm').querySelector('.primary');b.disabled=true;message('registerNotice','Creating your student account...',true);try{const usn=$('usn').value.trim(),registeredEmail=$('email').value.trim();await post('/auth/register',{full_name:$('fullName').value.trim(),email:registeredEmail,student_id:usn,username:usn,semester:$('semester').value,branch:$('branch').value,college:$('institute').value.trim(),mobile:'',password:p,confirm_password:$('confirm').value});$('registerForm').reset();tab('login');$('loginId').value=registeredEmail;message('notice','Registration successful. Please sign in.',true)}catch(err){message('registerNotice',err.message)}finally{b.disabled=false}};
 if(new URLSearchParams(location.search).get('tab')==='register'||(window.top||window).location.pathname==='/register')tab('register');
 </script></body></html>
